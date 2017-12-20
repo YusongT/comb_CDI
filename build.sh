@@ -3,7 +3,8 @@
 #
 
 echo "Setting up atlas"
-source $ATLAS_LOCAL_ROOT_BASE/user/atlasLocalSetup.sh
+#source $ATLAS_LOCAL_ROOT_BASE/user/atlasLocalSetup.sh
+setupATLAS
 
 echo "Setting up the Base release"
 rcSetup Base,2.3.35 #$RELEASE
