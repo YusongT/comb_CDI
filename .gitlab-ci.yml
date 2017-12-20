@@ -16,11 +16,7 @@ after_script:
 build1:
   stage: build
   script:
-    - echo "setupATLAS"
-    - pwd
-    - ls
-    - echo $ATLAS_LOCAL_ROOT_BASE
-    - source build.sh
+    - echo "Setup nothing"
    
 test1:
   stage: test
