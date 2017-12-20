@@ -17,7 +17,8 @@ build1:
   stage: build
   script:
     - echo "setupATLAS"
-    - source build.sh
+    - pwd
+    - source $ATLAS_LOCAL_ROOT_BASE/user/atlasLocalSetup.sh
    
 test1:
   stage: test
