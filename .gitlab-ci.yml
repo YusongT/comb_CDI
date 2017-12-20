@@ -19,6 +19,7 @@ build1:
     - echo "setupATLAS"
     - pwd
     - ls
+    - echo $ATLAS_LOCAL_ROOT_BASE
     - source build.sh
    
 test1:
