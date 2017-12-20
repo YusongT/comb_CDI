@@ -1,0 +1,138 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="12.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\ROOT.534.34.12\build\native\ROOT.props" Condition="Exists('..\packages\ROOT.534.34.12\build\native\ROOT.props')" />
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\Combination\AtlasLabels.h" />
+    <ClInclude Include="..\..\Combination\AtlasStyle.h" />
+    <ClInclude Include="..\..\Combination\BinBoundaryUtils.h" />
+    <ClInclude Include="..\..\Combination\BinNameUtils.h" />
+    <ClInclude Include="..\..\Combination\BinUtils.h" />
+    <ClInclude Include="..\..\Combination\CalibrationDataModel.h" />
+    <ClInclude Include="..\..\Combination\CalibrationDataModelStreams.h" />
+    <ClInclude Include="..\..\Combination\CalibrationFilter.h" />
+    <ClInclude Include="..\..\Combination\CDIConverter.h" />
+    <ClInclude Include="..\..\Combination\CombinationContext.h" />
+    <ClInclude Include="..\..\Combination\CombinationContextBase.h" />
+    <ClInclude Include="..\..\Combination\Combiner.h" />
+    <ClInclude Include="..\..\Combination\CommonCommandLineUtils.h" />
+    <ClInclude Include="..\..\Combination\ExtrapolationTools.h" />
+    <ClInclude Include="..\..\Combination\FitLinage.h" />
+    <ClInclude Include="..\..\Combination\Measurement.h" />
+    <ClInclude Include="..\..\Combination\MeasurementUtils.h" />
+    <ClInclude Include="..\..\Combination\Parser.h" />
+    <ClInclude Include="..\..\Combination\Plots.h" />
+    <ClInclude Include="..\..\Combination\RooRealVarCache.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\Root\AtlasLabels.cxx" />
+    <ClCompile Include="..\..\Root\AtlasStyle.cxx" />
+    <ClCompile Include="..\..\Root\BinBoundaryUtils.cxx" />
+    <ClCompile Include="..\..\Root\BinNameUtils.cxx" />
+    <ClCompile Include="..\..\Root\BinUtils.cxx" />
+    <ClCompile Include="..\..\Root\CalibrationDataModel.cxx" />
+    <ClCompile Include="..\..\Root\CalibrationDataModelStreams.cxx" />
+    <ClCompile Include="..\..\Root\CombinationContext.cxx" />
+    <ClCompile Include="..\..\Root\CombinationContextBase.cxx" />
+    <ClCompile Include="..\..\Root\Combiner.cxx" />
+    <ClCompile Include="..\..\Root\CommonCommandLineUtils.cxx" />
+    <ClCompile Include="..\..\Root\ExtrapolationTools.cxx" />
+    <ClCompile Include="..\..\Root\FitLinage.cxx" />
+    <ClCompile Include="..\..\Root\Measurement.cxx" />
+    <ClCompile Include="..\..\Root\MeasurementUtils.cxx" />
+    <ClCompile Include="..\..\Root\Parser.cxx" />
+    <ClCompile Include="..\..\Root\Plots.cxx" />
+    <ClCompile Include="..\..\Root\RooRealVarCache.cxx" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{8995069D-235D-4E5F-B9F2-FD2F1634D74F}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>CombinationLib</RootNamespace>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <CharacterSet>Unicode</CharacterSet>
+    <PlatformToolset>v120</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>false</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+    <PlatformToolset>v120</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="..\buildProps.props" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="..\buildProps.props" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup />
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <Optimization>Disabled</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+    </Link>
+  </ItemDefinitionGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+    <Import Project="..\packages\ROOT.534.34.12\build\native\ROOT.targets" Condition="Exists('..\packages\ROOT.534.34.12\build\native\ROOT.targets')" />
+    <Import Project="..\packages\boost.1.59.0.0\build\native\boost.targets" Condition="Exists('..\packages\boost.1.59.0.0\build\native\boost.targets')" />
+    <Import Project="..\packages\boost_regex-vc120.1.59.0.0\build\native\boost_regex-vc120.targets" Condition="Exists('..\packages\boost_regex-vc120.1.59.0.0\build\native\boost_regex-vc120.targets')" />
+  </ImportGroup>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Enable NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\ROOT.534.34.12\build\native\ROOT.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\ROOT.534.34.12\build\native\ROOT.props'))" />
+    <Error Condition="!Exists('..\packages\ROOT.534.34.12\build\native\ROOT.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\ROOT.534.34.12\build\native\ROOT.targets'))" />
+    <Error Condition="!Exists('..\packages\boost.1.59.0.0\build\native\boost.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\boost.1.59.0.0\build\native\boost.targets'))" />
+    <Error Condition="!Exists('..\packages\boost_regex-vc120.1.59.0.0\build\native\boost_regex-vc120.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\boost_regex-vc120.1.59.0.0\build\native\boost_regex-vc120.targets'))" />
+  </Target>
+</Project>

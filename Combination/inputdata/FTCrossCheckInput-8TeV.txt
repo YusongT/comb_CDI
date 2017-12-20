@@ -1,0 +1,112 @@
+
+calibration PDF_emu_2jets
+calibration PDF_emu_3jets
+calibration PDF_ll_2jets
+calibration PDF_ll_3jets
+calibration PDF_6bins_emu_2jets
+calibration PDF_6bins_emu_3jets
+calibration PDF_6bins_ll_2jets
+calibration PDF_6bins_ll_3jets
+
+calibration ttbar_topo_emu
+calibration ttbar_topo_dijet
+calibration KinSel_dilep_3j
+calibration KinSel_dilep_2j
+
+calibration pTrel
+calibration system8
+calibration DStar
+calibration KinSel_dilep
+calibration negative_tags
+calibration MCcalib
+
+jet AntiKt4TopoEMnoJVF
+jet AntiKt4TopoEMJVF0_25
+jet AntiKt4TopoEMJVF0_5
+jet AntiKt4TopoEMJVF0_75
+
+jet AntiKt4TopoLCnoJVF
+jet AntiKt4TopoLCJVF0_25
+jet AntiKt4TopoLCJVF0_5
+jet AntiKt4TopoLCJVF0_75
+
+jet AntiKt2Track
+jet AntiKt3Track
+
+tagger MV1
+tagger MV1c
+tagger JFC
+tagger SV0
+
+op MV1 30 AntiKt4TopoEM 0.992670537
+op MV1 40 AntiKt4TopoEM 0.992665769
+op MV1 50 AntiKt4TopoEM 0.992515446
+op MV1 60 AntiKt4TopoEM 0.9867
+op MV1 70 AntiKt4TopoEM 0.8119
+op MV1 80 AntiKt4TopoEM 0.3900
+op MV1 85 AntiKt4TopoEM 0.1644
+op MV1 90 AntiKt4TopoEM 0.0616
+       	  
+op MV1 30 AntiKt4TopoLC 0.994450
+op MV1 40 AntiKt4TopoLC 0.994430
+op MV1 50 AntiKt4TopoLC 0.993981
+op MV1 60 AntiKt4TopoLC 0.9827
+op MV1 70 AntiKt4TopoLC 0.7892
+op MV1 80 AntiKt4TopoLC 0.3511
+op MV1 85 AntiKt4TopoLC 0.1340
+op MV1 90 AntiKt4TopoLC 0.0617
+
+op MV1 70 AntiKt2Track 0.8780
+op MV1 74 AntiKt3Track 0.7
+   
+op MV1c 30 AntiKt4TopoEM 0.9848
+op MV1c 40 AntiKt4TopoEM 0.9662
+op MV1c 50 AntiKt4TopoEM 0.9237
+op MV1c 57 AntiKt4TopoEM 0.8674
+op MV1c 60 AntiKt4TopoEM 0.8353
+op MV1c 70 AntiKt4TopoEM 0.7028
+op MV1c 80 AntiKt4TopoEM 0.4050
+op MV1c 90 AntiKt4TopoEM 0.0822
+           
+op MV1c 30 AntiKt4TopoLC 0.9853
+op MV1c 40 AntiKt4TopoLC 0.9654
+op MV1c 50 AntiKt4TopoLC 0.9195
+op MV1c 57 AntiKt4TopoLC 0.8641
+op MV1c 60 AntiKt4TopoLC 0.8349
+op MV1c 70 AntiKt4TopoLC 0.7068
+op MV1c 80 AntiKt4TopoLC 0.4051
+op MV1c 90 AntiKt4TopoLC 0.0836
+
+op JFC 90 AntiKt4TopoEM -0.9_NONE
+op JFC 20 AntiKt4TopoEM -0.9_0.95
+op JFC 10 AntiKt4TopoEM -0.9_2.5
+
+op JFC 90 AntiKt4TopoLC -0.9_NONE
+op JFC 20 AntiKt4TopoLC -0.9_0.95
+op JFC 10 AntiKt4TopoLC -0.9_2.5
+
+hadronization pTrel Pythia8EvtGen
+hadronization system8 Pythia8EvtGen
+hadronization KinSel_dilep Pythia8EvtGen
+
+hadronization PDF Pythia6
+hadronization PDF_emu_2jets Pythia6
+hadronization PDF_emu_3jets Pythia6
+hadronization PDF_ll_2jets Pythia6
+hadronization PDF_ll_3jets Pythia6
+
+hadronization PDF_6bins_emu_2jets Pythia6
+hadronization PDF_6bins_emu_3jets Pythia6
+hadronization PDF_6bins_ll_2jets Pythia6
+hadronization PDF_6bins_ll_3jets Pythia6
+
+hadronization ttbar_topo_emu Pythia6
+hadronization ttbar_topo_dijet Pythia8
+hadronization KinSel_dilep_3j Pythia6
+hadronization KinSel_dilep_2j Pythia6
+
+hadronization negative_tags Pythia8
+
+hadronization MCcalib Pythia8EvtGen
+
+hadronization DStar Pythia8

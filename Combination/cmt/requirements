@@ -1,0 +1,104 @@
+package Combination
+
+use AtlasPolicy                 AtlasPolicy-*
+
+#
+# We are using the combinator parser, spirit, in boost
+# to parse our text files.
+#
+use CalibrationDataInterface	CalibrationDataInterface-*	PhysicsAnalysis/JetTagging/JetTagPerformanceCalibration
+
+#
+# We need the boost library
+#
+use AtlasBoost                  AtlasBoost-*             External
+
+#
+# Library and app build instructions.
+#
+
+library Combination "../Root/*.cxx"
+ 
+application FTCopyDefaults ../util/FTCopyDefaults.cxx
+application FTManipSys ../util/FTManipSys.cxx
+application FTDStarCalc ../util/FTDStarCalc.cxx
+application FTCombineBins ../util/FTCombineBins.cxx
+application FTGenerateSummary ../util/FTGenerateSummary.cxx
+application FTConvertToCDI ../util/FTConvertToCDI.cxx
+application FTDump ../util/FTDump.cxx
+application FTCombine ../util/FTCombine.cxx
+application FTPlot ../util/FTPlot.cxx
+application FTCheckOutput ../util/FTCheckOutput.cxx
+application FTExploreFit ../util/FTExploreFit.cxx
+application FTExtrapolateAnalyses ../util/FTExtrapolateAnalyses.cxx
+
+apply_pattern application_alias application=FTCopyDefaults
+apply_pattern application_alias application=FTManipSys
+apply_pattern application_alias application=FTDStarCalc
+apply_pattern application_alias application=FTCombineBins
+apply_pattern application_alias application=FTGenerateSummary
+apply_pattern application_alias application=FTConvertToCDI
+apply_pattern application_alias application=FTDump
+apply_pattern application_alias application=FTCombine
+apply_pattern application_alias application=FTPlot
+apply_pattern application_alias application=FTCheckOutput
+apply_pattern application_alias application=FTExploreFit
+apply_pattern application_alias application=FTExtrapolateAnalyses
+
+apply_pattern installed_library
+
+use AtlasROOT			AtlasROOT-*		 External
+
+apply_tag ROOTRooFitLibs
+apply_tag ROOTGraphicsLibs
+apply_tag ROOTMathLibs
+
+private
+
+#
+# The boost templates get a little deep! :-)
+#
+
+macro_append Combination_cppflags " -ftemplate-depth-200"
+
+macro_append FTCopyDefaultslinkopts " -lCombination"
+macro_append FTManipSyslinkopts " -lCombination"
+macro_append FTDStarCalclinkopts " -lCombination"
+macro_append FTCombineBinslinkopts " -lCombination"
+macro_append FTGenerateSummarylinkopts " -lCombination"
+macro_append FTConvertToCDIlinkopts " -lCombination"
+macro_append FTDumplinkopts " -lCombination"
+macro_append FTCombinelinkopts " -lCombination"
+macro_append FTPlotlinkopts " -lCombination"
+macro_append FTCheckOutputlinkopts " -lCombination"
+macro_append FTExploreFitlinkopts " -lCombination"
+macro_append FTExtrapolateAnalyseslinkopts " -lCombination"
+
+macro_append FTCopyDefaults_dependencies " Combination"
+macro_append FTManipSys_dependencies " Combination"
+macro_append FTDStarCalc_dependencies " Combination"
+macro_append FTCombineBins_dependencies " Combination"
+macro_append FTGenerateSummary_dependencies " Combination"
+macro_append FTConvertToCDI_dependencies " Combination"
+macro_append FTDump_dependencies " Combination"
+macro_append FTCombine_dependencies " Combination"
+macro_append FTPlot_dependencies " Combination"
+macro_append FTCheckOutput_dependencies " Combination"
+macro_append FTExploreFit_dependencies " Combination"
+macro_append FTExtrapolateAnalyses_dependencies " Combination"
+
+#
+# Use "make CppUnit" to run the unit tests for this
+# package
+#
+
+use TestPolicy			TestPolicy-*
+#use TestTools			TestTools-*		AtlasTest
+apply_pattern CppUnit name=CombinationParserTests files="-s=../test ut_FitLinageTest_CppUnit.cxx ut_CombinerTest_CppUnit.cxx ut_ParserTest_CppUnit.cxx ut_CombinationContextTest_CppUnit.cxx ut_CommonCommandLineUtilsTest_CppUnit.cxx ut_BinBoundaryUtilsTest_CppUnit.cxx ut_CDIConverterTest_CppUnit.cxx ut_MeasurementTest_CppUnit.cxx ut_MeasurementUtilsTest_CppUnit.cxx ut_BinUtilsTest_CppUnit.cxx ut_ExtrapolationToolsTest_CppUnit.cxx"
+
+#
+# Turn on debugging if it is needed!!
+#
+
+#macro cppdebugflags '$(cppdebugflags_s)'
+#macro_remove componentshr_linkopts "-Wl,-s"
