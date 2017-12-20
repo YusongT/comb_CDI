@@ -16,7 +16,8 @@ after_script:
 build1:
   stage: build
   script:
-    - echo "Do your build here"
+    - echo "setupATLAS"
+    - setupATLAS
    
 test1:
   stage: test
