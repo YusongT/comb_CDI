@@ -1,0 +1,4 @@
+# Continuous integration tool for comb_CDI file
+before_script:
+    - setupATLAS
+    - rcSetup Base,2.3.35
