@@ -18,6 +18,7 @@ build1:
   script:
     - echo "setupATLAS"
     - pwd
+    - ls
     - source $ATLAS_LOCAL_ROOT_BASE/user/atlasLocalSetup.sh
    
 test1:
