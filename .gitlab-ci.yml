@@ -6,31 +6,23 @@
 
 before_script:
   - echo "Before script section"
-  - echo "For example you might run an update here or install a build dependency"
-  - pwd
    
-after_script:
-  - echo "After script section"
-  - echo "For example you might do some cleanup here"
-   
-build1:
-  stage: build
-  script:
-    - echo "Setup nothing"
-   
-test1:
-  stage: test
-  script: 
-    - echo "Do a test here"
-    - echo "For example run a test suite"
-   
-test2:
-  stage: test
-  script: 
-    - echo "Do another parallel test here"
-    - echo "For example run a lint test"
-   
-deploy1:
-  stage: deploy
-  script:
-    - echo "Do your deploy here"
+
+CalibrationResult:
+    variables:
+        ATLAS_LOCAL_ROOT_BASE: /cvmfs/atlas.cern.ch/repo/ATLASLocalRootBase
+    script:
+        - ls
+        - pwd
+        - source /cvmfs/atlas.cern.ch/repo/ATLASLocalRootBase/user/atlasLocalSetup.sh
+        - rcSetup Base, 2.3.35
+        - rc find_packages
+        - rc compile
+
+        - rc test_ut --package Combination 
+
+
+#deploy1:
+#  stage: deploy
+#  script:
+#    - echo "Do your deploy here"
