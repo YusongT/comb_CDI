@@ -2,13 +2,13 @@
 # see https://docs.gitlab.com/ce/ci/yaml/README.html for all available options
 
 # you can delete this line if you're not using Docker
-image: "libsm:6"
+#image: "libsm6"
 
 before_script:
     - mkdir -p ../ci/comb_CDI
     - cp -r `pwd`/* ../ci/comb_CDI
     - cd ../ci/comb_CDI
-      #    - apt install libsm6
+    - apt install libsm6
    
 
 CalibrationResult:
