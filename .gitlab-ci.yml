@@ -19,6 +19,8 @@ CalibrationResult:
         - source /cvmfs/atlas.cern.ch/repo/ATLASLocalRootBase/user/atlasLocalSetup.sh
         - rcSetup Base, 2.3.35
         - which root
+        - uname -srv
+        - rpm -qa |grep libSM
         - rc find_packages
         - rc compile
 
