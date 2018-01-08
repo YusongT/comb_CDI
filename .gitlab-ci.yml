@@ -16,7 +16,7 @@ CalibrationResult:
     script:
         - ls
         - pwd
-        - set -e
+        - set +e
         - source /cvmfs/atlas.cern.ch/repo/ATLASLocalRootBase/user/atlasLocalSetup.sh
         - lsetup root
         - rcSetup Base, 2.3.35
