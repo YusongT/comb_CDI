@@ -2,12 +2,13 @@
 # see https://docs.gitlab.com/ce/ci/yaml/README.html for all available options
 
 # you can delete this line if you're not using Docker
-#image: "libsm6"
+image: "root"
 
 before_script:
     - mkdir -p ../ci/comb_CDI
     - cp -r `pwd`/* ../ci/comb_CDI
     - cd ../ci/comb_CDI
+    - which root
    
 
 CalibrationResult:
@@ -18,7 +19,6 @@ CalibrationResult:
         - pwd
         - set +e
         - source /cvmfs/atlas.cern.ch/repo/ATLASLocalRootBase/user/atlasLocalSetup.sh
-        - source /cvmfs/atlas.cern.ch/repo/ATLASLocalRootBase/packageSetups/atlasLocalROOTSetup.sh
         - rcSetup Base, 2.3.35
         - rc find_packages
         - rc compile
