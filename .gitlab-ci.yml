@@ -8,7 +8,6 @@ before_script:
     - mkdir -p ../ci/comb_CDI
     - cp -r `pwd`/* ../ci/comb_CDI
     - cd ../ci/comb_CDI
-    - apt install libsm6
    
 
 CalibrationResult:
@@ -19,7 +18,7 @@ CalibrationResult:
         - pwd
         - set +e
         - source /cvmfs/atlas.cern.ch/repo/ATLASLocalRootBase/user/atlasLocalSetup.sh
-        - lsetup root
+        - source /cvmfs/atlas.cern.ch/repo/ATLASLocalRootBase/packageSetups/atlasLocalROOTSetup.sh
         - rcSetup Base, 2.3.35
         - rc find_packages
         - rc compile
