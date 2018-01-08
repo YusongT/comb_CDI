@@ -8,6 +8,7 @@ before_script:
     - mkdir -p ../ci/comb_CDI
     - cp -r `pwd`/* ../ci/comb_CDI
     - cd ../ci/comb_CDI
+    - apt-get install libsm6
    
 
 CalibrationResult:
