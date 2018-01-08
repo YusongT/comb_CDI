@@ -5,7 +5,9 @@
 #image: "python:2.6"
 
 before_script:
-  - echo "Before script section"
+    - mkdir -p ../ci/comb_CDI
+    - cp -r `pwd`/* ../ci/comb_CDI
+    - cd ../ci/comb_CDI
    
 
 CalibrationResult:
@@ -14,6 +16,7 @@ CalibrationResult:
     script:
         - ls
         - pwd
+        - set +e
         - source /cvmfs/atlas.cern.ch/repo/ATLASLocalRootBase/user/atlasLocalSetup.sh
         - rcSetup Base, 2.3.35
         - rc find_packages
