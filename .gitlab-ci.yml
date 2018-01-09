@@ -20,8 +20,8 @@ before_script:
     - rc compile
   
 stages:
-    - build
     - test
+    - build
     - deploy
 
 #Build:
