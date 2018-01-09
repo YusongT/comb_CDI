@@ -12,7 +12,6 @@ before_script:
    
 
 Build:
-    stage : build
     variables:
         ATLAS_LOCAL_ROOT_BASE: /cvmfs/atlas.cern.ch/repo/ATLASLocalRootBase
     script:
@@ -25,7 +24,7 @@ Build:
         - rc compile
 
 Test:
-    stage: test
+    script:
         - rc test_ut --package Combination 
 
 
