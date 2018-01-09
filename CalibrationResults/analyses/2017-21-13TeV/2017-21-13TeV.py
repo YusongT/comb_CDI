@@ -220,18 +220,16 @@ all_cTag_calojets =  cTag_ttbar_extrapolated + cTag_mcbased_sf + cTag_ttc_sf_ext
 
 ####################################
 # all together for calo-jets
-
 all_calojets = ttbar_pdf_extrap \
                + ttc_sf_extrap \
                + ttc_tau_sf_extrap \
                + negative_tag_Zjet_sf + negative_tags_sf + all_cTag_calojets
 
-
 ####################################
 # The CDI file.
 
 master_cdi_file = all_calojets
-defaultSFs = master_cdi_file.make_cdi("MC16-CDI", "defaults.txt","cdi_eff_maps_Dec_8_2017.root","BTag_WP_Dec_8_2017.root","21")
+defaultSFs = master_cdi_file.make_cdi("MC16-CDI", "defaults.txt","cdi_eff_maps_Dec_20_2017.root","BTag_WP_Dec_8_2017.root","21")
 master_cdi_file.plot("MC16-CDI", effOnly=True)
 master_cdi_file.dump(linage=True, name="master-cdi-linage")
 master_cdi_file.plot("MC16-CDI-Tagger-Trends", effOnly=True, byTaggerEff=True)
