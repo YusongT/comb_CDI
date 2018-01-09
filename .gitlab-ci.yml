@@ -10,8 +10,13 @@ before_script:
     - cp -r `pwd`/* ../ci/comb_CDI
     - cd ../ci/comb_CDI
    
+stages:
+    - build
+    - test
+    - deploy
 
 Build:
+    stage: build
     variables:
         ATLAS_LOCAL_ROOT_BASE: /cvmfs/atlas.cern.ch/repo/ATLASLocalRootBase
     script:
@@ -23,6 +28,9 @@ Build:
         - rc find_packages
         - rc compile
 
+Test:
+    stage: test
+    script:
         - rc test_ut --package Combination 
 
 
