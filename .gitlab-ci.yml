@@ -11,7 +11,8 @@ before_script:
     - cd ../ci/comb_CDI
    
 
-CalibrationResult:
+Build:
+    stage : build
     variables:
         ATLAS_LOCAL_ROOT_BASE: /cvmfs/atlas.cern.ch/repo/ATLASLocalRootBase
     script:
@@ -23,7 +24,9 @@ CalibrationResult:
         - rc find_packages
         - rc compile
 
-#        - rc test_ut --package Combination 
+Test:
+    stage: test
+        - rc test_ut --package Combination 
 
 
 #deploy1:
