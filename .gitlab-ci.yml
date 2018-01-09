@@ -23,8 +23,6 @@ Build:
         - rc find_packages
         - rc compile
 
-Test:
-    script:
         - rc test_ut --package Combination 
 
 
