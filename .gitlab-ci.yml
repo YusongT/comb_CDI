@@ -17,7 +17,6 @@ CalibrationResults:
     variables:
         ATLAS_LOCAL_ROOT_BASE: /cvmfs/atlas.cern.ch/repo/ATLASLocalRootBase
     script:
-        - ls /afs/cern.ch/
         - pwd
         - set +e # Disable errexit 
         - source ${ATLAS_LOCAL_ROOT_BASE}/user/atlasLocalSetup.sh
@@ -27,4 +26,9 @@ CalibrationResults:
         - rc compile
         - rc test_ut --package Combination  
         - ls ../comb_CDI/
+        - cd CalibrationResults
+        - rm -rf *.html
+        - rm -rf *.tag.gz
+        - source scripts/runall.sh
+        - cd ..
 
