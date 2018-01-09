@@ -9,34 +9,20 @@ before_script:
     - mkdir -p ../ci/comb_CDI
     - cp -r `pwd`/* ../ci/comb_CDI
     - cd ../ci/comb_CDI
-    - ls
-    - pwd
-    - set +e
-    - source /cvmfs/atlas.cern.ch/repo/ATLASLocalRootBase/user/atlasLocalSetup.sh
-    - rcSetup Base, 2.3.35
-    - rc find_packages
-    - rc compile
-  
 
-#Build:
-#    stage: build
-#    variables:
-#        ATLAS_LOCAL_ROOT_BASE: /cvmfs/atlas.cern.ch/repo/ATLASLocalRootBase
-#    script:
-#        - ls
-#        - pwd
-#        - set +e
-#        - source /cvmfs/atlas.cern.ch/repo/ATLASLocalRootBase/user/atlasLocalSetup.sh
-#        - rcSetup Base, 2.3.35
-#        - rc find_packages
-#        - rc compile
-
-Test:
+CalibrationResults:
+    tags:
+        - cvmfs
+    variables:
+        ATLAS_LOCAL_ROOT_BASE: /cvmfs/atlas.cern.ch/repo/ATLASLocalRootBase
     script:
-        - rc test_ut --package Combination 
+        - ls
+        - pwd
+        - set +e
+        - source {ATLAS_LOCAL_ROOT_BASE}/user/atlasLocalSetup.sh
+        - set -e
+        - rcSetup Base, 2.3.35
+        - rc find_packages
+        - rc compile
+        - rc test_ut --package Combination  
 
-
-#deploy1:
-#  stage: deploy
-#  script:
-#    - echo "Do your deploy here"
