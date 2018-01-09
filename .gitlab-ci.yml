@@ -6,8 +6,6 @@ image: lukasheinrich/recast_cvmfs_assisted:20161231
 
 
 before_script:
-    variables:
-        ATLAS_LOCAL_ROOT_BASE: /cvmfs/atlas.cern.ch/repo/ATLASLocalRootBase
     - mkdir -p ../ci/comb_CDI
     - cp -r `pwd`/* ../ci/comb_CDI
     - cd ../ci/comb_CDI
@@ -19,8 +17,6 @@ before_script:
     - rc find_packages
     - rc compile
   
-stages:
-    - test
 
 #Build:
 #    stage: build
@@ -36,7 +32,6 @@ stages:
 #        - rc compile
 
 Test:
-    stage: test
     script:
         - rc test_ut --package Combination 
 
