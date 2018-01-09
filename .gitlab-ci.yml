@@ -19,7 +19,8 @@ CalibrationResults:
         - ls
         - pwd
         - set +e # Disable errexit 
-        - source {ATLAS_LOCAL_ROOT_BASE}/user/atlasLocalSetup.sh
+        - source ${ATLAS_LOCAL_ROOT_BASE}/user/atlasLocalSetup.sh
+        - set -e
         - rcSetup Base, 2.3.35
         - rc find_packages
         - rc compile
