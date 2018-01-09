@@ -6,27 +6,36 @@ image: lukasheinrich/recast_cvmfs_assisted:20161231
 
 
 before_script:
+    variables:
+        ATLAS_LOCAL_ROOT_BASE: /cvmfs/atlas.cern.ch/repo/ATLASLocalRootBase
     - mkdir -p ../ci/comb_CDI
     - cp -r `pwd`/* ../ci/comb_CDI
     - cd ../ci/comb_CDI
-   
+    - ls
+    - pwd
+    - set +e
+    - source /cvmfs/atlas.cern.ch/repo/ATLASLocalRootBase/user/atlasLocalSetup.sh
+    - rcSetup Base, 2.3.35
+    - rc find_packages
+    - rc compile
+  
 stages:
     - build
     - test
     - deploy
 
-Build:
-    stage: build
-    variables:
-        ATLAS_LOCAL_ROOT_BASE: /cvmfs/atlas.cern.ch/repo/ATLASLocalRootBase
-    script:
-        - ls
-        - pwd
-        - set +e
-        - source /cvmfs/atlas.cern.ch/repo/ATLASLocalRootBase/user/atlasLocalSetup.sh
-        - rcSetup Base, 2.3.35
-        - rc find_packages
-        - rc compile
+#Build:
+#    stage: build
+#    variables:
+#        ATLAS_LOCAL_ROOT_BASE: /cvmfs/atlas.cern.ch/repo/ATLASLocalRootBase
+#    script:
+#        - ls
+#        - pwd
+#        - set +e
+#        - source /cvmfs/atlas.cern.ch/repo/ATLASLocalRootBase/user/atlasLocalSetup.sh
+#        - rcSetup Base, 2.3.35
+#        - rc find_packages
+#        - rc compile
 
 Test:
     stage: test
