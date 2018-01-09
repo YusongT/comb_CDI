@@ -17,13 +17,8 @@ CalibrationResult:
     script:
         - ls
         - pwd
-        - set +e
         - source /cvmfs/atlas.cern.ch/repo/ATLASLocalRootBase/user/atlasLocalSetup.sh
         - rcSetup Base, 2.3.35
-        - root -l /cvmfs/atlas.cern.ch/repo/sw/ASG/AnalysisBase/2.3.35/RootCore/scripts/load_packages.C
-        - which root
-        - uname -srv
-        - rpm -qa |grep libSM
         - rc find_packages
         - rc compile
 
