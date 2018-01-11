@@ -6,10 +6,20 @@ image: lukasheinrich/recast_cvmfs_assisted:20161231
 
 
 before_script:
-    - ls ../comb_CDI/
+    - ls ../comb_CDI/CalibrationResults/
     - mkdir -p ../ci/comb_CDI
     - cp -r `pwd`/* ../ci/comb_CDI
     - cd ../ci/comb_CDI
+
+
+TestSubmission:
+    tags:
+        - cvmfs
+    script:
+        - cd CDI_input_files
+        - source runTest.sh
+        - echo "Running Unit Tests to check the submission test structure "
+        - python test/ut_CheckInputFiles.py
 
 CalibrationResults:
     tags:
