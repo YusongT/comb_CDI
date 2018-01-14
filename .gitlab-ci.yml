@@ -30,7 +30,10 @@ TestInputs:
     tags:
         - cvmfs
     script:
-        - echo "Test"
+        - cd CDI_input_files
+        - chmod +x runTest.sh
+        - echo "./runTest.sh all"
+        - ./runTest.sh all
 CalibrationResults:
     stage: build
     tags:
