@@ -39,4 +39,6 @@ else
     args=''
 fi
 echo "python test/checkInputs.py $args"
+set -e
 python test/checkInputs.py $args
+
