@@ -42,3 +42,31 @@ echo "python test/checkInputs.py $args"
 set -e
 python test/checkInputs.py $args
 
+if [ "$1" = "bjets" ]
+then
+    echo "git add $CDIBJETS/*.txt"
+    git add $CDIBJETS/*.txt 
+    echo "git commit -m 'bjets text input submission'"
+    git commit -m "bjets text input sumbision"
+    echo "git push origin master"
+    git push origin master
+elif [ "$1" = "cjets" ]
+then
+    echo "git add $CDICJETS/*.txt"
+    git add $CDICJETS/*.txt 
+    echo "git commit -m 'cjets text input submission'"
+    git commit -m "cjets text input sumbision"
+    echo "git push origin master"
+    git push origin master
+
+elif [ "$1" = "ljets" ]
+then
+    echo "git add $CDILJETS/*.txt"
+    git add $CDILJETS/*.txt 
+    echo "git commit -m 'ljets text input submission'"
+    git commit -m "ljets text input sumbision"
+    echo "git push origin master"
+    git push origin master
+fi
+
+
