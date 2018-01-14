@@ -23,14 +23,14 @@ if args.all:
 if args.bjets:
     result = runTest(loc.BJETS)
     if not result:
-        sys.exit()
+        sys.exit("Test failed")
 
 if args.cjets:
     result = runTest(loc.BJETS)
     if not result:
-        sys.exit()
+        sys.exit("Test failed")
 
 if args.ljets:
     result = runTest(loc.LJETS)
     if not result:
-        sys.exit()
+        sys.exit("Test failed")
