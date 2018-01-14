@@ -5,9 +5,9 @@ export CDIROOT="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
 
 export CDITEST=$CDIROOT/test
 export CDITESTDATA=$CDIROOT/testdata
-export CDIBJETS=$CDIROOT/bjets
-export CDICJETS=$CDIROOT/cjets
-export CDILJETS=$CDIROOT/ljets
+export CDIBJETS=$CDIROOT/bjets/ttbar_pdf
+export CDICJETS=$CDIROOT/cjets/ttbarC
+export CDILJETS=$CDIROOT/ljets/negative_tags
 export CDIROUTINES=$CDIROOT/routines
 
 # Export PYTHONPATH

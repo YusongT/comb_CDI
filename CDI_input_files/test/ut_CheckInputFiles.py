@@ -78,6 +78,28 @@ class TestCheckInputs(unittest.TestCase):
         test = checkOccurences(analysis)
         self.assertFalse(test[0])
 
+    def test_checkInput(self):
+        print "\nRunning TestCheckInput: test_checkInput"
+        with open(loc.TESTDATA + 'bjet_test.txt') as input:
+            analysis = input.read()
+        tests = checkInput(analysis)
+        result = printTest(tests)
+        self.assertTrue(result[0])
+
+        with open(loc.TESTDATA + 'wrong_bjet_test.txt') as input:
+            analysis = input.read()
+        tests = checkInput(analysis)
+        result = printTest(tests)
+        self.assertFalse(result[0])
+
+    def test_runTest(self):
+        print "\nRunning TestCheckInput: test_runTest"
+        runTest(loc.BJETS)
+        runTest(loc.CJETS)
+        runTest(loc.LJETS)
+        
+
+
 
 
 if __name__ == '__main__':

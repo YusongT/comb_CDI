@@ -4,7 +4,7 @@
 # Import section
 from routines.submission import tagger, WP, algorithm, sample, flavour, loc, testfile
 import re
-
+import glob, os
 def checkAnalysis(string):
     '''
     Test if Analysis is inside the text input
@@ -55,22 +55,22 @@ def checkAnalysisArguments(string):
         return tests
 
 def checkBrackets(string):
-    leftBraces = string.count('{')
-    rightBraces = string.count('}')
-    leftBrackets = string.count('(')
-    rightBrackets = string.count(')')
+    leftBrackets = string.count('{')
+    rightBrackets = string.count('}')
+    leftBraces = string.count('(')
+    rightBraces = string.count(')')
     tests = {}
     if leftBraces == rightBraces:
         testBraces = (True,'')
     else:
         testBraces = (False, 'Error: non closing braces! "{": %d, "}": %d'%(leftBraces, rightBraces))
-    tests['{}'] = testBraces
+    tests['()'] = testBraces
 
     if leftBrackets == rightBrackets:
         testBrackets = (True,'')
     else:
         testBrackets = (False, 'Error: non closing brackets! "(": %d, ")": %d'%(leftBrackets, rightBrackets))
-    tests['()'] = testBrackets
+    tests['{}'] = testBrackets
     return tests
 
 def parseBins(string):
@@ -104,9 +104,67 @@ def checkOccurences(string):
     unique_sys = set(sys)
     for el in unique_sys:
         if sys.count(el) != len(bins):
-            message = 'WARNING: number of "sys(%s)" (%d) does not match number of "bin()" (%d)'%(el,sys.count(el),len(bins))
+            message = '\tWARNING: number of "sys(%s)" (%d) does not match number of "bin()" (%d)'%(el,sys.count(el),len(bins))
             error += message + '\n'
 
     return (test,error)
-        
 
+arguments = { 0 : 'Sample', 
+              1 : 'Flavour',    
+              2 : 'Tagger',    
+              3 : 'Working Point',    
+              4 : 'Algorithm',    
+        }
+
+lsTest = ['Test Analysis', 'Test Analysis Arguments', 'Test Braces', 'Test Brackets', 'Test Bins', 'Test Occurences']
+def printTest(tests):
+    passed = True
+    message = ''
+    for el in lsTest:
+        if type(tests[el]) == tuple:
+            message += '%s : %s \n\t%s \n'%(el, tests[el][0], tests[el][1])
+            if tests[el][0] == False:
+                passed = False
+        elif type(tests[el]) == dict:
+            message += '%s: \n'%el
+            for t in tests[el]:
+                for i in range(len(tests[el][t])):
+                    message += '\tTest %s : %s \n \t%s\n'%(arguments[i], tests[el][t][i][0], tests[el][t][i][1])
+                    if tests[el][t][i][0] == False:
+                        passed = False
+    return (passed, message)
+
+def checkInput(string):
+    tests = {}
+    tests['Test Analysis'] = checkAnalysis(string)
+    tests['Test Analysis Arguments'] = checkAnalysisArguments(string)
+    brackets = checkBrackets(string)
+    tests['Test Brackets'] = brackets['{}']
+    tests['Test Braces'] = brackets['()']
+    tests['Test Bins'] = checkBins(string)
+    tests['Test Occurences'] = checkOccurences(string)
+    return tests
+
+def runTest(location):
+    passed = True
+    print "Running tests for submitted text files."
+    print "Location: %s"%location
+    fullresult = []
+    files = glob.glob(location + '*.txt')
+    for f in files:
+        with open(f) as input:
+            print "\033[94mFile: %s\033[0m"%os.path.basename(f)
+            text = input.read()
+            result = printTest(checkInput(text))
+            if not result[0]:
+                fullresult.append((f,'\033[91m Failed \033[0m'))
+                passed = False
+                print result[1]
+            else: 
+                print '\033[92m OK \033[0m'
+                fullresult.append((f,'\033[92m OK \033[0m'))
+    print "\n\033[95mSummary of the result: \033[0m"
+    for element in fullresult:
+        stream = '%-*s : \t%s'%(60,os.path.basename(element[0]),element[1])
+        print stream
+    return passed

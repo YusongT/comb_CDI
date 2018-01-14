@@ -3,7 +3,7 @@ Analysis(ttbarC,charm,DL1,HybBEff_70,AntiKt4EMTopoJets){
    meta_data_s(Hadronization, Pythia8EvtGen) 
    meta_data_s (OperatingPoint, 0.0) 
    
-   bin(25<pt<40,0<abseta<2.5) 
+   bin(20<pt<40,0<abseta<2.5) 
    { 
       central_value(1.06260632052,0.0560535808163)  
       sys(FT_EFF_ttbar_ISR,-3.4 %) 

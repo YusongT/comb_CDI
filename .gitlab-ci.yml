@@ -11,8 +11,12 @@ before_script:
     - cp -r `pwd`/* ../ci/comb_CDI
     - cd ../ci/comb_CDI
 
+stages:
+    - test
+    - build
 
 TestSubmission:
+    stage: test
     tags:
         - cvmfs
     script:
@@ -21,9 +25,19 @@ TestSubmission:
         - echo "Running Unit Tests to check the submission test structure "
         - python test/ut_CheckInputFiles.py
 
-CalibrationResults:
+TestInputs:
+    stage: test
     tags:
         - cvmfs
+    script:
+        - echo "Test"
+CalibrationResults:
+    stage: build
+    tags:
+        - cvmfs
+    artifacts:
+        paths:
+            - CalibrationResults/2017-21-13TeV-MC16-CDI.root
     variables:
         ATLAS_LOCAL_ROOT_BASE: /cvmfs/atlas.cern.ch/repo/ATLASLocalRootBase
     script:
