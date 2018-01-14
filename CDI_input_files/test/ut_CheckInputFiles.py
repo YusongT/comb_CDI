@@ -92,13 +92,6 @@ class TestCheckInputs(unittest.TestCase):
         result = printTest(tests)
         self.assertFalse(result[0])
 
-    def test_runTest(self):
-        print "\nRunning TestCheckInput: test_runTest"
-        runTest(loc.BJETS)
-        runTest(loc.CJETS)
-        runTest(loc.LJETS)
-        
-
 
 
 
