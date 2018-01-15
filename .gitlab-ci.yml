@@ -6,11 +6,8 @@ image: lukasheinrich/recast_cvmfs_assisted:20161231
 
 
 before_script:
-    - ls ../comb_CDI/CalibrationResults/
-    - mkdir -p ../ci/comb_CDI
-    - cp -r `pwd`/* ../ci/comb_CDI
-    - cd ../ci/comb_CDI
-
+    - ls 
+  
 stages:
     - test
     - build
