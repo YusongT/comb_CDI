@@ -40,7 +40,7 @@ CalibrationResults:
         - cvmfs
     artifacts:
         paths:
-            - ../ci/comb_CDI/CalibrationResults/2017-21-13TeV-MC16-CDI.root
+            - CalibrationResults/*
     variables:
         ATLAS_LOCAL_ROOT_BASE: /cvmfs/atlas.cern.ch/repo/ATLASLocalRootBase
     script:
