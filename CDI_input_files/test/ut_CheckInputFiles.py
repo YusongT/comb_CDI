@@ -19,7 +19,7 @@ class TestCheckInputs(unittest.TestCase):
         self.assertFalse(test1[0])
         self.assertFalse(test2[0])
         self.assertTrue(test3[0])
-        self.assertEqual(test1[1], '"Analysis()" not found in file, please check the spelling.')
+        self.assertEqual(test1[1], '"Analysis()" not found in file, please check the spelling.\n')
 
     def test_checkAnalysisArguments(self):
         print "\nRunning TestCheckInputs: test_checkAnalysisArguments"
