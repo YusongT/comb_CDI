@@ -14,7 +14,7 @@ def checkAnalysis(string):
         error = ''
     else:
         test = False
-        error = '"Analysis()" not found in file, please check the spelling.'
+        error = '"Analysis()" not found in file, please check the spelling.\n'
     return (test, error)
 
 def parseAnalysis(string):
@@ -37,7 +37,7 @@ def checkAnalysisArguments(string):
     tests = {}
     if not match:
         test = False
-        err = 'Error: Impossible to parse the Analysis(,,,,) line:\n\tCorrect syntax: Analysis(sample, flavour, tagger, WP, algorithm)\n\t Example: Analysis(ttbar_PDF, bottom, MV2c10, FixedCutBEff_60, AntiKt4EMTopoJets)'
+        err = 'Error: Impossible to parse the Analysis(,,,,) line:\n\tCorrect syntax: Analysis(sample, flavour, tagger, WP, algorithm)\n\t Example: Analysis(ttbar_PDF, bottom, MV2c10, FixedCutBEff_60, AntiKt4EMTopoJets)\n'
         tests['Error'] = [(test, err)]
     else:
         for index, m in enumerate(match):
@@ -63,13 +63,13 @@ def checkBrackets(string):
     if leftBraces == rightBraces:
         testBraces = (True,'')
     else:
-        testBraces = (False, 'Error: non closing braces! "{": %d, "}": %d'%(leftBraces, rightBraces))
+        testBraces = (False, 'Error: non closing braces! "(": %d, ")": %d'%(leftBraces, rightBraces))
     tests['()'] = testBraces
 
     if leftBrackets == rightBrackets:
         testBrackets = (True,'')
     else:
-        testBrackets = (False, 'Error: non closing brackets! "(": %d, ")": %d'%(leftBrackets, rightBrackets))
+        testBrackets = (False, 'Error: non closing brackets! "{": %d, "}": %d\n'%(leftBrackets, rightBrackets))
     tests['{}'] = testBrackets
     return tests
 
