@@ -15,6 +15,10 @@ export CDIROUTINES=$CDIROOT/routines
 # Export PYTHONPATH
 export PYTHONPATH=$PYTHONPATH:$CDITEST:$CDIROUTINES
 
+#export ATLAS_LOCAL_ROOT_BASE=/cvmfs/atlas.cern.ch/repo/ATLASLocalRootBase
+#source ${ATLAS_LOCAL_ROOT_BASE}/user/atlasLocalSetup.sh
+#setupATLAS
+#lsetup git
 if [ "$1" = "bjets" ]
 then
     echo "git pull origin master"
@@ -42,7 +46,7 @@ fi
 echo "python test/checkInputs.py $args"
 set -e
 python test/checkInputs.py $args
-
+set +e
 if [ "$1" = "bjets" ]
 then
     echo "git add $CDIBJETS/*.txt"
