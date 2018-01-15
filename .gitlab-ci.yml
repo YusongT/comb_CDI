@@ -34,28 +34,28 @@ TestInputs:
         - chmod +x runTest.sh
         - echo "./runTest.sh all"
         - ./runTest.sh all
-#CalibrationResults:
-#    stage: build
-#    tags:
-#        - cvmfs
-#    artifacts:
-#        paths:
-#            - CalibrationResults/2017-21-13TeV-MC16-CDI.root
-#    variables:
-#        ATLAS_LOCAL_ROOT_BASE: /cvmfs/atlas.cern.ch/repo/ATLASLocalRootBase
-#    script:
-#        - pwd
-#        - set +e # Disable errexit 
-#        - source ${ATLAS_LOCAL_ROOT_BASE}/user/atlasLocalSetup.sh
-#        - set -e
-#        - rcSetup Base, 2.3.35 || echo ignore alrb
-#        - rc find_packages
-#        - rc compile
-#        - rc test_ut --package Combination  
-#        - ls ../comb_CDI/
-#        - cd CalibrationResults
-#        - rm -rf *.html
-#        - rm -rf *.tag.gz
-#        - source scripts/runall.sh
-#        - cd ..
+CalibrationResults:
+    stage: build
+    tags:
+        - cvmfs
+    artifacts:
+        paths:
+            - ../ci/comb_CDI/CalibrationResults/2017-21-13TeV-MC16-CDI.root
+    variables:
+        ATLAS_LOCAL_ROOT_BASE: /cvmfs/atlas.cern.ch/repo/ATLASLocalRootBase
+    script:
+        - pwd
+        - set +e # Disable errexit 
+        - source ${ATLAS_LOCAL_ROOT_BASE}/user/atlasLocalSetup.sh
+        - set -e
+        - rcSetup Base, 2.3.35 || echo ignore alrb
+        - rc find_packages
+        - rc compile
+        - rc test_ut --package Combination  
+        - ls ../comb_CDI/
+        - cd CalibrationResults
+        - rm -rf *.html
+        - rm -rf *.tag.gz
+        - source scripts/runall.sh
+        - cd ..
 
