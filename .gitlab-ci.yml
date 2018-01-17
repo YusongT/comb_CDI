@@ -38,12 +38,12 @@ Produce:
     tags:
         - cvmfs
     variables:
-        BJETS: "/builds/atlas-ftag-calibration/comb_CDI/CDI_input_files/bjets/ttbar_pdf"
-        CJETS: "/builds/atlas-ftag-calibration/comb_CDI/CDI_input_files/cjets/ttbarC"
-        LJETS: "/builds/atlas-ftag-calibration/comb_CDI/CDI_input_files/ljets/negative_tags"
-        NEWBJETS: "/builds/atlas-ftag-calibration/comb_CDI/CalibrationResults/analyses/2017-21-13TeV/bjets/ttbar_pdf"
-        NEWCJETS: "/builds/atlas-ftag-calibration/comb_CDI/CalibrationResults/analyses/2017-21-13TeV/cjets/ttbarC"
-        NEWLJETS: "/builds/atlas-ftag-calibration/comb_CDI/CalibrationResults/analyses/2017-21-13TeV/ljets/negative_tags"
+        BJETS: /builds/atlas-ftag-calibration/comb_CDI/CDI_input_files/bjets/ttbar_pdf
+        CJETS: /builds/atlas-ftag-calibration/comb_CDI/CDI_input_files/cjets/ttbarC
+        LJETS: /builds/atlas-ftag-calibration/comb_CDI/CDI_input_files/ljets/negative_tags
+        NEWBJETS: /builds/atlas-ftag-calibration/comb_CDI/CalibrationResults/analyses/2017-21-13TeV/bjets/ttbar_pdf
+        NEWCJETS: /builds/atlas-ftag-calibration/comb_CDI/CalibrationResults/analyses/2017-21-13TeV/cjets/ttbarC
+        NEWLJETS: /builds/atlas-ftag-calibration/comb_CDI/CalibrationResults/analyses/2017-21-13TeV/ljets/negative_tags
 
     script:
         #        - mkdir -p ../ci/
@@ -61,7 +61,9 @@ Produce:
         - mkdir -p $CJETS/$Month$Year
         - mkdir -p $LJETS/$Month$Year
         # Test path 
-        #
+        - echo $NEWBJETS
+        - echo $NEWCJETS
+        - echo $NEWLJETS
         # Clean archives
         - set +e
         - git rm $BJETS/$Month$Year/*.txt
