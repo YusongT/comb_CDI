@@ -43,7 +43,7 @@ Produce:
         - git checkout -b CI
         - git add bjets/ttbar_pdf/*.txt
         - git commit -m "[skip ci] Bjets"
-        - git push origin CI:master
+        - git push origin CI
 
 CalibrationResults:
     stage: build
