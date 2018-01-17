@@ -56,37 +56,37 @@ Produce:
         - cd CDI_input_files
         - ls
         - pwd
-          # Create archive file
+        # Create archive file
         - mkdir -p $BJETS/$Month$Year
         - mkdir -p $CJETS/$Month$Year
         - mkdir -p $LJETS/$Month$Year
-          # Clean archives
+        # Clean archives
         - git rm $BJETS/$Month$Year/*.txt
         - git rm $CJETS/$Month$Year/*.txt
         - git rm $LJETS/$Month$Year/*.txt
-          # Copy submitted files to archive
+        # Copy submitted files to archive
         - cp $BJETS/*.txt $BJETS/$Month$Year/
         - cp $CJETS/*.txt $CJETS/$Month$Year/
         - cp $LJETS/*.txt $LJETS/$Month$Year/
-          # Create new PFlow + Track jets
+        # Create new PFlow + Track jets
         - python convertInputFiles.py # Produce the PFlow, Track and VR Track Jets
-          # Synchronise + prepare Calibration Results for the build
+        # Synchronise + prepare Calibration Results for the build
         - git add $BJETS/$Month$Year/*.txt
         - git add $CJETS/$Month$Year/*.txt
         - git add $LJETS/$Month$Year/*.txt
-          # Remove previous files
+        # Remove previous files
         - git rm $NEWBJETS/*.txt
         - git rm $NEWCJETS/*.txt
         - git rm $NEWLJETS/*.txt
-          # Move new files to CalibrationResults
+        # Move new files to CalibrationResults
         - cp $BJETS/*.txt $NEWBJETS/
         - cp $CJETS/*.txt $NEWCJETS/
         - cp $LJETS/*.txt $NEWLJETS/
-          # Add them
+        # Add them
         - git add $NEWBJETS/*.txt
         - git add $NEWCJETS/*.txt
         - git add $NEWLJETS/*.txt
-          # Push everything
+        # Push everything
         - git commit -m "[skip ci] Synchronise submission and CalibrationResults"
         - git push https://${USERNAME}:${PERSONAL_TOKEN}@gitlab.cern.ch/atlas-ftag-calibration/comb_CDI.git HEAD:master
 
