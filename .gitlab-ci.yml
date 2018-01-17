@@ -60,10 +60,14 @@ Produce:
         - mkdir -p $BJETS/$Month$Year
         - mkdir -p $CJETS/$Month$Year
         - mkdir -p $LJETS/$Month$Year
+        # Test path 
+        #
         # Clean archives
+        - set +e
         - git rm $BJETS/$Month$Year/*.txt
         - git rm $CJETS/$Month$Year/*.txt
         - git rm $LJETS/$Month$Year/*.txt
+        - set -e
         # Copy submitted files to archive
         - cp $BJETS/*.txt $BJETS/$Month$Year/
         - cp $CJETS/*.txt $CJETS/$Month$Year/
@@ -75,9 +79,11 @@ Produce:
         - git add $CJETS/$Month$Year/*.txt
         - git add $LJETS/$Month$Year/*.txt
         # Remove previous files
+        - set +e
         - git rm $NEWBJETS/*.txt
         - git rm $NEWCJETS/*.txt
         - git rm $NEWLJETS/*.txt
+        - set -e
         # Move new files to CalibrationResults
         - cp $BJETS/*.txt $NEWBJETS/
         - cp $CJETS/*.txt $NEWCJETS/
