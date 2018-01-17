@@ -38,18 +38,18 @@ Produce:
     tags:
         - cvmfs
     script:
-        - mkdir -p ../ci/
-        - cd ../ci/
-        - echo ${CI_JOB_TOKEN}
-        - git clone https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.cern.ch/atlas-ftag-calibration/comb_CDI.git
-        - cd comb_CDI
-        - cd CDI_input_files
+        #        - mkdir -p ../ci/
+        #        - cd ../ci/
+        # - echo ${CI_JOB_TOKEN}
+        # - git clone https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.cern.ch/atlas-ftag-calibration/comb_CDI.git
+        # - cd comb_CDI
+         - cd CDI_input_files
         - ls
         - pwd
         - python convertInputFiles.py
         - git add bjets/ttbar_pdf/*.txt
         - git commit -m "[skip ci] Bjets"
-        - git push https://${USERNAME}:${PERSONAL_TOKEN}@gitlab.cern.ch/atlas-ftag-calibration/comb_CDI.git
+        - git push https://${USERNAME}:${PERSONAL_TOKEN}@gitlab.cern.ch/atlas-ftag-calibration/comb_CDI.git HEAD:master
 
 CalibrationResults:
     stage: build
