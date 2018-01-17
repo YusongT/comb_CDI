@@ -46,11 +46,10 @@ Produce:
         - cd CDI_input_files
         - ls
         - pwd
-        - git checkout -b CI
         - python convertInputFiles.py
         - git add bjets/ttbar_pdf/*.txt
         - git commit -m "[skip ci] Bjets"
-        - git push origin CI
+        - git push https://${USERNAME}:${PERSONAL_TOKEN}@gitlab.cern.ch/atlas-ftag-calibration/comb_CDI.git
 
 CalibrationResults:
     stage: build
