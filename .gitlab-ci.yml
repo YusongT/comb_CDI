@@ -10,6 +10,7 @@ before_script:
   
 stages:
     - test
+    - produce
     - build
 
 TestSubmission:
@@ -31,6 +32,19 @@ TestInputs:
         - chmod +x runTest.sh
         - echo "./runTest.sh all"
         - ./runTest.sh all
+
+Produce:
+    stage: produce
+    tags:
+        - cvmfs
+    script:
+        - cd CDI_input_files
+        - source runTest.sh
+        - python convertInputFiles.py
+        - git add $BJETS/*
+        - git commit -m "[skip ci] Bjets"
+        - git push origin master
+
 CalibrationResults:
     stage: build
     tags:
