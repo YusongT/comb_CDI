@@ -49,7 +49,7 @@ Produce:
         - python convertInputFiles.py
         - git add bjets/ttbar_pdf/*.txt
         - git commit -m "[skip ci] Bjets"
-        - git push https://${USERNAME}:${CI_JOB_TOKEN}@gitlab.cern.ch/atlas-ftag-calibration/comb_CDI.git HEAD:master
+        - git push https://${USERNAME}:${PERSONAL_TOKEN}@gitlab.cern.ch/atlas-ftag-calibration/comb_CDI.git HEAD:master
 
 CalibrationResults:
     stage: build
