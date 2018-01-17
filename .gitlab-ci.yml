@@ -43,7 +43,7 @@ Produce:
         # - echo ${CI_JOB_TOKEN}
         # - git clone https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.cern.ch/atlas-ftag-calibration/comb_CDI.git
         # - cd comb_CDI
-         - cd CDI_input_files
+        - cd CDI_input_files
         - ls
         - pwd
         - python convertInputFiles.py
