@@ -38,7 +38,10 @@ Produce:
     tags:
         - cvmfs
     script:
-        - cd CDI_input_files
+        - mkdir -p ../ci/
+        - cd ../ci/
+        - git clone http://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.cern.ch/atlas-ftag-calibration/comb_CDI.git
+        - cd comb_CDI/CDI_input_files
         - python convertInputFiles.py
         - git checkout -b CI
         - git add bjets/ttbar_pdf/*.txt
