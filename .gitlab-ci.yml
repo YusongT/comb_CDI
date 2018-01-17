@@ -41,7 +41,7 @@ Produce:
         - mkdir -p ../ci/
         - cd ../ci/
         - echo ${CI_JOB_TOKEN}
-        - git clone http://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.cern.ch/atlas-ftag-calibration/comb_CDI.git
+        - git clone https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.cern.ch/atlas-ftag-calibration/comb_CDI.git
         - cd comb_CDI/CDI_input_files
         - python convertInputFiles.py
         - git checkout -b CI
