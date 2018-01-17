@@ -40,7 +40,6 @@ Produce:
     script:
         - cd CDI_input_files
         - python convertInputFiles.py
-        - git remote add origin https://:@gitlab.cern.ch:8443/atlas-ftag-calibration/comb_CDI.git
         - git checkout -b CI
         - git add bjets/ttbar_pdf/*.txt
         - git commit -m "[skip ci] Bjets"
