@@ -40,9 +40,10 @@ Produce:
     script:
         - cd CDI_input_files
         - python convertInputFiles.py
+        - git checkout -b CI
         - git add bjets/ttbar_pdf/*.txt
         - git commit -m "[skip ci] Bjets"
-        - git push origin <curr branch?>:<remote branch?>
+        - git push origin CI:master
 
 CalibrationResults:
     stage: build
