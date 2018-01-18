@@ -102,6 +102,7 @@ Produce:
         - git rm $NEWLJETS/*.txt
         - set -e
         # Move new files to CalibrationResults
+        - ls $NEWBJETS
         - cp $BJETS/*.txt $NEWBJETS/
         - cp $CJETS/*.txt $NEWCJETS/
         - cp $LJETS/*.txt $NEWLJETS/
