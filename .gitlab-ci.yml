@@ -125,8 +125,10 @@ CalibrationResults:
             - CalibrationResults/*
     variables:
         ATLAS_LOCAL_ROOT_BASE: /cvmfs/atlas.cern.ch/repo/ATLASLocalRootBase
+        BuildNumber: ${CI_JOB_ID}
     script:
         - pwd
+        - echo ${BuildNumber}
         - set +e # Disable errexit 
         - source ${ATLAS_LOCAL_ROOT_BASE}/user/atlasLocalSetup.sh
         - set -e
