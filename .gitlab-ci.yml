@@ -111,8 +111,10 @@ Produce:
         - git add $NEWCJETS/*.txt
         - git add $NEWLJETS/*.txt
         # Push everything
+        - set +e
         - git commit -m "[skip ci] Synchronise submission and CalibrationResults"
         - git push https://${USERNAME}:${PERSONAL_TOKEN}@gitlab.cern.ch/atlas-ftag-calibration/comb_CDI.git HEAD:master
+        - set -e
 
 CalibrationResults:
     stage: build
