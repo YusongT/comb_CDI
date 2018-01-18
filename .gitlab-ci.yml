@@ -70,21 +70,16 @@ Produce:
         - mkdir -p $BARCHIVE
         - mkdir -p $CARCHIVE
         - mkdir -p $LARCHIVE
-        # Test path 
-        - echo $BARCHIVE
-        - echo $CARCHIVE
-        - echo $LARCHIVE
+        # Keep archives
+        - touch $BARCHIVE/.gitkeep
+        - touch $CARCHIVE/.gitkeep
+        - touch $LARCHIVE/.gitkeep
         # Clean archives
         - set +e
         - git rm $BARCHIVE/*.txt
         - git rm $CARCHIVE/*.txt
         - git rm $LARCHIVE/*.txt
         - set -e
-        # Test path 
-        - echo $BARCHIVE
-        - echo $CARCHIVE
-        - echo $LARCHIVE
-
         # Copy submitted files to archive
         - cp $BJETS/*.txt $BARCHIVE/
         - cp $CJETS/*.txt $CARCHIVE/
@@ -92,9 +87,9 @@ Produce:
         # Create new PFlow + Track jets
         - python convertInputFiles.py # Produce the PFlow, Track and VR Track Jets
         # Synchronise + prepare Calibration Results for the build
-        - git add $BARCHIVE/*.txt
-        - git add $CARCHIVE/*.txt
-        - git add $LARCHIVE/*.txt
+        - git add $BARCHIVE/*
+        - git add $CARCHIVE/*
+        - git add $LARCHIVE/*
         # Remove previous files
         - set +e
         - git rm $NEWBJETS/*.txt
@@ -136,6 +131,7 @@ CalibrationResults:
         - source ${ATLAS_LOCAL_ROOT_BASE}/user/atlasLocalSetup.sh
         - set -e
         - rcSetup Base, 2.3.35 || echo ignore alrb
+        - git pull origin master
         - rc find_packages
         - rc compile
         - rc test_ut --package Combination  
