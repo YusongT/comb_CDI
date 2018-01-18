@@ -61,8 +61,7 @@ Produce:
         - BARCHIVE=$BJETS/archive/$Month$Year
         - CARCHIVE=$CJETS/archive/$Month$Year
         - LARCHIVE=$LJETS/archive/$Month$Year
-
-
+        - git pull origin master
         - cd CDI_input_files
         - ls
         - pwd
