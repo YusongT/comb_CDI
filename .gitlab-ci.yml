@@ -44,6 +44,11 @@ Produce:
         NEWBJETS: /builds/atlas-ftag-calibration/comb_CDI/CalibrationResults/analyses/2017-21-13TeV/bjets/ttbar_pdf
         NEWCJETS: /builds/atlas-ftag-calibration/comb_CDI/CalibrationResults/analyses/2017-21-13TeV/cjets/ttbarC
         NEWLJETS: /builds/atlas-ftag-calibration/comb_CDI/CalibrationResults/analyses/2017-21-13TeV/ljets/negative_tags
+        Month: $(date '+%B')
+        Year: $(date '+%Y')
+        BARCHIVE: $BJETS/archive/$Month$Year
+        CARCHIVE: $CJETS/archive/$Month$Year
+        LARCHIVE: $LJETS/archive/$Month$Year
 
     script:
         #        - mkdir -p ../ci/
@@ -51,35 +56,38 @@ Produce:
         # - echo ${CI_JOB_TOKEN}
         # - git clone https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.cern.ch/atlas-ftag-calibration/comb_CDI.git
         # - cd comb_CDI
-        - Month=$(date '+%B')
-        - Year=$(date '+%Y')
         - cd CDI_input_files
         - ls
         - pwd
         # Create archive file
-        - mkdir -p $BJETS/$Month$Year
-        - mkdir -p $CJETS/$Month$Year
-        - mkdir -p $LJETS/$Month$Year
+        - mkdir -p $BARCHIVE
+        - mkdir -p $CARCHIVE
+        - mkdir -p $LARCHIVE
         # Test path 
-        - echo $NEWBJETS
-        - echo $NEWCJETS
-        - echo $NEWLJETS
+        - echo $BARCHIVE
+        - echo $CARCHIVE
+        - echo $LARCHIVE
         # Clean archives
         - set +e
-        - git rm $BJETS/$Month$Year/*.txt
-        - git rm $CJETS/$Month$Year/*.txt
-        - git rm $LJETS/$Month$Year/*.txt
+        - git rm $BARCHIVE/*.txt
+        - git rm $CARCHIVE/*.txt
+        - git rm $LARCHIVE/*.txt
         - set -e
+        # Test path 
+        - echo $BARCHIVE
+        - echo $CARCHIVE
+        - echo $LARCHIVE
+
         # Copy submitted files to archive
-        - cp $BJETS/*.txt $BJETS/$Month$Year/
-        - cp $CJETS/*.txt $CJETS/$Month$Year/
-        - cp $LJETS/*.txt $LJETS/$Month$Year/
+        - cp $BJETS/*.txt $BARCHIVE/
+        - cp $CJETS/*.txt $CARCHIVE/
+        - cp $LJETS/*.txt $LARCHIVE/
         # Create new PFlow + Track jets
         - python convertInputFiles.py # Produce the PFlow, Track and VR Track Jets
         # Synchronise + prepare Calibration Results for the build
-        - git add $BJETS/$Month$Year/*.txt
-        - git add $CJETS/$Month$Year/*.txt
-        - git add $LJETS/$Month$Year/*.txt
+        - git add $BARCHIVE/*.txt
+        - git add $CARCHIVE/*.txt
+        - git add $LARCHIVE/*.txt
         # Remove previous files
         - set +e
         - git rm $NEWBJETS/*.txt
