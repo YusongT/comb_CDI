@@ -97,6 +97,9 @@ Produce:
         - git add $LARCHIVE/*.txt
         # Remove previous files
         - set +e
+        - rm $NEWBJETS/*.txt
+        - rm $NEWCJETS/*.txt
+        - rm $NEWLJETS/*.txt
         - git rm $NEWBJETS/*.txt
         - git rm $NEWCJETS/*.txt
         - git rm $NEWLJETS/*.txt
