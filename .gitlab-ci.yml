@@ -43,7 +43,7 @@ CalibrationResults:
         - testC="$(ls CJETS/*.txt | wc -l)"
         - testL="$(ls LJETS/*.txt | wc -l)"
         - set -e
-        - if [ ${testB} -gt 0 && ${testC} -gt 0 && ${testL} -gt 0]; then source scripts/runall.sh; fi;
+        - if [ ${testB} -gt 0 && ${testC} -gt 0 && ${testL} -gt 0 ]; then source scripts/runall.sh; fi;
         - cd ..
 
 
