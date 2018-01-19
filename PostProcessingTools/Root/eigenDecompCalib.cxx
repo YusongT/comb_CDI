@@ -1834,7 +1834,7 @@ void MakeDataFrom2D (Int_t xbin,
       auto syst = static_cast<TH2*>((*c)(un.c_str()));
       auto h = Project(*syst, Form("%s%s", syst->GetName(), info_tag.Data()), xbin, xbin, "");
       h->SetDirectory(0);
-      if ((un.find("stat_nuis") != string::npos) || (un.find("Stat Nuis") != string::npos) || (un.find("Nuis ") != string::npos))
+      if ((un.find("stat_nuis") != string::npos) || (un.find("Stat_Nuis") != string::npos) || (un.find("Nuis_") != string::npos))
         stat_set.push_back(h);
       else
         syst_set.push_back(h);
@@ -2019,7 +2019,7 @@ void MakeDataFrom3D (Int_t xbin, Int_t ybin,
       auto syst = static_cast<TH3*>((*c)(un.c_str()));
       auto h = Project(*syst, Form("%s%s", syst->GetName(), info_tag.Data()), xbin, xbin, ybin, ybin);
       h->SetDirectory(0);
-      if ((un.find("stat_nuis") != string::npos) || (un.find("Stat Nuis") != string::npos) || (un.find("Nuis ") != string::npos))
+      if ((un.find("stat_nuis") != string::npos) || (un.find("Stat_Nuis") != string::npos) || (un.find("Nuis_") != string::npos))
         stat_set.push_back(h);
       else
         syst_set.push_back(h);

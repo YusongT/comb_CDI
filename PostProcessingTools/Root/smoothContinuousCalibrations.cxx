@@ -1495,7 +1495,7 @@ void Analysis::smoothContinuousCalibrations (TString  fileName,
         for (int bin = 0; bin <= nbins; ++bin) {
           if (stat_var->IsBinOverflow(bin) || stat_var->IsBinUnderflow(bin)) continue;
           ++count;
-          TObjString *new_key = new TObjString(Form("FT_EFF_Stat Nuis %d of %d", count, total_count));
+          TObjString *new_key = new TObjString(Form("FT_EFF_Stat_Nuis_%d_of_%d", count, total_count));
 
           //Info("smoothContinuousCalibrations", "creating %s/%s", directory_name.Data(), Form("stat_nuis_%d_of_%d", count, total_count));
           Info("smoothContinuousCalibrations", "creating %s/%s", directory_name.Data(), new_key->GetString().Data());
@@ -1546,7 +1546,7 @@ void Analysis::smoothContinuousCalibrations (TString  fileName,
           bool  bins_correlated = c->isBinCorrelated(k->GetString().Data());
 
           if ((k->GetString() == "result") ||
-              k->GetString().Contains("FT_EFF_Stat Nuis") ||
+              k->GetString().Contains("FT_EFF_Stat_Nuis") ||
               (k->GetString() == "comment") ||
               (k->GetString() == "combined") ||
               (k->GetString() == "MCreference") ||
@@ -1628,12 +1628,12 @@ void Analysis::smoothContinuousCalibrations (TString  fileName,
         for (int bin = 0; bin <= nbins; ++bin) {
           if (syst_var->IsBinOverflow(bin) || syst_var->IsBinUnderflow(bin)) continue;
           ++count;
-          TObjString *new_key = new TObjString(Form("%s Nuis %d of %d", k->GetString().Data(), count, total_count));
+          TObjString *new_key = new TObjString(Form("%s_Nuis_%d_of_%d", k->GetString().Data(), count, total_count));
 
           smoother.UseWeightedData(false);
           Info("smoothContinuousCalibrations", "creating %s/%s", directory_name.Data(), new_key->GetString().Data());
           Info("smoothContinuousCalibrations", "\t\tusing bin errors - %d", smoother.UsingWeightedData());
-          Info("smoothContinuousCalibrations", "\t\thistogram name, title - %s, %s", new_key->GetString().Data(), Form("%s nuis %d_of_%d", k->GetString().Data(), count, total_count));
+          Info("smoothContinuousCalibrations", "\t\thistogram name, title - %s, %s", new_key->GetString().Data(), Form("%s_nuis_%d_of_%d", k->GetString().Data(), count, total_count));
           // for (decltype(smoother.GetDimension()) dim = 0; dim < smoother.GetDimension(); ++dim) {
           //   // Hack
           //   if (smoother.GetDimension() == 1) ++dim;
@@ -1652,7 +1652,7 @@ void Analysis::smoothContinuousCalibrations (TString  fileName,
           TH1 *syst_nuis_error = GetNuisanceVariation(smoother, /*result_no_error, unsmoothed_result,*/ h_error, efficiency, bin, uniaxis, ignore_tw_relationship);
           TH1 *syst_nuis = GetNuisanceVariation(smoother, /*result_no_error, unsmoothed_result,*/ *syst_var, efficiency, bin, uniaxis, ignore_tw_relationship);
           syst_nuis->SetName(new_key->GetString().Data());
-          syst_nuis->SetTitle(Form("%s nuis %d_of_%d", k->GetString().Data(), count, total_count));
+          syst_nuis->SetTitle(Form("%s_nuis_%d_of_%d", k->GetString().Data(), count, total_count));
 
           {
             auto nbins = GetTotalNbins(*syst_nuis);
