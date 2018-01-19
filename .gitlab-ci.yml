@@ -19,6 +19,9 @@ CalibrationResults:
             - CalibrationResults/*
     variables:
         ATLAS_LOCAL_ROOT_BASE: /cvmfs/atlas.cern.ch/repo/ATLASLocalRootBase
+        BJETS: /builds/atlas-ftag-calibration/comb_CDI/CalibrationResults/analyses/2017-21-13TeV/bjets/ttbar_pdf
+        CJETS: /builds/atlas-ftag-calibration/comb_CDI/CalibrationResults/analyses/2017-21-13TeV/cjets/ttbarC
+        LJETS: /builds/atlas-ftag-calibration/comb_CDI/CalibrationResults/analyses/2017-21-13TeV/ljets/negative_tags
         BuildNumber: ${CI_JOB_ID}
     script:
         - pwd
@@ -35,6 +38,12 @@ CalibrationResults:
         - cd CalibrationResults
         - rm -rf *.html
         - rm -rf *.tag.gz
-        - source scripts/runall.sh
+        - set +e
+        - testB="$(ls BJETS/*.txt | wc -l)"
+        - testC="$(ls CJETS/*.txt | wc -l)"
+        - testL="$(ls LJETS/*.txt | wc -l)"
+        - set -e
+        - if [ ${testB} -gt 0 && ${testC} -gt 0 && ${testL} -gt 0]; then; source scripts/runall.sh; fi;
         - cd ..
+
 
