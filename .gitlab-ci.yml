@@ -39,9 +39,9 @@ CalibrationResults:
         - rm -rf *.html
         - rm -rf *.tag.gz
         - set +e
-        - testB="$(ls BJETS/*.txt | wc -l)"
-        - testC="$(ls CJETS/*.txt | wc -l)"
-        - testL="$(ls LJETS/*.txt | wc -l)"
+        - testB="$(ls $BJETS/*.txt | wc -l)"
+        - testC="$(ls $CJETS/*.txt | wc -l)"
+        - testL="$(ls $LJETS/*.txt | wc -l)"
         - set -e
         - if [ ${testB} -gt 0 ] && [ ${testC} -gt 0 ] && [ ${testL} -gt 0 ]; then source scripts/runall.sh; fi;
         - cd ..
