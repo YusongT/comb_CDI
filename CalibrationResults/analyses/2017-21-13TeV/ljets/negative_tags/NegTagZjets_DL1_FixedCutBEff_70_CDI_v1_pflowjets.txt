@@ -1,0 +1,183 @@
+Analysis(negative_tag_Zjet,light,DL1,FixedCutBEff_70,AntiKt4EMPFlowJets) {
+
+meta_data_s(Hadronization, Pythia8EvtGen)
+meta_data_s(OperatingPoint, 0.831)
+
+
+bin(20<pt<40,0.0<abseta<2.5)
+{
+
+central_value(1.17,2.92%)
+meta_data(N_jets total,293268.00,541.54)
+meta_data(N_jets tagged,1202.00,34.67)
+usys(FT_EFF_Stat_MC,10.14%)
+sys(FT_EFF_Syst_Frac_B,12.14%)
+sys(FT_EFF_Syst_Frac_C,4.10%)
+sys(FT_EFF_Syst_Eff_B,4.27%)
+sys(FT_EFF_Syst_Eff_C,2.32%)
+sys(FT_EFF_Syst_Eff_L,27.42%)
+
+}
+
+
+bin(40<pt<60,0.0<abseta<2.5)
+{
+
+central_value(1.28,2.24%)
+meta_data(N_jets total,425699.00,652.46)
+meta_data(N_jets tagged,1905.00,43.65)
+usys(FT_EFF_Stat_MC,7.51%)
+sys(FT_EFF_Syst_Frac_B,16.92%)
+sys(FT_EFF_Syst_Frac_C,2.48%)
+sys(FT_EFF_Syst_Eff_B,5.34%)
+sys(FT_EFF_Syst_Eff_C,1.61%)
+sys(FT_EFF_Syst_Eff_L,26.72%)
+
+}
+
+
+bin(60<pt<80,0.0<abseta<2.5)
+{
+
+central_value(1.31,2.58%)
+meta_data(N_jets total,339024.00,582.26)
+meta_data(N_jets tagged,1591.00,39.89)
+usys(FT_EFF_Stat_MC,6.51%)
+sys(FT_EFF_Syst_Frac_B,19.95%)
+sys(FT_EFF_Syst_Frac_C,3.10%)
+sys(FT_EFF_Syst_Eff_B,5.83%)
+sys(FT_EFF_Syst_Eff_C,1.80%)
+sys(FT_EFF_Syst_Eff_L,29.63%)
+
+}
+
+
+bin(80<pt<100,0.0<abseta<2.5)
+{
+
+central_value(1.19,3.11%)
+meta_data(N_jets total,203113.00,450.68)
+meta_data(N_jets tagged,1035.00,32.17)
+usys(FT_EFF_Stat_MC,4.74%)
+sys(FT_EFF_Syst_Frac_B,17.60%)
+sys(FT_EFF_Syst_Frac_C,3.63%)
+sys(FT_EFF_Syst_Eff_B,5.73%)
+sys(FT_EFF_Syst_Eff_C,2.03%)
+sys(FT_EFF_Syst_Eff_L,28.07%)
+
+}
+
+
+bin(100<pt<120,0.0<abseta<2.5)
+{
+
+central_value(1.31,3.95%)
+meta_data(N_jets total,118546.00,344.31)
+meta_data(N_jets tagged,648.00,25.46)
+usys(FT_EFF_Stat_MC,4.57%)
+sys(FT_EFF_Syst_Frac_B,20.38%)
+sys(FT_EFF_Syst_Frac_C,4.28%)
+sys(FT_EFF_Syst_Eff_B,6.15%)
+sys(FT_EFF_Syst_Eff_C,2.23%)
+sys(FT_EFF_Syst_Eff_L,29.09%)
+
+}
+
+
+bin(120<pt<160,0.0<abseta<2.5)
+{
+
+central_value(1.33,4.08%)
+meta_data(N_jets total,118232.00,343.85)
+meta_data(N_jets tagged,604.00,24.58)
+usys(FT_EFF_Stat_MC,3.29%)
+sys(FT_EFF_Syst_Frac_B,24.06%)
+sys(FT_EFF_Syst_Frac_C,4.70%)
+sys(FT_EFF_Syst_Eff_B,6.43%)
+sys(FT_EFF_Syst_Eff_C,2.22%)
+sys(FT_EFF_Syst_Eff_L,30.88%)
+
+}
+
+
+bin(160<pt<200,0.0<abseta<2.5)
+{
+
+central_value(1.14,6.54%)
+meta_data(N_jets total,50020.00,223.65)
+meta_data(N_jets tagged,225.00,15.00)
+usys(FT_EFF_Stat_MC,3.04%)
+sys(FT_EFF_Syst_Frac_B,24.23%)
+sys(FT_EFF_Syst_Frac_C,4.49%)
+sys(FT_EFF_Syst_Eff_B,7.07%)
+sys(FT_EFF_Syst_Eff_C,2.08%)
+sys(FT_EFF_Syst_Eff_L,32.41%)
+
+}
+
+
+bin(200<pt<250,0.0<abseta<2.5)
+{
+
+central_value(1.29,9.14%)
+meta_data(N_jets total,27211.00,164.96)
+meta_data(N_jets tagged,122.00,11.05)
+usys(FT_EFF_Stat_MC,3.70%)
+sys(FT_EFF_Syst_Frac_B,23.57%)
+sys(FT_EFF_Syst_Frac_C,4.55%)
+sys(FT_EFF_Syst_Eff_B,6.88%)
+sys(FT_EFF_Syst_Eff_C,2.10%)
+sys(FT_EFF_Syst_Eff_L,28.28%)
+
+}
+
+
+bin(250<pt<300,0.0<abseta<2.5)
+{
+
+central_value(1.57,13.62%)
+meta_data(N_jets total,12176.00,110.34)
+meta_data(N_jets tagged,55.00,7.42)
+usys(FT_EFF_Stat_MC,5.59%)
+sys(FT_EFF_Syst_Frac_B,23.78%)
+sys(FT_EFF_Syst_Frac_C,4.91%)
+sys(FT_EFF_Syst_Eff_B,7.28%)
+sys(FT_EFF_Syst_Eff_C,2.28%)
+sys(FT_EFF_Syst_Eff_L,30.07%)
+
+}
+
+
+bin(300<pt<400,0.0<abseta<2.5)
+{
+
+central_value(1.46,17.32%)
+meta_data(N_jets total,8817.00,93.90)
+meta_data(N_jets tagged,32.00,5.66)
+usys(FT_EFF_Stat_MC,5.20%)
+sys(FT_EFF_Syst_Frac_B,24.31%)
+sys(FT_EFF_Syst_Frac_C,3.87%)
+sys(FT_EFF_Syst_Eff_B,7.35%)
+sys(FT_EFF_Syst_Eff_C,1.85%)
+sys(FT_EFF_Syst_Eff_L,30.12%)
+
+}
+
+
+bin(400<pt<500,0.0<abseta<2.5)
+{
+
+central_value(1.69,32.73%)
+meta_data(N_jets total,2595.00,50.94)
+meta_data(N_jets tagged,9.00,3.00)
+usys(FT_EFF_Stat_MC,9.70%)
+sys(FT_EFF_Syst_Frac_B,22.57%)
+sys(FT_EFF_Syst_Frac_C,3.46%)
+sys(FT_EFF_Syst_Eff_B,7.02%)
+sys(FT_EFF_Syst_Eff_C,1.85%)
+sys(FT_EFF_Syst_Eff_L,30.26%)
+
+}
+
+
+}
