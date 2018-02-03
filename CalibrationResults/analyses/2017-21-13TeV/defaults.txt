@@ -28,14 +28,14 @@ Default(ttbarC, tau, DL1, *, AntiKt2PV0TrackJets)
 Default(ttbarC, tau, DL1, *, AntiKtVR30Rmax4Rmin02TrackJets)
 Default(ttbarC, tau, DL1, *, AntiKt4EMPFlowJets)
 # light
-Default(negative_tags, light, MV2c10, *, AntiKt4EMTopoJets)
-Default(negative_tags, light, MV2c10, *, AntiKt2PV0TrackJets)
-Default(negative_tags, light, MV2c10, *, AntiKtVR30Rmax4Rmin02TrackJets)
-Default(negative_tags, light, MV2c10, *, AntiKt4EMPFlowJets)
-Default(negative_tags, light, DL1, *, AntiKt4EMTopoJets)
-Default(negative_tags, light, DL1, *, AntiKt2PV0TrackJets)
-Default(negative_tags, light, DL1, *, AntiKtVR30Rmax4Rmin02TrackJets)
-Default(negative_tags, light, DL1, *, AntiKt4EMPFlowJets)
+Default(negative_tag_Zjet, light, MV2c10, *, AntiKt4EMTopoJets)
+Default(negative_tag_Zjet, light, MV2c10, *, AntiKt2PV0TrackJets)
+Default(negative_tag_Zjet, light, MV2c10, *, AntiKtVR30Rmax4Rmin02TrackJets)
+Default(negative_tag_Zjet, light, MV2c10, *, AntiKt4EMPFlowJets)
+Default(negative_tag_Zjet, light, DL1, *, AntiKt4EMTopoJets)
+Default(negative_tag_Zjet, light, DL1, *, AntiKt2PV0TrackJets)
+Default(negative_tag_Zjet, light, DL1, *, AntiKtVR30Rmax4Rmin02TrackJets)
+Default(negative_tag_Zjet, light, DL1, *, AntiKt4EMPFlowJets)
 
 ### c-tagger ######
 # bottom
