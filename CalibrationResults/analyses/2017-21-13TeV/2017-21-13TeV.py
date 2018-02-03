@@ -159,9 +159,16 @@ ttc_tau_sf_extrap = (mcCalib_c + ttc_tau_sf) \
 
 # recommendations from release 21
 
-negative_tag_Zjet_sf = files("ljets/negative_tags/NegTagZjets*.txt") \
-                       .restrict() \
-                       .filter(analyses = ["negative_tag_Zjet"])  
+negative_tag_Zjet = files("ljets/negative_tags/NegTagZjets*.txt") \
+                    .restrict() \
+                    .filter(analyses = ["negative_tag_Zjet"])  
+
+# extrapolation to high pT
+mcCalib_l = files("extrap/MCcalibCDI_ttbar_l*") \
+            .restrict()
+
+negative_tag_Zjet_sf = (mcCalib_l + negative_tag_Zjet) \
+                       .extrapolate("Run2MCcalib")
 
 negative_tags_sf = files("ljets/negative_tags/negtag*.txt") \
                        .restrict() \
