@@ -161,7 +161,7 @@ ttc_tau_sf_extrap = (mcCalib_c + ttc_tau_sf) \
 
 negative_tag_Zjet = files("ljets/negative_tags/NegTagZjets*.txt") \
                     .restrict() \
-                    .filter(analyses = ["negative_tag_Zjet"])  
+                    .filter(analyses = ["negative_tag_Zjet"])
 
 # extrapolation to high pT
 mcCalib_l = files("extrap/MCcalibCDI_ttbar_l*") \
@@ -172,9 +172,9 @@ negative_tag_Zjet_sf = (mcCalib_l + negative_tag_Zjet) \
 
 negative_tags_sf = files("ljets/negative_tags/negtag*.txt") \
                        .restrict() \
-                       .filter(analyses = ["negative_tags"]) 
+                       .filter(analyses = ["negative_tags"])
 
-sources_ljets = negative_tag_Zjet_sf + negative_tags_sf 
+sources_ljets = negative_tag_Zjet_sf + negative_tags_sf
 
 ###### c-tagger ##########
 
@@ -236,7 +236,7 @@ all_calojets = ttbar_pdf_extrap \
 # The CDI file.
 
 master_cdi_file = all_calojets
-defaultSFs = master_cdi_file.make_cdi("MC16-CDI", "defaults.txt","cdi_eff_maps_Jan28_2018.root","BTag_WP_Dec_8_2017.root","ContinuousCDI_05022018.root","21")
+defaultSFs = master_cdi_file.make_cdi("MC16-CDI", "defaults.txt","cdi_eff_maps_April_23_2018.root","BTag_WP_April_2018.root","ContinuousCDI_05022018.root","21")
 master_cdi_file.plot("MC16-CDI", effOnly=True)
 master_cdi_file.dump(linage=True, name="master-cdi-linage")
 master_cdi_file.plot("MC16-CDI-Tagger-Trends", effOnly=True, byTaggerEff=True)
