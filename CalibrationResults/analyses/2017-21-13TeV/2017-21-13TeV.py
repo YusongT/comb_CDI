@@ -129,7 +129,7 @@ sources_bjets = ttbar_pdf_7_sf
 # c-jets
 
 # recommendations from release 21
-ttc_sf = files("cjets/ttbarC/*.txt") \
+ttc_sf = files("cjets/ttbarC/*2016*.txt") \
          .restrict() \
          .filter(analyses = ['ttbarC'])
 
@@ -236,7 +236,7 @@ all_calojets = ttbar_pdf_extrap \
 # The CDI file.
 
 master_cdi_file = all_calojets
-defaultSFs = master_cdi_file.make_cdi("MC16-CDI", "defaults.txt","cdi_eff_maps_April_23_2018.root","BTag_WP_April_2018.root","ContinuousCDI_05022018.root","21")
+defaultSFs = master_cdi_file.make_cdi("MC16-CDI", "defaults.txt","cdi_eff_maps_April_23_2018.root","BTag_WP_April_2018.root","continuous-CDI-27Apr2018.root","21")
 master_cdi_file.plot("MC16-CDI", effOnly=True)
 master_cdi_file.dump(linage=True, name="master-cdi-linage")
 master_cdi_file.plot("MC16-CDI-Tagger-Trends", effOnly=True, byTaggerEff=True)
