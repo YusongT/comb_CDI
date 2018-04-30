@@ -3,7 +3,7 @@ Analysis(ttbarC,charm,DL1,FixedCutBEff_60,AntiKt2PV0TrackJets){
         meta_data_s (Hadronization, Pythia8EvtGen)
         meta_data_s (Operating Point,2.735986948010)
 
-        bin(20<pt<40,0<abseta<2.5)
+        bin(10<pt<40,0<abseta<2.5)
         {
          central_value(1.1079,0.0940)
 		sys(FT_EFF_CaloJet_extrap,20%)
