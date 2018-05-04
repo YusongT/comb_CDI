@@ -129,7 +129,7 @@ sources_bjets = ttbar_pdf_7_sf
 # c-jets
 
 # recommendations from release 21
-ttc_sf = files("cjets/ttbarC/*2016*.txt") \
+ttc_sf = files("cjets/ttbarC/ttbarC*2016*.txt") + files("cjets/ttbarC/CDIINPUT*Hyb*") \
          .restrict() \
          .filter(analyses = ['ttbarC'])
 
