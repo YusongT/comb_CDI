@@ -27,6 +27,14 @@ def findFlavour(inputString):
 # All the modification should be defined here
 # Special attention is required while modifying the files, e.g. be sure that the occurence is unique or specify more patterns
 
+def applyCBinningToTopoJet(inputString):
+    flav = findFlavour(inputString)
+    if flav == 'charm' :
+        output = inputString.replace(binning['charm'][0],binning['charm'][1])
+    else:
+        output = inputString  # Keep topojets the same
+    return output
+
 def applyPFlowJets(inputString):
     output = inputString.replace('AntiKt4EMTopoJets','AntiKt4EMPFlowJets')
     return output
@@ -93,7 +101,8 @@ def checkAll(pflowjets,trackjets,VRtrackjets):
 for f in glob.glob("*jets/*/*.txt"): # Fetch all the files in the directory
 #for f in glob.glob("extrap/*.txt"): # Fetch all the files in the directory
     if not any(extension in f for extension in extended): # Read only the TopoJets we base our conversion on
-
+        
+        nameTopoJets = f
         namePFlowJets = f.replace('.txt','_' + 'pflowjets'  + '.txt')
         nameTrackJets = f.replace('.txt','_' + 'trackjets'  + '.txt')
         nameVRTrackJets = f.replace('.txt','_' + 'VRtrackjets' + '.txt')
@@ -101,6 +110,11 @@ for f in glob.glob("*jets/*/*.txt"): # Fetch all the files in the directory
 
         TopoJets = open(f,'r').read() 
         print "Writing converted files"
+
+        TopoJets = applyCBinningToTopoJet(TopoJets)
+        with open(nameTopoJets, 'w') as topo:
+            topo.write(TopoJets)
+            topo.close()
         if not os.path.isfile(namePFlowJets):
             PFlowJets = applyPFlowJets(TopoJets) # Custom rules for different type of jets
             with open(namePFlowJets, 'w') as pflow:
