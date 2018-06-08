@@ -79,6 +79,8 @@ taggers = [
 #DL1 c-tagger
     ["DL1rnn", "CTag_Tight"],
     ["DL1rnn", "CTag_Loose"],
+    ["DL1", "CTag_Tight"],
+    ["DL1", "CTag_Loose"],
 #MV2 c-tagger
     ["MV2cl100_MV2c100", "CTag_Tight"],
     ["MV2cl100_MV2c100", "CTag_Loose"],
@@ -205,6 +207,9 @@ cTag_ttbar_extrapolated = (cTag_mcCalib_b_all \
 ### light jets
 cTag_mcbased_sf = files("ctagger/lightjets/MCBased*.txt") \
              .restrict()
+cTag_NegTagZjets_DL1 = files("ctagger/lightjets/NegTagZjets_AntiKt4EMTopoJets_DL1*") \
+             .restrict()
+
 
 # charm jets
 
@@ -223,7 +228,7 @@ cTag_ttc_sf_extrapolated = (cTag_mcCalib_ttc + cTag_ttc_sf) \
 cTag_tau_ttc_sf_extrapolated = (cTag_mcCalib_ttc + cTag_tau_ttc_sf) \
                            .extrapolate("Run2MCcalib_ttC")
 
-all_cTag_calojets =  cTag_ttbar_extrapolated + cTag_mcbased_sf + cTag_ttc_sf_extrapolated + cTag_tau_ttc_sf_extrapolated
+all_cTag_calojets =  cTag_ttbar_extrapolated + cTag_mcbased_sf + cTag_ttc_sf_extrapolated + cTag_tau_ttc_sf_extrapolated + cTag_NegTagZjets_DL1
 
 ####################################
 # all together for calo-jets

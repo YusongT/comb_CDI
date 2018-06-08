@@ -1,0 +1,31 @@
+Analysis(negative_tag_Zjet,light,DL1,CTag_Loose,AntiKt4EMTopoJets) {
+
+meta_data_s(Hadronization, Pythia8EvtGen)
+meta_data_s(OperatingPoint, 0)
+
+
+bin(20<pt<85,0.0<abseta<2.5)
+{
+
+central_value(0.81,22.92%)
+meta_data(N_jets total,1037194.91,1994.48)
+meta_data(N_jets tagged,593.01,135.98)
+sys(FT_EFF_FlipTaggerExtrap,10.00%)
+sys(FT_EFF_Generator,37.22%)
+
+}
+
+
+bin(85<pt<300,0.0<abseta<2.5)
+{
+
+central_value(0.83,18.19%)
+meta_data(N_jets total,477201.23,1200.70)
+meta_data(N_jets tagged,311.39,56.66)
+sys(FT_EFF_FlipTaggerExtrap,10.00%)
+sys(FT_EFF_Generator,17.64%)
+
+}
+
+
+}
