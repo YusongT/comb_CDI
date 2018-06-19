@@ -1,0 +1,55 @@
+Analysis(negative_tag_Zjet,light,MV2c10,HybBEff_70,AntiKtVR30Rmax4Rmin02TrackJets) {
+
+meta_data_s(Hadronization, Pythia8EvtGen)
+meta_data_s(OperatingPoint, 0)
+
+
+bin(10<pt<30,0.0<abseta<2.5)
+{
+
+central_value(1.01,10.89%)
+		sys(FT_EFF_CaloJet_extrap,40%)
+sys(FT_EFF_FlipTaggerExtrap,25.00%)
+sys(FT_EFF_Generator,4.32%)
+sys(FT_EFF_CharmSF,4.63%)
+
+}
+
+
+bin(30<pt<60,0.0<abseta<2.5)
+{
+
+central_value(1.02,5.22%)
+		sys(FT_EFF_CaloJet_extrap,40%)
+sys(FT_EFF_FlipTaggerExtrap,25.00%)
+sys(FT_EFF_Generator,5.46%)
+sys(FT_EFF_CharmSF,4.50%)
+
+}
+
+
+bin(60<pt<150,0.0<abseta<2.5)
+{
+
+central_value(1.14,10.33%)
+		sys(FT_EFF_CaloJet_extrap,40%)
+sys(FT_EFF_FlipTaggerExtrap,25.00%)
+sys(FT_EFF_Generator,0.59%)
+sys(FT_EFF_CharmSF,4.19%)
+
+}
+
+
+bin(150<pt<300,0.0<abseta<2.5)
+{
+
+central_value(1.70,28.79%)
+		sys(FT_EFF_CaloJet_extrap,40%)
+sys(FT_EFF_FlipTaggerExtrap,25.00%)
+sys(FT_EFF_Generator,4.75%)
+sys(FT_EFF_CharmSF,3.44%)
+
+}
+
+
+}
