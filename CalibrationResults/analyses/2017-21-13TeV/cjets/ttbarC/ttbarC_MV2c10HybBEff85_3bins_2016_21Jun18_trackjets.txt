@@ -1,4 +1,4 @@
-Analysis(ttbarC,charm,MV2c10,HybBEff85,AntiKt2PV0TrackJets){
+Analysis(ttbarC,charm,MV2c10,HybBEff_85,AntiKt2PV0TrackJets){
 
         meta_data_s (Hadronization, Pythia8EvtGen)
         meta_data_s (Operating Point, HybBEff_85_2017-21-13TeV-MC16-CDI-2017-07-02_v1)
