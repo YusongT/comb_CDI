@@ -4,7 +4,7 @@ import glob, os.path
 import re
 # Define extensions to be added to the name
 
-extended = ['pflowjets', 'trackjets', 'VRtrackjets']
+extended = ['pflowjets', 'trackjets', 'VRtrackjets', 'RNNIP', 'RNNIP_SMT']
 
 # CaloJetsExtrap
 FT_EFF_CaloJet_Extrap = {'bottom' : '5%', 'charm' : '20%', 'light' : '40%'}
@@ -89,6 +89,26 @@ def applyVRTrackJets(inputString):
         output = output.replace(exp,exp + '\n\t\t' + CaloJetExtrap) 
     return output
 
+def applyRNNAlgo(inputString):
+    if 'MV2c10,' in inputString and 'AntiKt4EMTopoJets' in inputString:
+        output = inputString.replace('MV2c10','MV2r')
+        return output
+    elif 'DL1,' in inputString and 'AntiKt4EMTopoJets' in inputString:
+        output = inputString.replace('DL1','DL1r')
+        return output
+    else:
+        return inputString
+
+def applyRNNSMTAlgo(inputString):
+    if 'MV2c10,' in inputString and 'AntiKt4EMTopoJets' in inputString:
+        output = inputString.replace('MV2c10','MV2rmu')
+        return output
+    elif 'DL1,' in inputString and 'AntiKt4EMTopoJets' in inputString:
+        output = inputString.replace('DL1','DL1rmu')
+        return output
+    else:
+        return inputString
+
 # Compute cross-checks
 
 def crosscheck(inputString, reference):
@@ -125,13 +145,15 @@ def checkAll(pflowjets,trackjets,VRtrackjets):
 
 # Convert the files
 
-for f in glob.glob("*jets/*/*.txt"): # Fetch all the files in the directory
+for f in glob.glob("cjets/*/*.txt"): # Fetch all the files in the directory
     if not any(extension in f for extension in extended): # Read only the TopoJets we base our conversion on
 
         nameTopoJets = f
         namePFlowJets = f.replace('.txt','_' + 'pflowjets'  + '.txt')
         nameTrackJets = f.replace('.txt','_' + 'trackjets'  + '.txt')
         nameVRTrackJets = f.replace('.txt','_' + 'VRtrackjets' + '.txt')
+        nameRNNAlgo    = f.replace('.txt','_' + 'RNNIP' + '.txt')
+        nameRNNSMTAlgo = f.replace('.txt','_' + 'RNNIP_SMT' + '.txt')
 
         TopoJets = open(f,'r').read() 
         
@@ -142,6 +164,7 @@ for f in glob.glob("*jets/*/*.txt"): # Fetch all the files in the directory
             topo.close()
 
         print "Writing converted files"
+
         if not os.path.isfile(namePFlowJets):
             PFlowJets = applyPFlowJets(TopoJets) # Custom rules for different type of jets
             with open(namePFlowJets, 'w') as pflow:
@@ -157,6 +180,19 @@ for f in glob.glob("*jets/*/*.txt"): # Fetch all the files in the directory
             with open(nameVRTrackJets, 'w') as vrjets:
                 vrjets.write(VRTrackJets)
                 vrjets.close()
+
+        #if not os.path.isfile(nameRNNAlgo):
+        #    if 'MV2c10' or 'DL1,' in TopoJets:
+        #        RNNAlgo = applyRNNAlgo(TopoJets)
+        #        with open(nameRNNAlgo, 'w') as rnnalgo:
+        #            rnnalgo.write(RNNAlgo)
+        #            rnnalgo.close()
+        #if not os.path.isfile(nameRNNSMTAlgo):
+        #    if 'MV2c10' or 'DL1,' in TopoJets:
+        #        RNNSMTAlgo = applyRNNSMTAlgo(TopoJets)
+        #        with open(nameRNNSMTAlgo, 'w') as rnnsmtalgo:
+        #            rnnsmtalgo.write(RNNSMTAlgo)
+        #            rnnsmtalgo.close()
 
         
 
