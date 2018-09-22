@@ -6,6 +6,7 @@
  + VRTrackjets: submitted by Veronica Fabiani via e-mail. 
 2. cjets: No Modifications
 3. ljets: No Modifications
+
 ### Specific operations
 1. Modified `inputs_CDI/convertInputsFile.py` in order to take into account that DL1 VRTrackjets were submitted by Veronica and that the inputs should not be converted from EMTopojets. 
 2. Uploaded continuous inputs for VRTrackjets as submitted by Veronica per mail (see [commit](https://gitlab.cern.ch/atlas-ftag-calibration/inputs_CDI/commit/c3c1f40b48039cc7d1b0652720c899270de6d3df)).  
