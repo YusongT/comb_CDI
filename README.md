@@ -5,8 +5,8 @@
  + EMTopoJets: submitted by Julian Schmoeckel on 21.09.18 for [cumulative](https://gitlab.cern.ch/atlas-ftag-calibration/inputs_CDI/commit/a3562d3670e25f2ce2bd79eadae4555e22e11da0) and [continuous](https://gitlab.cern.ch/atlas-ftag-calibration/inputs_CDI/commit/a368e076979f875b72a986987afdc5f9610e40ef) inputs (MV2c10 + DL1, FixedCutBEff + HybBEff)
  + VRTrackjets: submitted by Veronica Fabiani on 21.09.18 via e-mail. (obsolete)
  + VRTrackjets: re-submission by Veronica on 25.09.18, via inputs_CDI interface.
-   1. Lowest pT bin is now 5-10 GeV, up to conveners to keep it or not.
-   2. Added systematic uncertainty related to pT mismodelling : "VR_trkjet_pt_mismodeling_B"
+   + Lowest pT bin is now 5-10 GeV, up to conveners to keep it or not.
+   + Added systematic uncertainty related to pT mismodelling : "VR_trkjet_pt_mismodeling_B"
 2. cjets: No Modifications
 3. ljets: No Modifications
 
