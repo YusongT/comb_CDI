@@ -166,7 +166,7 @@ sources_bjets = ttbar_pdf_7_sf
 
 # recommendations from release 21
 #ttc_sf = files("cjets/ttbarC/ttbarC*2016*.txt") + files("cjets/ttbarC/ttbarC*Hyb*") \
-ttc_sf = files("cjets/ttbarC/ttbarC*2016*.txt")  \
+ttc_sf = files("cjets/ttbarC/ttbarC*.txt")  \
          .restrict() \
          .filter(analyses = ['ttbarC'])
 
