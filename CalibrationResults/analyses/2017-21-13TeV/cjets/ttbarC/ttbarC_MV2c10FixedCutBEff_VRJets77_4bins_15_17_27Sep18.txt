@@ -1,4 +1,4 @@
-Analysis(ttbarC,charm,MV2c10,FixedCutBEff_77,AntiKt4EMTopoJets){
+Analysis(ttbarC,charm,MV2c10,FixedCutBEff_77,AntiKtVR30Rmax4Rmin02TrackJets){
 
         meta_data_s (Hadronization, Pythia8EvtGen)
         meta_data_s (Operating Point,0.830283045769)
