@@ -1,5 +1,6 @@
 # Updates
 ## CDI release : September 21
+Jira ticket [AFT-378](https://its.cern.ch/jira/browse/AFT-378)
 ### List of updated inputs:
 1. bjets:
  + EMTopoJets: submitted by Julian Schmoeckel on 21.09.18 for [cumulative](https://gitlab.cern.ch/atlas-ftag-calibration/inputs_CDI/commit/a3562d3670e25f2ce2bd79eadae4555e22e11da0) and [continuous](https://gitlab.cern.ch/atlas-ftag-calibration/inputs_CDI/commit/a368e076979f875b72a986987afdc5f9610e40ef) inputs (MV2c10 + DL1, FixedCutBEff + HybBEff)
