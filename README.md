@@ -6,9 +6,10 @@
  + VRTrackjets: submitted by Veronica Fabiani on 21.09.18 via e-mail. (obsolete)
  + VRTrackjets: re-submission by Veronica on 25.09.18, via inputs_CDI interface. (Comments: 1.Lowest pT bin is now 5-10 GeV, up to conveners to keep it or not. 2. Added systematic uncertainty related to pT mismodelling : "VR_trkjet_pt_mismodeling_B")
 2. cjets:
- + New TopoJets inputs with new binning (`65 < pt < 140` to `140 < pt < 250`)
+ + New TopoJets inputs with new binning (`65 < pt < 140` to `140 < pt < 250`) [Gitlab Commit](https://gitlab.cern.ch/atlas-ftag-calibration/inputs_CDI/commit/0b8fe39facbce67206cb6ce1c4f779e2cc9e87a7)
  + New VRtrackjets inputs. Only for `FixedCutBEff`. The `HybBEff` were added manually as a copy of `FixedCutBEff` where the naming was changed inside the files. The files are expected to have the same content in the pT range of the calibrations.
-3. ljets: New TopoJets + VRTrackJets inputs
+ + New continuous inputs [Gitlab commit](https://gitlab.cern.ch/atlas-ftag-calibration/inputs_CDI/commit/06853bca5d00ba64df07bfcc6e1e34945673155e)
+3. ljets: New TopoJets + VRTrackJets inputs [Gitlab commit](https://gitlab.cern.ch/atlas-ftag-calibration/inputs_CDI/commit/d43804883ced334b1bc7adfb5e8788949ef89981) + [Continuous](https://gitlab.cern.ch/atlas-ftag-calibration/inputs_CDI/commit/f3f7e075b96f9fad78b9d44c1402ec3970d9a8a8)
 
 ### Specific operations
 1. Modified `inputs_CDI/convertInputsFile.py` in order to take into account that DL1 VRTrackjets were submitted by Veronica and that the inputs should not be converted from EMTopojets. 
