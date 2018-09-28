@@ -5,12 +5,19 @@
  + EMTopoJets: submitted by Julian Schmoeckel on 21.09.18 for [cumulative](https://gitlab.cern.ch/atlas-ftag-calibration/inputs_CDI/commit/a3562d3670e25f2ce2bd79eadae4555e22e11da0) and [continuous](https://gitlab.cern.ch/atlas-ftag-calibration/inputs_CDI/commit/a368e076979f875b72a986987afdc5f9610e40ef) inputs (MV2c10 + DL1, FixedCutBEff + HybBEff)
  + VRTrackjets: submitted by Veronica Fabiani on 21.09.18 via e-mail. (obsolete)
  + VRTrackjets: re-submission by Veronica on 25.09.18, via inputs_CDI interface. (Comments: 1.Lowest pT bin is now 5-10 GeV, up to conveners to keep it or not. 2. Added systematic uncertainty related to pT mismodelling : "VR_trkjet_pt_mismodeling_B")
-2. cjets: No Modifications
-3. ljets: No Modifications
+2. cjets:
+ + New TopoJets inputs with new binning (`65 < pt < 140` to `140 < pt < 250`)
+ + New VRtrackjets inputs. Only for `FixedCutBEff`. The `HybBEff` were added manually as a copy of `FixedCutBEff` where the naming was changed inside the files. The files are expected to have the same content in the pT range of the calibrations.
+3. ljets: New TopoJets + VRTrackJets inputs
 
 ### Specific operations
 1. Modified `inputs_CDI/convertInputsFile.py` in order to take into account that DL1 VRTrackjets were submitted by Veronica and that the inputs should not be converted from EMTopojets. 
 2. Uploaded continuous inputs for VRTrackjets as submitted by Veronica per mail (see [commit](https://gitlab.cern.ch/atlas-ftag-calibration/inputs_CDI/commit/c3c1f40b48039cc7d1b0652720c899270de6d3df)).  
 3. Submitted [c-jets](https://gitlab.cern.ch/atlas-ftag-calibration/inputs_CDI/commit/6e2bb19df486559beb0f771f3829315845445880) + [l-jets](https://gitlab.cern.ch/atlas-ftag-calibration/inputs_CDI/commit/7614ffb395e598427ebf9190bdbc0cc92cc705e3) from the archive of `archive/June2018`.
 4. Modified extrapolation files in order to match the binning of DL1 VRTrackjets. The modification is the following, for each file in `CalibrationResults/analyses/2017-21-13TeV/extrap/extrap/*_b_*DL1_*VRtrackjets*`, took the first bin, copied pasted it at the beginning and replaced the binning `250<pt<600` by `100<pt<250`. See the [commit](https://gitlab.cern.ch/atlas-ftag-calibration/comb_CDI/commit/e17844962205f42b556162edece699c6db2d3cb7).
-5. Final result can be downloaded via the [artifacts](https://gitlab.cern.ch/atlas-ftag-calibration/comb_CDI/-/jobs/2194394/artifacts/browse/CalibrationResults/).
+5. Fixed a bug in the submission script concerning c-jets [Gitlab Commit](https://gitlab.cern.ch/atlas-ftag-calibration/inputs_CDI/commit/fb40f1d7dbfcd0fc91da686f84cce94633c5b681)
+6. Timothee fixed the naming for the inputed files [Gitlab Commit](https://gitlab.cern.ch/atlas-ftag-calibration/inputs_CDI/commit/e73f430f97fefccfded514c23278007f856047e0) NOTE: the meta-data working point are wrong for some files, this is not a problem as the working points are fetched from the efficiency maps.
+7. Generated `HybBEff` calibration from the `FixedCutBEff` (copy) for charm VRTrackJets. [Gitlab Commit](https://gitlab.cern.ch/atlas-ftag-calibration/inputs_CDI/commit/2a52fb6e8b44643491624265c14ce7a394f82ac8)
+8. Modified the binning of the extrapolations for charm-jets and tau calibrations. Details: In extrapoaltion calibrations for TopoJets (VRTrackJets have the same binning as before), removed bin `65 < pt < 140`, replaced `140 < pt < 300` by `140 < pt < 250`, replaced `300 < pt < 500` by `250 < pt < 500`. This has been done for TopoJets, PFlowJets, Trackjets. [Gitlab Commit](https://gitlab.cern.ch/atlas-ftag-calibration/comb_CDI/commit/1f403eb2e40b0e15f1aee88917a966d4be23a915). 
+9. Temporary result can be downloaded via the [artifacts](https://gitlab.cern.ch/atlas-ftag-calibration/comb_CDI/-/jobs/2232957/artifacts/browse).
+10. Waiting for submission of continuous map for final CDI file build. 
