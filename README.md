@@ -23,3 +23,17 @@ Jira ticket [AFT-378](https://its.cern.ch/jira/browse/AFT-378)
 8. Modified the binning of the extrapolations for charm-jets and tau calibrations. Details: In extrapoaltion calibrations for TopoJets (VRTrackJets have the same binning as before), removed bin `65 < pt < 140`, replaced `140 < pt < 300` by `140 < pt < 250`, replaced `300 < pt < 500` by `250 < pt < 500`. This has been done for TopoJets, PFlowJets, Trackjets. [Gitlab Commit](https://gitlab.cern.ch/atlas-ftag-calibration/comb_CDI/commit/1f403eb2e40b0e15f1aee88917a966d4be23a915). 
 9. Temporary result can be downloaded via the [artifacts](https://gitlab.cern.ch/atlas-ftag-calibration/comb_CDI/-/jobs/2232957/artifacts/browse).
 10. Waiting for submission of continuous map for final CDI file build. 
+
+# CDI file releases, pipelines and commits
++ February (09.02.18): [commit](https://gitlab.cern.ch/atlas-ftag-calibration/comb_CDI/commit/dc255267197722444dd7205d958adad013e1c5fe) and corresponding [artifcats](https://gitlab.cern.ch/atlas-ftag-calibration/comb_CDI/-/jobs/994163/artifacts/browse)
++ May (04.05.18) : [commit](https://gitlab.cern.ch/atlas-ftag-calibration/comb_CDI/commit/d833c6bda3ca4c4d29162a7e5a7f68b56213834f/pipelines?ref=master) and CDI manually uploaded
++ June (24.06.18): [commit](https://gitlab.cern.ch/atlas-ftag-calibration/comb_CDI/commit/3ada2dc2dd534941cf43d4820b17c7cb2012d579) and corresponding [artifacts](https://gitlab.cern.ch/atlas-ftag-calibration/comb_CDI/-/jobs/1644580/artifacts/browse)
++ June (29.06.18): [commit](https://gitlab.cern.ch/atlas-ftag-calibration/comb_CDI/commit/acedbf90125da773c482bc7a1699bb98479f2541) and corresponding [arttifacts](https://gitlab.cern.ch/atlas-ftag-calibration/comb_CDI/-/jobs/1678723/artifacts/browse)
+
+## How to reproduce the CDI file locally
+You need to checkout the commit number in your local copy of `comb_CDI`. 
+Example for 29.06.18 June CDI file, the commit number is `acedbf90`
+```
+git checkout acedbf90
+```
+This will check you out the framework used to produce the CDI file. 
