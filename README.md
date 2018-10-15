@@ -29,6 +29,8 @@ Jira ticket [AFT-378](https://its.cern.ch/jira/browse/AFT-378)
 + May (04.05.18) : [commit](https://gitlab.cern.ch/atlas-ftag-calibration/comb_CDI/commit/d833c6bda3ca4c4d29162a7e5a7f68b56213834f/pipelines?ref=master) and CDI manually uploaded
 + June (24.06.18): [commit](https://gitlab.cern.ch/atlas-ftag-calibration/comb_CDI/commit/3ada2dc2dd534941cf43d4820b17c7cb2012d579) and corresponding [artifacts](https://gitlab.cern.ch/atlas-ftag-calibration/comb_CDI/-/jobs/1644580/artifacts/browse)
 + June (29.06.18): [commit](https://gitlab.cern.ch/atlas-ftag-calibration/comb_CDI/commit/acedbf90125da773c482bc7a1699bb98479f2541) and corresponding [arttifacts](https://gitlab.cern.ch/atlas-ftag-calibration/comb_CDI/-/jobs/1678723/artifacts/browse)
++ October (15.10.18) - non-official CDI release for SUSY group: [commit](https://gitlab.cern.ch/atlas-ftag-calibration/comb_CDI/commit/f44612b49926fa1e0b33ed208fd38476b1fd1e34/pipelines?ref=master) and corresponding [arttifacts](https://gitlab.cern.ch/atlas-ftag-calibration/comb_CDI/-/jobs/1678723/artifacts/brows://gitlab.cern.ch/atlas-ftag-calibration/comb_CDI/-/jobs/2284908/artifacts/browse)
++ October (15.10.18) - Official CDI release: [commit](https://gitlab.cern.ch/atlas-ftag-calibration/comb_CDI/commit/283f6baf9561666a83477ecf34fb752ba49a0c41) and corresponding [arttifacts](https://gitlab.cern.ch/atlas-ftag-calibration/comb_CDI/-/jobs/2339711/artifacts/browse)
 
 ## How to reproduce the CDI file locally
 You need to checkout the commit number in your local copy of `comb_CDI`. 
