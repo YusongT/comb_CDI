@@ -35,9 +35,9 @@ CalibrationResults:
         - rc compile
         - rc test_ut --package Combination  
         - ls ../comb_CDI/
-	- cd PseudoContinuousCDIbuilding
-	- source test.sh
-	- cd ..
+        - cd PseudoContinuousCDIbuilding
+        - source test.sh
+        - cd ..
         - cd CalibrationResults
         - rm -rf *.html
         - rm -rf *.tag.gz
