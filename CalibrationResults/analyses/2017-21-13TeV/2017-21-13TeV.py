@@ -13,6 +13,7 @@
 
 from files import files
 from sfObject import sfObject
+import datetime
 
 title = "Recommendations of flavor tagging results for release 21"
 name = "2017-21-13TeV"
@@ -276,7 +277,11 @@ all_calojets = ttbar_pdf_extrap \
 # The CDI file.
 
 master_cdi_file = all_calojets
-defaultSFs = master_cdi_file.make_cdi("MC16-CDI", "defaults.txt","cdi_eff_maps_Oct_2018.root","BTag_WP_Sep_2018.root","Continuous-CDI-02Oct2018.root","21")
+
+#date = datetime.datetime.today().strftime("%d%b%Y")
+#continuousCDIname = "Continuous-CDI-"+date+".root"
+
+defaultSFs = master_cdi_file.make_cdi("MC16-CDI", "defaults.txt","cdi_eff_maps_Oct_2018.root","BTag_WP_Sep_2018.root","Continuous-CDI.root","21")
 master_cdi_file.plot("MC16-CDI", effOnly=True)
 master_cdi_file.dump(linage=True, name="master-cdi-linage")
 master_cdi_file.plot("MC16-CDI-Tagger-Trends", effOnly=True, byTaggerEff=True)
