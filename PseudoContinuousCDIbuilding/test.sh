@@ -35,8 +35,8 @@ vr_mv2c10_L=$ljets/NegTagZjets_AntiKtVR30Rmax4Rmin02TrackJets_DL1_Continuous_CDI
 vr_dl1_L=$ljets/NegTagZjets_AntiKtVR30Rmax4Rmin02TrackJets_DL1_Continuous_CDI_v4.txt
 
 #####
-
-rm *.root
+if [ $(ls *.root | wc -l) -gt 0 ]; then
+rm *.root; fi;
 #rm out*.root
 
 echo -e '\n'

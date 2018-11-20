@@ -12,7 +12,7 @@
 #include "operatingpoint.h"
 #include "binstat.h"
 
-#define XXX std::cout<< "I am here: " << __FILE__ << ": " << __LINE__ << std::endl;
+//#define XXX std::cout<< "I am here: " << __FILE__ << ": " << __LINE__ << std::endl;
 
 /*!
 Compute the statistical information on a tag bin

@@ -47,8 +47,9 @@
 #include "MV2cBins.h"
 
 
-
+#ifndef XXX
 #define XXX std::cout<< "I am here : " << __FILE__ << ": " << __LINE__ << std::endl;
+#endif
 
 bool verbose = false;
 bool verbose_final = true;

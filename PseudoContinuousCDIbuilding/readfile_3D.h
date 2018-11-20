@@ -21,7 +21,9 @@
 #include "workingpointefficiencies.h" //--->TimTim's feature
 #include "readfile.h" //---> to get vector<string> substrings()
 
+#ifndef XXX
 #define XXX std::cout<< "I am here : " << __FILE__ << ": " << __LINE__ << std::endl;
+#endif
 
 bool verbose_read_3D = false; /*!< Print log while sparsing the text file */
 
