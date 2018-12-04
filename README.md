@@ -1,3 +1,50 @@
+# Description
+Framework to build the CDI file that will be officially released on cvmfs at each iterations of the FTAG group. 
+
+The framework is directly linked to [inputs_CDI](https://gitlab.cern.ch/atlas-ftag-calibration/inputs_CDI) via an automated Gitlab CI pipeline. Text inputs are submitted by calibration groups directly on `inputs_CDI` and are then pushed to this framework (`comb_CDI`). Each text inputs (cumulative or continuous) will trigger an automated build of the CDI file that can then be saved in Gitlab artifacts. This way, every CDI file can be traced via the commit that triggered the pipeline as well as the artifacts used to upload the official CDI file to cvmfs. 
+
+CDI contacts: [Andrea Coccaro](mailto:andrea.coccaro@cern.ch) and [Marko Stamenkovic](mailto:marko.stamenkovic@cern.ch) (for any questions related to this Gitlab page). 
+
+# Setting up the framework
+Building a local version of the CDI file is made possible by following this set of instructions.
+
+First, clone the current repository in your local working directory.
+```
+git clone https://:@gitlab.cern.ch:8443/atlas-ftag-calibration/comb_CDI.git
+cd comb_CDI
+```
+Then, in order to trigger a build of the CDI file, use the following shell script (every main steps of the CDI build are stored in the script).
+```
+source build.sh
+```
+In ~30 minutes, the CDI build should be completed. The final CDI file can be found in `CalibrationResults`. 
+```
+comb_CDI/CalibrationResults/2017-21-13TeV-MC16-CDI.root
+```
+and
+```
+comb_CDI/CalibrationResults/2017-21-13TeV-MC16-CDI_smooth.root
+```
+
+## Text inputs and configuation file
+Text inputs (in 2018) are divided per jet flavour (bottom, charm, light). They can be found under the following repositories:
+```
+comb_CDI/CalibrationResults/analyses/2017-21-13TeV/bjets
+comb_CDI/CalibrationResults/analyses/2017-21-13TeV/cjets
+comb_CDI/CalibrationResults/analyses/2017-21-13TeV/ljets
+```
+The configuration file used to setup the CDI framework is stored at the following path:
+```
+comb_CDI/CalibrationResults/analyses/2017-21-13TeV/2017-21-13TeV.py
+```
+It contains every informations relevant to build the CDI file. 
+
+## Smoothing procedure
+The smoothing procedure is applied as an extra step once the non-smoothed CDI file is built. The relevant packages for the smoothing procedure can be found under:
+```
+comb_CDI/PostProcessingTools/
+```
+
 # Updates
 ## CDI release : September 21
 Jira ticket [AFT-378](https://its.cern.ch/jira/browse/AFT-378)
