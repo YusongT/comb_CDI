@@ -86,3 +86,23 @@ Example for 29.06.18 June CDI file, the commit number is `acedbf90`
 git checkout acedbf90
 ```
 This will check you out the framework used to produce the CDI file. 
+
+## Validation via plots
+Script to validate the CDI file are contained in:
+```
+comb_CDI/Validation/validation.py
+```
+Usage:
+```
+source Validation/setup.sh
+python Validation/validation.py
+    --CDI October2018 June2018 May2018
+    --tagger MV2c10 DL1
+    --jets AntiKt4EMTopoJets AntiKtVR30Rmax4Rmin02TrackJets
+    --wp FixedCutBEff_70 FixedCutBEff_77
+    --flavour B C Light
+    --SF default_SF
+    --object result
+    --extrapolation 
+```
+Plots all the different combinations with a comparison of the CDI files indicated.
