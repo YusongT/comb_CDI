@@ -152,7 +152,7 @@ ttbar_pdf_7_sf = files("bjets/ttbar_pdf/btag*.txt") \
                  .filter(analyses = ["ttbar_PDF"])
 
 # extrapolation
-mcCalib_b = files("extrap/MCcalibCDI_Zprimebb5000_b*.txt") \
+mcCalib_b = files("extrap/bjets/MCcalibCDI*.txt") \
             .restrict()
 
 ttbar_pdf_extrap = (mcCalib_b + ttbar_pdf_7_sf) \
@@ -172,7 +172,7 @@ ttc_sf = files("cjets/ttbarC/ttbarC*.txt")  \
 
 
 # extrapolation to high pT
-mcCalib_c = files("extrap/ttC_MCcalibCDI_ttbar_c*") + files("extrap/ttC_MCcalibCDI_ttbar_t*") \
+mcCalib_c = files("extrap/cjets/ttC_MCcalibCDI_ttbar_c*") + files("extrap/tjets/ttC_MCcalibCDI_ttbar_t*") \
             .restrict()
 
 ttc_sf_extrap = (mcCalib_c + ttc_sf) \
@@ -201,7 +201,7 @@ negative_tag_Zjet = files("ljets/negative_tags/NegTagZjets*.txt") \
                     .filter(analyses = ["negative_tag_Zjet"])
 
 # extrapolation to high pT
-mcCalib_l = files("extrap/MCcalibCDI_ttbar_l*") \
+mcCalib_l = files("extrap/ljets/MCcalibCDI_ttbar_l*") \
             .restrict()
 
 negative_tag_Zjet_sf = (mcCalib_l + negative_tag_Zjet) \
@@ -284,7 +284,7 @@ master_cdi_file.dump(sysErrors = True, name="master")
 master_cdi_file.dump(metadata = True, name="master-metadata")
 (sources_bjets+sources_cjets+sources_ljets).dump(sysErrors = True, name="sources")
 
-master_cdi_file.make_smooth("MC16-CDI","1","0.4","100")
+master_cdi_file.make_smooth("MC16-CDI","1","0.2","300")
 master_cdi_file.make_nuisance_parameters("MC16-CDI")
 
 # Done!
