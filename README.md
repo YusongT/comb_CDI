@@ -128,6 +128,8 @@ else:
 setupATLAS
 asetup AthAnalysis,21.2.38
 # Directly in python scripts
+import ROOT
+ROOT.xAOD.Init().ignore()
 from ROOT.Analysis import CalibrationDataHistogramContainer
 ```
 2. Overriding class methods to read CDI file easily
