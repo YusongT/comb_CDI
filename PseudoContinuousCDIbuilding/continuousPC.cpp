@@ -48,7 +48,7 @@
 
 
 #ifndef XXX
-#define XXX std::cout<< "I am here : " << __FILE__ << ": " << __LINE__ << std::endl;
+#define XXX std::cout<< "I am here : " << __FILE__ << "::L" << __LINE__ << std::endl;
 #endif
 
 bool verbose = false;
@@ -128,7 +128,8 @@ int main(int argc, char* argv[]){
     tagger  = sub[2];
     tagw    = sub[3];// tag weight in run 1, efficiency point in run 2 --> useless with 3D (continuous) inputs
     jetcoll = sub[4];
-    if (tagger.find("MV2c10")!=string::npos) 
+    //if (tagger.find("MV2c10")!=string::npos or tagger.find("MV2r")!=string::npos) 
+    if (tagger.find("MV2")!=string::npos) 
       tagweight.push_back(-1.);
     else if (tagger.find("DL1")!=string::npos)
       tagweight.push_back(-20.);
@@ -222,7 +223,9 @@ int main(int argc, char* argv[]){
 	cout << "tmp.sf_stat[" << ii << "]: " << tmp.sf_stat[ii] << endl; //---debug
       //displayOP3D(tmp3D,"sf_stat"); //---debug
       //cout << "stat.: " << tmp.sf_stat <<endl; //---debug
-      //tmp.sf_usys = tmp3D.sf_usys.find(tmp3D.eff[i])->second;
+      //cout << "usys: " << tmp3D.sf_usys.size() << endl; //---debug
+      if (tmp3D.sf_usys.size()) 
+	tmp.sf_usys = tmp3D.sf_usys.find(tmp3D.eff[i])->second;
       //tmp.extfact = tmp3D.extfact.find(tmp3D.eff[i])->second;
       //tmp.extratio = tmp3D.extratio.find(tmp3D.eff[i])->second;
       ops.push_back(tmp);
@@ -239,7 +242,7 @@ int main(int argc, char* argv[]){
       cout << "Exiting : no valid flavour retrieved" << endl;
       exit(1);
     }
-    if (tagger.find("MV2c10")!=string::npos)
+    if (tagger.find("MV2")!=string::npos)
       tagweight.push_back(1);
     else if (tagger.find("DL1")!=string::npos)
       tagweight.push_back(20.);
@@ -367,14 +370,18 @@ int main(int argc, char* argv[]){
     }
     //XXX; //---debug
 
-//    for (it  = ops[i].sf_usys[0].begin(); it != ops[i].sf_usys[0].end(); it++){
-//      if (mth2_usys.find(it->first) == mth2_usys.end() ) 
-//      {
-//	XXX; //---debug
-//        mth2_usys[it->first] =  new TH3F((it->first).c_str(), (it->first).c_str(), npTbins,&pTbins[0], netabins, &etabins[0], ntbins, &tagweight[0]);
-//        setHists(mth2_usys[it->first]);
-//      }
-//    }
+    for (it  = ops[i].sf_usys[0].begin(); it != ops[i].sf_usys[0].end(); it++){
+      if (mth2_usys.find(it->first) == mth2_usys.end() ) 
+      {
+	XXX; //---debug
+	cout << "##############################################################\n##############################################################\n" << endl; //---debug
+	cout << "\n\nDEALING WITH USYS CASE\n" << endl; //---debug
+	cout << (it->first).c_str() << endl; //---debug
+	cout << "##############################################################\n##############################################################\n" << endl; //---debug
+        mth2_usys[it->first] =  new TH3F((it->first).c_str(), (it->first).c_str(), npTbins,&pTbins[0], netabins, &etabins[0], ntbins, &tagweight[0]);
+        setHists(mth2_usys[it->first]);
+      }
+    }
   }    
 
   //XXX; //---debug
@@ -400,12 +407,20 @@ int main(int argc, char* argv[]){
 	    SqSigma += (it->second)*(it->second);
 	  }
   	}
+	for (it = ops[i].sf_usys[kbin].begin(); it != ops[i].sf_usys[kbin].end(); it++){
+	  if (((it->first).find("_stat_np_") != string::npos) && (flav == 5 || flav == 4)){
+	    SqStat += (it->second)*(it->second);
+	  }
+	  else{
+	    SqSigma += (it->second)*(it->second);
+	  }
+  	}
 	if (ops[i].sf_stat[kbin]){ //when stat. unc. are given with the central value
 	  SqStat = ops[i].sf_stat[kbin]*ops[i].sf_stat[kbin];
-	  XXX;
-	  cout << "\n\n\n############################################################## \n##############################################################\n\n" << endl;
-	  cout << "stat. unc.: " << i << " | " << kbin << " :: " << SqStat << " ---> " << ops[i].sf_stat[kbin] << endl;
-	  cout << "\n\n############################################################## \n##############################################################\n\n\n" <<endl; 
+	  XXX; //---debug
+	  cout << "\n\n\n############################################################## \n##############################################################\n\n" << endl; //---debug
+	  cout << "stat. unc.: " << i << " | " << kbin << " :: " << SqStat << " ---> " << ops[i].sf_stat[kbin] << endl; //---debug
+	  cout << "\n\n############################################################## \n##############################################################\n\n\n" <<endl; //---debug
 	}
 
 	Sigma[i][kbin] = sqrt(SqSigma);
@@ -451,6 +466,25 @@ int main(int argc, char* argv[]){
 	  }
 //	  XXX; //---debug
 	}
+	for(it_mth2 = mth2_usys.begin(); it_mth2 != mth2_usys.end(); it_mth2++){
+	  //XXX; //---debug
+	  //cout << (it_mth2->first).c_str() << endl; //---debug
+//	  cout << "syst.: " << it_mth2->first.c_str() << " || at: " << (kbin+1)*(i+1) << "/" << npTbins*netabins*ntbins << endl; //---debug
+	  
+	  if(ops[i].sf_usys[kbin].find(it_mth2->first)!=ops[i].sf_usys[kbin].end()){
+//	    cout << "if loop" << endl; //---debug
+//	    cout << it_mth2->first.c_str() << endl; //---debug
+	    mth2_usys[it_mth2->first]->SetBinContent(ipt+1, ieta+1, i+1, ops[i].sf_usys[kbin][it_mth2->first]);	  
+	  }
+	  /*else if ((it_mth2->first).find("systematics")!=string::npos){
+	    mth2_usys["systematics"]->SetBinContent(ipt+1, ieta+1, i+1, Sigma[i][kbin]);
+	    XXX; //---debug
+	    cout << "\n   ARE THE SYST. PROPERLY WRITTEN ?" << endl; //---debug
+	    cout << "        " <<  mth2_sys["systematics"]->GetBinContent(ipt+1, ieta+1, i+1) << " || should be : " << Sigma[i][kbin] << endl; //---debug
+	    }*/
+//	  XXX; //---debug
+	}
+
 	XXX;
       }
     }
@@ -480,13 +514,17 @@ int main(int argc, char* argv[]){
   cout << "List of systematics :" << endl;
   for (map<string,TH3F*>::iterator it = mth2_sys.begin(); it != mth2_sys.end(); it++)
   {
-    cout << it->first << endl;
+    //XXX; //---debug
+    cout << it->first << endl; //---debug
     mth2_sys[it->first]->Write();
   }
   for (map<string,TH3F*>::iterator it = mth2_usys.begin(); it != mth2_usys.end(); it++)
   {
-    cout << it->first << endl;
+    //XXX; //---debug
+    cout << "\n\n" << endl; //---debug
+    cout << it->first << endl; //---debug
     mth2_usys[it->first]->Write();
+    cout << "\n\n" << endl; //---debug
   }
   cov_stat.Write("cov_stat");
   

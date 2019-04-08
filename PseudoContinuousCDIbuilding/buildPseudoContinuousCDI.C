@@ -201,12 +201,19 @@ string date(){
   vector<string> vdate;
   string Date = __DATE__;
   string date;
+  //cout << Date.size() << " || " << Date.find("2019") << endl; //---debug
   //cout << Date << endl; //---debug
   vdate.push_back(Date.substr(0,Date.find(" ")));
   //cout << vdate.back() << "_" << endl; //---debug
-  vdate.push_back(Date.substr(Date.find(" ")+1, Date.find(" ",Date.find(" "))-1));
+  size_t pos1 = Date.find_first_not_of(" ",Date.find(" "));
+  size_t len1 = Date.find(" ", pos1) - pos1;
+  vdate.push_back(Date.substr(pos1,len1));
+  //cout << pos1 << " || " << len1 << endl; //---debug
   //cout << vdate.back() << "_" << endl; //---debug
-  vdate.push_back(Date.substr(Date.find(" ",Date.find(" ")+1)+1));
+  size_t pos2 = Date.find_first_not_of(" ",Date.find(" ",pos1));
+  size_t len2 = Date.find(" ", pos2) - pos2 + 1;
+  vdate.push_back(Date.substr(pos2));
+  //cout << pos2 << " || " << len2 << endl; //---debug
   //cout << vdate.back() << "_" << endl; //---debug
   date = vdate[1]+vdate[0]+vdate[2];
   //cout << date << endl; //---debug
@@ -246,15 +253,20 @@ void buildPseudoContinuousCDI(){
   }
 
   map<TString, int> tagmap; // filename, flavour
-  tagmap["out_bottom_MV2c10.root"]  = 5;
+  /*tagmap["out_bottom_MV2c10.root"]  = 5;
   tagmap["out_charm_MV2c10.root"]  = 4;
   tagmap["out_tau_MV2c10.root"]  = 15;
   tagmap["out_light_MV2c10.root"]  = 0;
   tagmap["out_bottom_DL1.root"]  = 5;
   tagmap["out_charm_DL1.root"]  = 4;
   tagmap["out_tau_DL1.root"]  = 15;
-  tagmap["out_light_DL1.root"]  = 0;
-  
+  tagmap["out_light_DL1.root"]  = 0;*/
+  tagmap["out_bottom.root"]  = 5;
+  tagmap["out_charm.root"]  = 4;
+  tagmap["out_tau.root"]  = 15;
+  tagmap["out_light.root"]  = 0;
+
+ 
   for(map<TString,int>::iterator it = tagmap.begin(); it != tagmap.end(); it++) {
     TFile* fin = new TFile(it->first, "READ");
     int flav = it->second;
@@ -353,7 +365,7 @@ void buildPseudoContinuousCDI(){
           std::cout << "!!! Hadronisation forced to be " << hadronisation << std::endl;
           //cin.get();
 	  //          tagger  = config.Contains("MV1c") ? "MV1c" : (config.Contains("MV1") ? "MV1" : (config.Contains("MV2c20") ? "MV2c20" : (config.Contains("MV2c10") ? "MV2c10" : "XXX") ) );
-          tagger  = config.Contains("MV2c10") ? "MV2c10" : ( (config.Contains("DL1") ? "DL1" : "YY") ) ;
+          tagger  = config.Contains("MV2c10") ? "MV2c10" : ( (config.Contains("DL1r") ? "DL1r" : (config.Contains("DL1") ? "DL1" : (config.Contains("MV2r") ? "MV2r" : "YY"))) ) ;
           jetcoll = config.Contains("EM")   ? "EM"   : (config.Contains("VR") ? "VR" : (config.Contains("LC")  ? "LC"  : "YY")) ;
 	  collection = config.Contains("AntiKt4EMTopoJets") ? "AntiKt4EMTopoJets" : (config.Contains("AntiKtVR30Rmax4Rmin02TrackJets") ? "AntiKtVR30Rmax4Rmin02TrackJets" : "YY");
         }
