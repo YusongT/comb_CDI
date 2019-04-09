@@ -106,3 +106,58 @@ python Validation/validation.py
     --extrapolation 
 ```
 Plots all the different combinations with a comparison of the CDI files indicated.
+
+# Extracting informations from a CDI file
+1. Setting up the environment containing `Analysis::CalibrationDataHistogramContainer`
+```
+# Possibility 1: setup using RootCore
+# In command line
+setupATLAS
+rcSetup Base,2.3.35
+rc find_packages
+rc compile
+
+# In python script
+rootCore_import_result = ROOT.gROOT.Macro('$ROOTCOREDIR/scripts/load_packages.C')
+if rootCore_import_result != 0 and rootCore_import_result!=1:
+    print "Couldn't import RootCore packages"
+else:
+    from ROOT.Analysis import CalibrationDataHistogramContainer
+
+# Possibility 2: setup using Athena
+setupATLAS
+asetup AthAnalysis,21.2.38
+# Directly in python scripts
+import ROOT
+ROOT.xAOD.Init().ignore()
+from ROOT.Analysis import CalibrationDataHistogramContainer
+```
+2. Overriding class methods to read CDI file easily
+```
+# In python script
+import ROOT
+def GetKeyNames(self, path = "", key = ""):  # Method to retrieve name of available objects in CDI
+    if path:
+        self.cd(path)
+    return [key.GetName() for key in ROOT.gDirectory.GetListOfKeys()] # Method to retreive object with specific path + name in CDI file
+def GetKeyObject(self, path = "", key = ""):
+    if path:
+        self.cd(path)
+    return ROOT.gDirectory.Get(key)
+ROOT.TFile.GetKeyNames = GetKeyNames
+ROOT.TFile.GetKeyObject = GetKeyObject
+
+def getitem(self, key): # Override CalibrationDataHistogramContainer in order to use it as object['name']
+    return self.GetValue(key)
+ROOT.TMap.__getitem__ = getitem
+ROOT.Analysis.CalibrationDataHistogramContainer.__getitem__ = getitem
+
+# In __main__
+    # Example on how to open a CDI file and read informations from it
+    f = ROOT.TFile('path/to/cdi/file', 'READ')
+    container = f.GetKeyObject('MV2c10/AntiKt4EMTopoJets/FixedCutBEff_70/B/', 'default_SF')
+    sf = container['result'] # Contains the SF TH2 binned in pt - eta (need to project it one 1D to get SFs plots in 0 < abs(eta) < 2.5)
+    tot_sys = container['systematics'] # Contains total systematic uncertainty - TH2 binned in pt - eta
+    extrap = container['extrapolation'] # Contains few bins of the extrapolation 
+```
+
