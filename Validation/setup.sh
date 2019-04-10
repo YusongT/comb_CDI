@@ -4,7 +4,8 @@
 
 # Setup
 setupATLAS
-rcSetup Base,2.3.35
+#rcSetup Base,2.3.35
+asetup 21.2,AthAnalysis,latest
 
 # Path resolver
 export MYROOT="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"

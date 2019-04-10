@@ -13,18 +13,18 @@ MYROOT = os.getenv('MYROOT')
 OUTPUT =  MYROOT + '/Validation/output/'
 
 # Load atlasstyle
-#ROOT.gROOT.ProcessLine('.L Validation/atlasstyle/AtlasStyle.C')
-#ROOT.gROOT.ProcessLine('.L Validation/atlasstyle/AtlasLabels.C')
+ROOT.gROOT.ProcessLine('.L atlasstyle/AtlasStyle.C')
+ROOT.gROOT.ProcessLine('.L atlasstyle/AtlasLabels.C')
 
-#SetAtlasStyle()
+ROOT.SetAtlasStyle()
 
 
 # ROOTCORE scripts loading in order to use custom CDI classes (CalibrationDataInterface,...)
-rootCore_import_result = ROOT.gROOT.Macro('$ROOTCOREDIR/scripts/load_packages.C')
-if rootCore_import_result != 0 and rootCore_import_result!=1:
-    print "Couldn't import RootCore packages"
-else:
-    from ROOT.Analysis import CalibrationDataHistogramContainer
+#rootCore_import_result = ROOT.gROOT.Macro('$ROOTCOREDIR/scripts/load_packages.C')
+#if rootCore_import_result != 0 and rootCore_import_result!=1:
+#    print "Couldn't import RootCore packages"
+ROOT.xAOD.Init().ignore()
+from ROOT.Analysis import CalibrationDataHistogramContainer
 
 # Argument parser
 parser = argparse.ArgumentParser()
@@ -43,24 +43,29 @@ args = parser.parse_args()
 # Global variables
 
 cvmfs_path = '/cvmfs/atlas.cern.ch/repo/sw/database/GroupData/xAODBTaggingEfficiency/13TeV/'
-
+local_path = os.getenv('MYROOT').replace('Validation','') + '/' + 'CalibrationResults' + '/'
 linewidth = 3
 
 
 CDI_files = collections.OrderedDict()
-CDI_files['October2018']       = ['2017-21-13TeV-MC16-CDI-2018-10-19_v1.root', ROOT.kRed+1, 3353, 0.7]
-CDI_files['May2018']           = ['2017-21-13TeV-MC16-CDI-2018-05-04_v1.root', ROOT.kGray+1, 3335, 0.4]
-CDI_files['June2018']          = ['2017-21-13TeV-MC16-CDI-2018-06-29_v1.root', ROOT.kAzure+1, 3357, 0.5]
-CDI_files['June2018-obsolete'] = ['2017-21-13TeV-MC16-CDI-2018-06-24_v1.root', ROOT.kAzure - 2, 3357,0.5]
-CDI_files['February2018']      = ['2017-21-13TeV-MC16-CDI-2018-02-09_v1.root', ROOT.kBlack, 3375,0.5]
+CDI_files['CustomCDI']             = ['2017-21-13TeV-MC16-CDI_smooth.root', ROOT.kGreen+3, 3353, 0.7, '36fb^{-1}']
+CDI_files['October2018']       = ['2017-21-13TeV-MC16-CDI-2018-10-19_v1.root', ROOT.kRed+1, 3353, 0.7, '36fb^{-1}']
+CDI_files['May2018']           = ['2017-21-13TeV-MC16-CDI-2018-05-04_v1.root', ROOT.kGray+2, 3335, 0.4, '36fb^{-1}']
+CDI_files['June2018']          = ['2017-21-13TeV-MC16-CDI-2018-06-29_v1.root', ROOT.kAzure+4, 3357, 0.5, '36fb^{-1}']
+CDI_files['June2018-obsolete'] = ['2017-21-13TeV-MC16-CDI-2018-06-24_v1.root', ROOT.kAzure - 2, 3357,0.5,'36fb^{-1}']
+CDI_files['February2018']      = ['2017-21-13TeV-MC16-CDI-2018-02-09_v1.root', ROOT.kBlack, 3375,0.5, '36fb^{-1}']
 
 
-# Check if full path of dev CDI file provided or only of local CDI (for CI pipeline)
-if args.input != '2017-21-13TeV-MC16-CDI_smooth.root':
-    dev_cdi_path = cvmfs_path + args.input 
-else:
-    local_path = os.getenv('MYROOT') + '/' + 'CalibrationResults' + '/'
-    dev_cdi_path = local_path + args.input
+# Label class definition
+class Label():
+    def __init__(self,tagger, jet, wp, flavour, lumi):
+        self.tagger = tagger
+        self.jet = jet
+        self.wp = wp.replace('FixedCutBEff_','')
+        self.wp = self.wp.replace('HybBEff_','')
+        self.flavour = flavour.lower()
+        self.lumi = lumi
+
 # CDI parser
 
 def GetKeyNames(self, path = "", key = ""):
@@ -104,17 +109,49 @@ def complete_path(cdi, path = ''):
     return new_path
 
 # SetMaximum between multiple histograms
-def set_extrema(hist):
+def set_extrema(hist, up = 1.2, down = 0.95):
+    maxi = 0
+    mini = 100
+    for h in hist:
+        maxi = max(maxi,h.GetMaximum()+h.GetBinError(h.GetMaximumBin()))
+        mini = min(mini,h.GetMinimum()-h.GetBinError(h.GetMinimumBin()))
+    maxi = up * maxi
+    mini = down * mini
+    for h in hist:
+        h.SetMaximum(maxi)
+        h.SetMinimum(mini)
+        #h.GetYaxis().SetRangeUser(mini,maxi)
+
+def set_extrema_ratio(hist, up = 1.2, down = 0.95):
     maxi = 0
     mini = 100
     for h in hist:
         maxi = max(maxi,h.GetMaximum())
         mini = min(mini,h.GetMinimum())
-    maxi = 2 * maxi
-    mini = 0 * mini
+    maxi = up * maxi
+    mini = down * mini
     for h in hist:
-        h.SetMaximum(maxi)
-        h.SetMinimum(mini)
+        h.GetYaxis().SetRangeUser(mini,maxi)
+
+
+def set_plots_for_ratio(hists):
+    nbins = 1000
+    max_x = 1000
+    for h in hists:
+        nbins = min(nbins, h.GetNbinsX())
+        max_x = min(max_x, h.GetXaxis().GetXmax())
+    for h in hists:
+        h.GetXaxis().Set(nbins,0,max_x)
+
+
+def set_xaxis_extrema(hist):
+    max_x = 0
+    min_x = 100
+    for h in hist:
+        max_x = max(max_x, h.GetXaxis().GetXmax())
+        min_x = min(min_x, h.GetXaxis().GetXmin())
+
+    h.GetXaxis().SetRangeUser(min_x,max_x)
 
 def canvas(name):
     c = ROOT.TCanvas(name,"",800,600)
@@ -125,11 +162,11 @@ def canvas(name):
     p1.SetBottomMargin(0.3)
     p1.SetTopMargin(0.05)
     p1.SetRightMargin(0.05)
-    p1.SetGridx()
+#    p1.SetGridx()
     p2.SetTopMargin(0.05)
     p2.SetBottomMargin(0.02)
     p2.SetRightMargin(0.05)
-    p2.SetGridx()
+#    p2.SetGridx()
 
     return c, p1, p2
 
@@ -154,6 +191,8 @@ def draw(ref,dev):
     ref_1D.SetLineWidth(2)
     dev_1D.SetLineWidth(2)
     set_extrema(ref_1D, dev_1D)
+    set_xaxis_extrema(ref_1D,dev_1D)
+    set_plots_for_ratio(ref_1D, dev_1D)
 
     legend = ROOT.TLegend(0.7,0.7,0.9,0.9)
     legend.AddEntry(ref_1D, 'Reference')
@@ -165,10 +204,14 @@ def open_files(filenames):
     ret = {}
     for f in filenames:
         name = CDI_files[f][0]
-        ret[f] = (ROOT.TFile(cvmfs_path + name, 'READ' ))
+        if name == '2017-21-13TeV-MC16-CDI_smooth.root':
+            path = local_path
+        else:
+            path = cvmfs_path 
+        ret[f] = (ROOT.TFile(path + name, 'READ' ))
     return ret
 
-def get_histograms(files, path_to_object, object_name, object_key):
+def get_histograms(files, path_to_object, object_name, object_key,label):
     ret = {}
     for key,value in files.items():
         obj = value.GetKeyObject(path_to_object,object_name)        
@@ -182,8 +225,11 @@ def get_histograms(files, path_to_object, object_name, object_key):
             hist = merge_result_syst(hist,syst,extrap).Clone(hist_name)
         hist.SetDirectory(0)
         hist.SetLineColor(CDI_files[key][1])
+        hist.label = label
         ret[key] = hist
     set_extrema(ret.values())
+    set_plots_for_ratio(ret.values())
+    set_xaxis_extrema(ret.values())
     return ret
 
 def get_naming(year, path, object_name, object_key):
@@ -197,7 +243,12 @@ def savename(path, object_name, object_key):
 
 
 def set_legend(hists):
-    legend = ROOT.TLegend(0.7,0.7,0.9,0.9)
+    legend = ROOT.TLegend(0.75,0.75,0.90,0.90)
+    legend.SetFillColor(0)
+    legend.SetLineWidth(0)
+    legend.SetTextSize(0.035)
+    legend.SetBorderSize(1)
+    legend.SetLineColor(ROOT.kWhite)
     for key, value in hists.items():
         legend.AddEntry(value, key)
     return legend
@@ -221,6 +272,7 @@ def set_hist_plot(hist):
     hist.GetYaxis().SetTitleOffset(1.0)
     hist.GetYaxis().SetTitleSize(0.05)
     hist.SetTitle('')
+    hist.GetXaxis().SetTitle('')
 
 def find_reference(hists):
     for ref in CDI_files:
@@ -239,7 +291,8 @@ def set_ratio_hist(h_ratio, ref_name):
     h_ratio.GetYaxis().SetTitleOffset(0.35)
     h_ratio.GetYaxis().SetLabelSize(0.11)
     h_ratio.GetYaxis().SetLabelOffset(0.001)
-    h_ratio.GetXaxis().SetTitle("pT")
+    h_ratio.GetYaxis().SetMaxDigits(1)
+    h_ratio.GetXaxis().SetTitle("p_{T}")
     h_ratio.GetYaxis().SetTitle("CDI / %s"%ref_name)
 
 
@@ -255,11 +308,13 @@ def get_ratio_plot(hists):
             set_ratio_hist(h_ratio, ref_name)
             h_ratio.SetDirectory(0)
             ret[key] = h_ratio
+    set_extrema_ratio(ret.values(), up = 1.05, down = 0.95)
+    set_xaxis_extrema(ret.values())
     return ret
 
-def run_comparison(inputs,path_to_object, object_name, obj):
+def run_comparison(inputs,path_to_object, object_name, obj, label):
     files = open_files(inputs)
-    hists = get_histograms(files, path_to_object, object_name, obj)
+    hists = get_histograms(files, path_to_object, object_name, obj, label)
     legend = set_legend(hists)
     ratio_hists = get_ratio_plot(hists)
     return hists, ratio_hists, legend
@@ -274,6 +329,11 @@ def get_flavour(path):
     else:
         return 'light-jets calibration'
 
+def draw_label(label):
+    ROOT.ATLASLabel(0.2,0.85, "Internal")
+    ROOT.myText(0.2,0.77,1,"#sqrt{s}= 13 TeV, 36 fb^{-1}")
+    ROOT.myText(0.2,0.70,1,"{0}, {1}-jets, {2}% Single Cut OP".format(label.tagger, label.flavour,label.wp))
+    ROOT.myText(0.2,0.63,1,"%s"%label.jet)
 
 def draw_comparison(save,name,c,p1,p2,legend,hists,hists_syst,hists_ratio, hists_ratio_syst,line):
     opt = 'hist'
@@ -292,7 +352,10 @@ def draw_comparison(save,name,c,p1,p2,legend,hists,hists_syst,hists_ratio, hists
         else:
             draw_opt = opt + ' same'
         value.Draw(draw_opt)
+        
+        draw_label(value.label)
         if 'result' in value.GetName():
+            value.GetYaxis().SetTitle('Scale factor')
             syst = ROOT.TH1D(value.Clone(value.GetName()+'_sys'))
             syst.SetDirectory(0)
             syst.SetFillColorAlpha(CDI_files[key][1],CDI_files[key][3])
@@ -309,6 +372,7 @@ def draw_comparison(save,name,c,p1,p2,legend,hists,hists_syst,hists_ratio, hists
         line.SetLineColor(ROOT.kBlack)
         line.SetLineStyle(2)
         line.Draw()
+        
 
     legend.Draw()
     p2.RedrawAxis()
@@ -321,7 +385,7 @@ def draw_comparison(save,name,c,p1,p2,legend,hists,hists_syst,hists_ratio, hists
             i = i + 1
             minimum = value_ratio.GetXaxis().GetXmin()
             maximum = value_ratio.GetXaxis().GetXmax()
-            value_ratio.GetYaxis().SetRangeUser(0.,2)
+            value_ratio.GetYaxis().SetRangeUser(0.3,1.7)
             value_ratio.GetYaxis().SetNdivisions(3,6,0,ROOT.kTRUE)
         else:
             draw_opt_ratio = opt_ratio + ' same'
@@ -348,22 +412,26 @@ def draw_comparison(save,name,c,p1,p2,legend,hists,hists_syst,hists_ratio, hists
     c.Print(OUTPUT + save + '/' + save.replace('/','_') + '_' + name + '.png')
 
 def merge_result_syst(sf, syst, extrap):
-    ret = extrap.Clone('ret')
-    last_sf = sf.GetBinContent(sf.FindLastBinAbove(-1))
-    last_syst = syst.GetBinContent(syst.FindLastBinAbove(-1))
-    for i in xrange(1, ret.GetNbinsX() + 1):
-        scale_factor = sf.GetBinContent(i)
-        if scale_factor == 0.:
-            scale_factor = last_sf
-        ftag_syst = syst.GetBinContent(i)
-        if ftag_syst == 0.:
-            ftag_syst = last_syst
-        extrap_syst = extrap.GetBinContent(i)
-        total_error = ROOT.TMath.Sqrt(ftag_syst * ftag_syst + extrap_syst * extrap_syst)
-        ret.SetBinContent(i, scale_factor)
-        ret.SetBinError(i,total_error)
-    if args.extrapolation == False:
-        ret.GetXaxis().SetRangeUser(sf.GetXaxis().GetXmin(), sf.GetXaxis().GetXmax())
+    if args.extrapolation == True:
+        ret = extrap.Clone('ret')
+        last_sf = sf.GetBinContent(sf.FindLastBinAbove(-1))
+        last_syst = syst.GetBinContent(syst.FindLastBinAbove(-1))
+        for i in xrange(1, ret.GetNbinsX() + 1):
+            scale_factor = sf.GetBinContent(i)
+            if scale_factor == 0.:
+                scale_factor = last_sf
+            ftag_syst = syst.GetBinContent(i)
+            if ftag_syst == 0.:
+                ftag_syst = last_syst
+            extrap_syst = extrap.GetBinContent(i)
+            total_error = ROOT.TMath.Sqrt(ftag_syst * ftag_syst + extrap_syst * extrap_syst)
+            ret.SetBinContent(i, scale_factor)
+            ret.SetBinError(i,total_error)
+    else:
+        ret = sf.Clone('ret')
+        for i in xrange(1, ret.GetNbinsX() + 1):
+            ftag_syst = syst.GetBinContent(i)
+            ret.SetBinError(i,ftag_syst)
     return ret
 
 
@@ -383,8 +451,8 @@ def merge_result_syst(sf, syst, extrap):
 '''    
 
 
-def run(save,CDIs,path,obj,name):
-    hists, ratio_hists, legend = run_comparison(CDIs, path, obj, name)
+def run(save,CDIs,path,obj,name, label = None):
+    hists, ratio_hists, legend = run_comparison(CDIs, path, obj, name, label)
     can, p1, p2 = canvas(save.replace('/','_') + '_' + name)
     line = ROOT.TLine() 
     hists_syst = {}
@@ -398,6 +466,7 @@ def initialise(CDIs):
         for jet in args.jets:
             for wp in args.wp:
                 for flavour in args.flavour:
+                    label = Label(tagger,jet,wp,flavour,'')
                     path = tagger + '/' + jet + '/' + wp + '/' + flavour + '/'
                     for sf in args.SF:
                         for obj in args.object:
@@ -406,17 +475,21 @@ def initialise(CDIs):
                                 for el in objects:
                                     print el
                                     save_name = savename(path,sf,el)
-                                    ret[save_name] = [path,sf,el]
+                                    ret[save_name] = [path,sf,el,label]
                             else:
                                 save_name = savename(path,sf,obj)
-                                ret[save_name] = [path,sf,obj]
+                                ret[save_name] = [path,sf,obj, label]
     return ret
 
 def get_all_objects(CDIs,path, container):
     ret = []
     for key in CDIs:
         value = CDI_files[key]
-        f = ROOT.TFile(cvmfs_path + value[0],'READ')
+        if value == '2017-21-13TeV-MC16-CDI_smooth.root':
+            path = local_path
+        else:
+            path = cvmfs_path
+        f = ROOT.TFile(path + value[0],'READ')
         obj = f.GetKeyObject(path,container)
         ls = [ x.GetName() for x in obj ]
         ret += ls
@@ -432,5 +505,6 @@ if __name__ == '__main__':
         path = value[0]
         obj = value[1]
         name = value[2]
+        label = value[3]
         
-        results = run(key,args.CDI,path,obj,name)
+        results = run(key,args.CDI,path,obj,name, label)
