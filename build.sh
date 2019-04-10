@@ -25,11 +25,11 @@ rc compile
 rc test_ut --package Combination
 
 ###########################
-echo "Doing the actual fitting now"
-cd CalibrationResults
-rm -rf *.html
-rm -rf *.tar.gz
+#echo "Doing the actual fitting now"
+#cd CalibrationResults
+#rm -rf *.html
+#rm -rf *.tar.gz
 
 # Always run from the CalibrationResults directory!!
-source scripts/runall.sh
-cd ..
+#source scripts/runall.sh
+#cd ..
