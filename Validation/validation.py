@@ -7,6 +7,7 @@ import os, sys
 import ROOT
 import argparse
 import collections
+from IPython import embed
 
 # Path
 MYROOT = os.getenv('MYROOT')
@@ -28,8 +29,6 @@ from ROOT.Analysis import CalibrationDataHistogramContainer
 
 # Argument parser
 parser = argparse.ArgumentParser()
-parser.add_argument('--reference', help='Reference CDI file to be compared too (default = latest officially released CDI file)', default = '2017-21-13TeV-MC16-CDI-2018-06-29_v1.root')
-parser.add_argument('--input', help='Input CDI file to be compared (default = comb_CDI/CalibrationResults/2017-21-13TeV-MC16-CDI_smooth.root', default = '2017-21-13TeV-MC16-CDI_smooth.root')
 parser.add_argument('--CDI', nargs='*', default=['June2018','October2018'] ,help='CDIs to be compared (example: May2018, June2018, October2018,...)' )
 parser.add_argument('--tagger', nargs='*',default=['MV2c10'], help='Tagger to be analysed (default = [MV2c10, DL1])')
 parser.add_argument('--jets', nargs='*', default=['AntiKt4EMTopoJets'])
@@ -38,12 +37,18 @@ parser.add_argument('--flavour', nargs='*', default=['B'])
 parser.add_argument('--SF', nargs='*', default=['default_SF'])
 parser.add_argument('--object', nargs='*', default=['result'])
 parser.add_argument('--extrapolation', action = 'store_true')
+parser.add_argument('--batch', action = 'store_true')
 args = parser.parse_args()
 
 # Global variables
 
+if args.batch:
+    ROOT.gROOT.SetBatch(ROOT.kTRUE)
+
+
 cvmfs_path = '/cvmfs/atlas.cern.ch/repo/sw/database/GroupData/xAODBTaggingEfficiency/13TeV/'
 local_path = os.getenv('MYROOT').replace('Validation','') + '/' + 'CalibrationResults' + '/'
+plot_path = os.getenv('MYROOT') + '/output/'
 linewidth = 3
 
 
@@ -113,8 +118,13 @@ def set_extrema(hist, up = 1.2, down = 0.95):
     maxi = 0
     mini = 100
     for h in hist:
-        maxi = max(maxi,h.GetMaximum()+h.GetBinError(h.GetMaximumBin()))
-        mini = min(mini,h.GetMinimum()-h.GetBinError(h.GetMinimumBin()))
+        if args.extrapolation:
+            last_bin = h.FindLastBinAbove()
+            maxi = max(maxi,h.GetMaximum()+h.GetBinError(last_bin))
+            mini = min(mini,h.GetMinimum()-h.GetBinError(last_bin))
+        else:
+            maxi = max(maxi,h.GetMaximum()+h.GetBinError(h.GetMaximumBin()))
+            mini = min(mini,h.GetMinimum()-h.GetBinError(h.GetMinimumBin()))
     maxi = up * maxi
     mini = down * mini
     for h in hist:
@@ -151,7 +161,7 @@ def set_xaxis_extrema(hist):
         max_x = max(max_x, h.GetXaxis().GetXmax())
         min_x = min(min_x, h.GetXaxis().GetXmin())
 
-    h.GetXaxis().SetRangeUser(min_x,max_x)
+        h.GetXaxis().SetRangeUser(min_x,max_x)
 
 def canvas(name):
     c = ROOT.TCanvas(name,"",800,600)
@@ -191,8 +201,9 @@ def draw(ref,dev):
     ref_1D.SetLineWidth(2)
     dev_1D.SetLineWidth(2)
     set_extrema(ref_1D, dev_1D)
-    set_xaxis_extrema(ref_1D,dev_1D)
-    set_plots_for_ratio(ref_1D, dev_1D)
+    #set_xaxis_extrema(ref_1D,dev_1D)
+    if not args.extrapolation:
+        set_plots_for_ratio(ref_1D, dev_1D)
 
     legend = ROOT.TLegend(0.7,0.7,0.9,0.9)
     legend.AddEntry(ref_1D, 'Reference')
@@ -228,15 +239,16 @@ def get_histograms(files, path_to_object, object_name, object_key,label):
         hist.label = label
         ret[key] = hist
     set_extrema(ret.values())
-    set_plots_for_ratio(ret.values())
-    set_xaxis_extrema(ret.values())
+    if not args.extrapolation:
+        set_plots_for_ratio(ret.values())
+    #set_xaxis_extrema(ret.values())
     return ret
 
 def get_naming(year, path, object_name, object_key):
     return year + '_' + path.replace('/','_') + object_name + '_' + object_key
 
 def savename(path, object_name, object_key):
-    ret = path + object_name 
+    ret = path + object_name + '/' + object_key
     if args.extrapolation:
         ret += '_extrapolation'
     return ret
@@ -309,7 +321,7 @@ def get_ratio_plot(hists):
             h_ratio.SetDirectory(0)
             ret[key] = h_ratio
     set_extrema_ratio(ret.values(), up = 1.05, down = 0.95)
-    set_xaxis_extrema(ret.values())
+    #set_xaxis_extrema(ret.values())
     return ret
 
 def run_comparison(inputs,path_to_object, object_name, obj, label):
@@ -362,7 +374,7 @@ def draw_comparison(save,name,c,p1,p2,legend,hists,hists_syst,hists_ratio, hists
             syst.SetFillStyle(3001)
             syst.Draw('e2 same')
             hists_syst[key] = syst
-        value.Draw('hist same')
+            value.Draw('hist same')
     if 'result' in value.GetName():
         line.SetX1(minimum)
         line.SetX2(maximum)
@@ -407,9 +419,12 @@ def draw_comparison(save,name,c,p1,p2,legend,hists,hists_syst,hists_ratio, hists
     line.SetLineColor(ROOT.kBlack)
     line.SetLineStyle(2)
     line.Draw()
-    if not os.path.isdir(OUTPUT + save):
-        os.makedirs(OUTPUT + save)
-    c.Print(OUTPUT + save + '/' + save.replace('/','_') + '_' + name + '.png')
+    save_path , f = os.path.split(save)
+    if not os.path.isdir(plot_path + save_path):
+        os.makedirs(plot_path + save_path)
+    print(plot_path + save_path)
+    
+    c.Print(plot_path + save_path + '/' + save.replace('/','_') + '.png')
 
 def merge_result_syst(sf, syst, extrap):
     if args.extrapolation == True:
@@ -453,7 +468,7 @@ def merge_result_syst(sf, syst, extrap):
 
 def run(save,CDIs,path,obj,name, label = None):
     hists, ratio_hists, legend = run_comparison(CDIs, path, obj, name, label)
-    can, p1, p2 = canvas(save.replace('/','_') + '_' + name)
+    can, p1, p2 = canvas(save.replace('/','_'))
     line = ROOT.TLine() 
     hists_syst = {}
     hists_ratio_syst = {}
@@ -471,6 +486,7 @@ def initialise(CDIs):
                     for sf in args.SF:
                         for obj in args.object:
                             if obj == 'all':
+                                ROOT.gROOT.SetBatch(ROOT.kTRUE)
                                 objects = get_all_objects(CDIs, path,sf)              
                                 for el in objects:
                                     print el
@@ -486,10 +502,10 @@ def get_all_objects(CDIs,path, container):
     for key in CDIs:
         value = CDI_files[key]
         if value == '2017-21-13TeV-MC16-CDI_smooth.root':
-            path = local_path
+            path_f = local_path
         else:
-            path = cvmfs_path
-        f = ROOT.TFile(path + value[0],'READ')
+            path_f = cvmfs_path
+        f = ROOT.TFile(path_f + value[0],'READ')
         obj = f.GetKeyObject(path,container)
         ls = [ x.GetName() for x in obj ]
         ret += ls
@@ -506,5 +522,7 @@ if __name__ == '__main__':
         obj = value[1]
         name = value[2]
         label = value[3]
-        
-        results = run(key,args.CDI,path,obj,name, label)
+        try: 
+            results = run(key,args.CDI,path,obj,name, label)
+        except AttributeError:
+            continue
