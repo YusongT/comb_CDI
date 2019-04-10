@@ -52,5 +52,7 @@ CalibrationResults:
         - asetup 21.2.38,AthAnalysis
         - python validation.py --CDI CustomCDI October2018 June2018 --tagger MV2c10 DL1 --jets AntiKt4EMTopoJets AntiKtVR30Rmax4Rmin02TrackJets --wp FixedCutBEff_60 FixedCutBEff_70 FixedCutBEff_77 FixedCutBEff_85 --flavour B C Light --object result --SF default_SF --batch
         - python validation.py --CDI CustomCDI October2018 June2018 --tagger MV2c10 DL1 --jets AntiKt4EMTopoJets AntiKtVR30Rmax4Rmin02TrackJets --wp FixedCutBEff_60 FixedCutBEff_70 FixedCutBEff_77 FixedCutBEff_85 --flavour B C Light --object result --SF default_SF --batch --extrapolation
+        - python all_plots.py --batch
+        - python compare_eff_maps_diff_CDI.py --batch
         - set -e
 
