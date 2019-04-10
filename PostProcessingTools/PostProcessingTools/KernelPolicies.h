@@ -54,7 +54,7 @@ public:
 template <typename LPKE, typename LPKETraits>
 class TF1RadialKernelPolicy {
   using Covariates_t = typename LPKETraits::Covariates_t;
-  TF1  m_kernel = TF1("guassian", "TMath::Gaus(x, 0.0, 1.0, kTRUE)", -1.0, 1.0);
+  TF1  m_kernel = TF1("gaussian", "TMath::Gaus(x, 0.0, 1.0, 1)", -1.0, 1.0);
 
 protected:
 
