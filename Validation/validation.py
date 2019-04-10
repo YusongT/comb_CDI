@@ -255,7 +255,7 @@ def savename(path, object_name, object_key):
 
 
 def set_legend(hists):
-    legend = ROOT.TLegend(0.75,0.75,0.90,0.90)
+    legend = ROOT.TLegend(0.7,0.7,0.90,0.90)
     legend.SetFillColor(0)
     legend.SetLineWidth(0)
     legend.SetTextSize(0.035)
@@ -342,10 +342,10 @@ def get_flavour(path):
         return 'light-jets calibration'
 
 def draw_label(label):
-    ROOT.ATLASLabel(0.2,0.85, "Internal")
-    ROOT.myText(0.2,0.77,1,"#sqrt{s}= 13 TeV, 36 fb^{-1}")
-    ROOT.myText(0.2,0.70,1,"{0}, {1}-jets, {2}% Single Cut OP".format(label.tagger, label.flavour,label.wp))
-    ROOT.myText(0.2,0.63,1,"%s"%label.jet)
+    ROOT.ATLASLabel(0.2,0.88, "Internal")
+    ROOT.myText(0.2,0.82,1,"#sqrt{s}= 13 TeV, 36 fb^{-1}")
+    ROOT.myText(0.2,0.76,1,"{0}, {1}-jets, {2}% Single Cut OP".format(label.tagger, label.flavour,label.wp))
+    ROOT.myText(0.2,0.70,1,"%s"%label.jet)
 
 def draw_comparison(save,name,c,p1,p2,legend,hists,hists_syst,hists_ratio, hists_ratio_syst,line):
     opt = 'hist'
