@@ -247,7 +247,7 @@ def set_legend(hists):
     legend = ROOT.TLegend(0.7,0.7,0.90,0.90)
     legend.SetFillColor(0)
     legend.SetLineWidth(0)
-    legend.SetTextSize(0.035)
+    legend.SetTextSize(0.042)
     legend.SetBorderSize(1)
     legend.SetLineColor(ROOT.kWhite)
     for key, value in hists.items():
@@ -293,8 +293,17 @@ def set_ratio_hist(h_ratio, ref_name):
     h_ratio.GetYaxis().SetLabelSize(0.11)
     h_ratio.GetYaxis().SetLabelOffset(0.001)
     h_ratio.GetYaxis().SetMaxDigits(1)
-    h_ratio.GetXaxis().SetTitle("p_{T}")
-    h_ratio.GetYaxis().SetTitle("CDI / %s"%ref_name)
+    h_ratio.GetXaxis().SetTitle("jet p_{T}")
+    ylabel = 'CDI / %s'%ref_name.replace('2018','')
+    if len(args.CDI) == 2:
+        ind_0 = CDI_files.keys().index(args.CDI[0])
+        ind_1 = CDI_files.keys().index(args.CDI[1])
+        if ind_0 > ind_1:
+            lab = args.CDI[0]
+        else:
+            lab = args.CDI[1]
+        ylabel = '%s / %s'%(lab.replace('2018',''),ref_name.replace('2018',''))
+    h_ratio.GetYaxis().SetTitle(ylabel)
 
 
 def get_ratio_plot(hists):
@@ -356,7 +365,7 @@ def draw_comparison(save,name,c,p1,p2,legend,hists,hists_syst,hists_ratio, hists
         
         draw_label(value.label)
         if 'result' in value.GetName():
-            value.GetYaxis().SetTitle('Scale factor')
+            value.GetYaxis().SetTitle('b-tagging efficiency SF')
             syst = ROOT.TH1D(value.Clone(value.GetName()+'_sys'))
             syst.SetDirectory(0)
             syst.SetFillColorAlpha(CDI_files[key][1],CDI_files[key][3])

@@ -149,9 +149,15 @@ if results.path_dev == 'CustomCDI':
 else:
     path = cvmfs_path
 
-#files to compare
-f_ref = ROOT.TFile(path + CDI_files[results.path_ref][0],"read")
 f_dev = ROOT.TFile(path + CDI_files[results.path_dev][0],"read")
+
+if result.path_ref == 'CustomCDI':
+    path = local_path
+else:
+    path = cvmfs_path
+f_ref = ROOT.TFile(path + CDI_files[results.path_ref][0],"read")
+
+#files to compare
 
 #different settings for which all to compare
 v_tagger = ["MV2c10","DL1"]

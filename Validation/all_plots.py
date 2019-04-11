@@ -145,12 +145,12 @@ if __name__ == '__main__':
                     leg.SetBorderSize(1)
                     leg.SetFillColor(0)
                     leg.SetLineWidth(0)
-                    leg.SetTextSize(0.035)
+                    leg.SetTextSize(0.042)
                     leg.Draw()
                  
                     ROOT.ATLASLabel(0.2,0.88,"Internal")
                     ROOT.myText(0.2,0.82,1,"#sqrt{s}= 13 TeV, 36 fb^{-1}")
-                    ROOT.myText(0.2,0.76,1,'%s, %s-jet, %s'%(tagger,flavour.lower(),wp.replace('FixedCutBEff_',''))+'%' + ' Single Cut OP' )
+                    ROOT.myText(0.2,0.76,1,'%s, %s-jets, %s'%(tagger,flavour.lower(),wp.replace('FixedCutBEff_',''))+'%' + ' Single Cut OP' )
                     ROOT.myText(0.2,0.70,1,jet)
 
                     ROOT.gPad.RedrawAxis()
