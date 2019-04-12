@@ -151,7 +151,7 @@ else:
 
 f_dev = ROOT.TFile(path + CDI_files[results.path_dev][0],"read")
 
-if result.path_ref == 'CustomCDI':
+if results.path_ref == 'CustomCDI':
     path = local_path
 else:
     path = cvmfs_path
