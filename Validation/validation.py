@@ -144,12 +144,12 @@ def set_plots_for_ratio(hists):
 
 
 def set_xaxis_extrema(hist):
-    max_x = 0
-    min_x = 100
+    max_x = 1000
+    min_x = 1000
     for h in hist:
-        max_x = max(max_x, h.GetXaxis().GetXmax())
-        min_x = min(min_x, h.GetXaxis().GetXmin())
-
+        max_x = (min(max_x, h.GetXaxis().GetXmax()))
+        min_x = (min(min_x, h.GetXaxis().GetXmin()))
+    for h in hist:
         h.GetXaxis().SetRangeUser(min_x,max_x)
 
 def canvas(name):
@@ -190,9 +190,9 @@ def draw(ref,dev):
     ref_1D.SetLineWidth(2)
     dev_1D.SetLineWidth(2)
     set_extrema(ref_1D, dev_1D)
-    #set_xaxis_extrema(ref_1D,dev_1D)
-    if not args.extrapolation:
-        set_plots_for_ratio(ref_1D, dev_1D)
+    set_xaxis_extrema(ref_1D,dev_1D)
+    #if not args.extrapolation:
+    #    set_plots_for_ratio(ref_1D, dev_1D)
 
     legend = ROOT.TLegend(0.7,0.7,0.9,0.9)
     legend.AddEntry(ref_1D, 'Reference')
@@ -201,18 +201,19 @@ def draw(ref,dev):
     return ref_1D, dev_1D, legend
 
 def open_files(filenames):
-    ret = {}
+    ret = collections.OrderedDict({})
     for f in filenames:
         name = CDI_files[f][0]
         if name == '2017-21-13TeV-MC16-CDI_smooth.root':
             path = local_path
         else:
             path = cvmfs_path 
+        print path + name
         ret[f] = (ROOT.TFile(path + name, 'READ' ))
     return ret
 
 def get_histograms(files, path_to_object, object_name, object_key,label):
-    ret = {}
+    ret = collections.OrderedDict({})
     for key,value in files.items():
         obj = value.GetKeyObject(path_to_object,object_name)        
         hist = get_1D_hist(get_naming(key,path_to_object,object_name, object_key), obj[object_key])
@@ -228,8 +229,8 @@ def get_histograms(files, path_to_object, object_name, object_key,label):
         hist.label = label
         ret[key] = hist
     set_extrema(ret.values())
-    if not args.extrapolation:
-        set_plots_for_ratio(ret.values())
+#    if not args.extrapolation:
+#        set_plots_for_ratio(ret.values())
     #set_xaxis_extrema(ret.values())
     return ret
 
@@ -293,7 +294,7 @@ def set_ratio_hist(h_ratio, ref_name):
     h_ratio.GetYaxis().SetLabelSize(0.11)
     h_ratio.GetYaxis().SetLabelOffset(0.001)
     h_ratio.GetYaxis().SetMaxDigits(1)
-    h_ratio.GetXaxis().SetTitle("jet p_{T}")
+    h_ratio.GetXaxis().SetTitle("jet p_{T} [GeV]")
     ylabel = 'CDI / %s'%ref_name.replace('2018','')
     if len(args.CDI) == 2:
         ind_0 = CDI_files.keys().index(args.CDI[0])
@@ -309,17 +310,30 @@ def set_ratio_hist(h_ratio, ref_name):
 def get_ratio_plot(hists):
     ref_name = find_reference(hists)
     ref_hist = hists[ref_name]
-    ret = {}
+    ret = collections.OrderedDict({})
     for key, value in hists.items():
         if key != ref_name:
             h_ratio = value.Clone(value.GetName() + '_ratio')
-            h_ratio.Divide(ref_hist)
+            if h_ratio.GetXaxis().GetXmax() != ref_hist.GetXaxis().GetXmax() or h_ratio.GetNbinsX() != ref_hist.GetNbinsX():
+                for i in range(h_ratio.GetNbinsX()):
+                    x_value = h_ratio.GetXaxis().GetBinCenter(i)
+                    ref_index = ref_hist.FindBin(x_value)
+                    if ref_hist.GetBinContent(ref_index) != 0:
+                        new_value = h_ratio.GetBinContent(i) / ref_hist.GetBinContent(ref_index)
+                        new_error = new_value * ROOT.TMath.Sqrt( (h_ratio.GetBinError(i)/h_ratio.GetBinContent(i))**2 + (ref_hist.GetBinError(ref_index)/ref_hist.GetBinContent(ref_index))**2)
+                    else:
+                        new_value = 0
+                        new_error = 0
+                    h_ratio.SetBinContent(i,new_value)
+                    h_ratio.SetBinError(i,new_error)
+            else:
+                h_ratio.Divide(ref_hist)
             h_ratio.SetLineColor(CDI_files[key][1])
             set_ratio_hist(h_ratio, ref_name)
             h_ratio.SetDirectory(0)
             ret[key] = h_ratio
     set_extrema_ratio(ret.values(), up = 1.05, down = 0.95)
-    #set_xaxis_extrema(ret.values())
+    #set_xaxis_extrema(ret)
     return ret
 
 def run_comparison(inputs,path_to_object, object_name, obj, label):
@@ -369,7 +383,7 @@ def draw_comparison(save,name,c,p1,p2,legend,hists,hists_syst,hists_ratio, hists
             syst = ROOT.TH1D(value.Clone(value.GetName()+'_sys'))
             syst.SetDirectory(0)
             syst.SetFillColorAlpha(CDI_files[key][1],CDI_files[key][3])
-            syst.SetFillStyle(3001)
+            syst.SetFillStyle(CDI_files[key][2])
             syst.Draw('e2 same')
             hists_syst[key] = syst
             value.Draw('hist same')
@@ -421,8 +435,8 @@ def draw_comparison(save,name,c,p1,p2,legend,hists,hists_syst,hists_ratio, hists
     if not os.path.isdir(plot_path + save_path):
         os.makedirs(plot_path + save_path)
     print(plot_path + save_path)
-    
-    c.Print(plot_path + save_path + '/' + save.replace('/','_') + '.png')
+    suffix = "_".join(args.CDI)
+    c.Print(plot_path + save_path + '/' + save.replace('/','_') + '_' + suffix + '.png')
 
 def merge_result_syst(sf, syst, extrap):
     if args.extrapolation == True:

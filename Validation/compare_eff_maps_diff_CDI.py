@@ -62,6 +62,7 @@ def divide_2d_histos(h1, h2): #h1/h2
             h2_cont = h2.GetBinContent(h2_bin_nr)
             if h2_cont > 1e-10:
                 h3.SetBinContent(bin_nr, h1_cont*1.0/h2_cont)
+    h3.SetContour(100)
     return h3
 
 #create projection plots (this only works if both have the same y-axis binning)
@@ -151,7 +152,7 @@ else:
 
 f_dev = ROOT.TFile(path + CDI_files[results.path_dev][0],"read")
 
-if result.path_ref == 'CustomCDI':
+if results.path_ref == 'CustomCDI':
     path = local_path
 else:
     path = cvmfs_path
