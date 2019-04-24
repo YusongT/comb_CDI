@@ -6,6 +6,7 @@ Analysis(ttbar_PDF,bottom,DL1r,FixedCutBEff_60,AntiKt4EMTopoJets){
 	bin(20<pt<30,0<abseta<2.5)
 	{
 		central_value(0.9,0)
+		sys(FT_EFF_delta_central_value,4.44%)
 		sys(FT_EFF_MC_stat_nominal,1.91%)
 		sys(FT_EFF_closure,-0.19%)
 		sys(PRW_DATASF,-0.62%)
@@ -238,6 +239,7 @@ Analysis(ttbar_PDF,bottom,DL1r,FixedCutBEff_60,AntiKt4EMTopoJets){
 	bin(30<pt<40,0<abseta<2.5)
 	{
 		central_value(0.95,0)
+		sys(FT_EFF_delta_central_value,3.16%)
 		sys(FT_EFF_MC_stat_nominal,1.07%)
 		sys(FT_EFF_closure,-0.21%)
 		sys(PRW_DATASF,-0.47%)
@@ -470,6 +472,7 @@ Analysis(ttbar_PDF,bottom,DL1r,FixedCutBEff_60,AntiKt4EMTopoJets){
 	bin(40<pt<60,0<abseta<2.5)
 	{
 		central_value(0.96,0)
+		sys(FT_EFF_delta_central_value,1.04%)
 		sys(FT_EFF_MC_stat_nominal,0.4%)
 		sys(FT_EFF_closure,0.06%)
 		sys(PRW_DATASF,0.05%)
@@ -702,6 +705,7 @@ Analysis(ttbar_PDF,bottom,DL1r,FixedCutBEff_60,AntiKt4EMTopoJets){
 	bin(60<pt<85,0<abseta<2.5)
 	{
 		central_value(0.98,0)
+		sys(FT_EFF_delta_central_value,1.02%)
 		sys(FT_EFF_MC_stat_nominal,0.31%)
 		sys(FT_EFF_closure,0.47%)
 		sys(PRW_DATASF,0.07%)
@@ -934,6 +938,7 @@ Analysis(ttbar_PDF,bottom,DL1r,FixedCutBEff_60,AntiKt4EMTopoJets){
 	bin(85<pt<110,0<abseta<2.5)
 	{
 		central_value(1.0,0)
+		sys(FT_EFF_delta_central_value,0%)
 		sys(FT_EFF_MC_stat_nominal,0.2%)
 		sys(FT_EFF_closure,0.7%)
 		sys(PRW_DATASF,-0.06%)
@@ -1166,6 +1171,7 @@ Analysis(ttbar_PDF,bottom,DL1r,FixedCutBEff_60,AntiKt4EMTopoJets){
 	bin(110<pt<140,0<abseta<2.5)
 	{
 		central_value(0.98,0)
+		sys(FT_EFF_delta_central_value,1.02%)
 		sys(FT_EFF_MC_stat_nominal,0.19%)
 		sys(FT_EFF_closure,0.38%)
 		sys(PRW_DATASF,0.04%)
@@ -1398,6 +1404,7 @@ Analysis(ttbar_PDF,bottom,DL1r,FixedCutBEff_60,AntiKt4EMTopoJets){
 	bin(140<pt<175,0<abseta<2.5)
 	{
 		central_value(0.99,0)
+		sys(FT_EFF_delta_central_value,1.01%)
 		sys(FT_EFF_MC_stat_nominal,0.14%)
 		sys(FT_EFF_closure,0.15%)
 		sys(PRW_DATASF,-0.02%)
@@ -1630,6 +1637,7 @@ Analysis(ttbar_PDF,bottom,DL1r,FixedCutBEff_60,AntiKt4EMTopoJets){
 	bin(175<pt<250,0<abseta<2.5)
 	{
 		central_value(0.98,0)
+		sys(FT_EFF_delta_central_value,1.02%)
 		sys(FT_EFF_MC_stat_nominal,0.14%)
 		sys(FT_EFF_closure,0.46%)
 		sys(PRW_DATASF,-0.04%)
@@ -1862,6 +1870,7 @@ Analysis(ttbar_PDF,bottom,DL1r,FixedCutBEff_60,AntiKt4EMTopoJets){
 	bin(250<pt<600,0<abseta<2.5)
 	{
 		central_value(0.94,0)
+		sys(FT_EFF_delta_central_value,3.19%)
 		sys(FT_EFF_MC_stat_nominal,0.11%)
 		sys(FT_EFF_closure,0.66%)
 		sys(PRW_DATASF,0.16%)
