@@ -120,7 +120,7 @@ for i in range(1,unsmoothed.GetNbinsX()):
 smoothed = smoother.MakeSmoothedTH1()
 
 smoother_1 = PyHistogramSmoother()
-smoother_1.SetNumberOfDataPoints(4)
+#smoother_1.SetNumberOfDataPoints(4)
 smoother_1.SetDimension(1)
 smoother_1.SetOrder(1)
 smoother_1.SetBandwidth(0, 0.4)
@@ -129,10 +129,17 @@ smoother_1.SetScaleFunction(0, ROOT.TF1("ln scale", "TMath::Log(x)", -1.0, 1.0))
 smoother_1.SetInvScaleFunction(0, ROOT.TF1("invert ln scale", "TMath::Exp(x)", -1.0, 1.0))
 smoother_1.SetKernel(ROOT.TF1("gaus", "TMath::Gaus(x, 0, 1, 0)"))
 smoother_1.LoadData(unsmoothed)
-smoother_1.SetDataPoint(0,25.0,1.1,0.2)
-smoother_1.SetDataPoint(1,40.0,1.2,0.09)
-smoother_1.SetDataPoint(2,75.0,1.01,0.085)
-smoother_1.SetDataPoint(3,101.0,1.09,0.15)
+
+pt_average = [25.0,40.0,75.0,101.0]
+
+for i in range(0,len(pt_average)):
+    smoother_1.SetNumberOfDataPoints(unsmoothed.GetNbinsX())
+    smoother_1.SetDataPoint(i,pt_average[i],unsmoothed.GetBinContent(i+1),unsmoothed.GetBinError(i+1))
+    
+#smoother_1.SetDataPoint(0,25.0,1.1,0.2)
+#smoother_1.SetDataPoint(1,40.0,1.2,0.09)
+#smoother_1.SetDataPoint(2,75.0,1.01,0.085)
+#smoother_1.SetDataPoint(3,101.0,1.09,0.15)
 smoothed_1 = smoother_1.MakeSmoothedTH1()
 
 unsmoothed.SetStats(False)
@@ -163,7 +170,7 @@ c.Update()
 #        print unsmoothed.GetBinCenter(b.idx), b.value, b.error
 
 
-
+#c.Print('LPKE_smoothing_compare_bin_centres.png')
 
 
 raw_input("press enter")
