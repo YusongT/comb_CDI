@@ -89,7 +89,7 @@ class PyHistogramSmoother(ROOTHistogramSmoother):
 
 
 smoother = PyHistogramSmoother()
-smoother.SetNumberOfDataPoints(0)
+smoother.SetNumberOfDataPoints(4)
 smoother.SetDimension(1)
 smoother.SetOrder(1)
 smoother.SetBandwidth(0, 0.4)
@@ -109,30 +109,59 @@ unsmoothed[2] = (1.2, 0.09)
 unsmoothed[3] = (1.01, 0.085)
 unsmoothed[4] = (1.09, 0.15)
 
+
 smoother.LoadData(unsmoothed)
+smoother.SetDataPoint(0,25.0,1.1,0.2)
+smoother.SetDataPoint(1,40.0,1.2,0.09)
+smoother.SetDataPoint(2,75.0,1.01,0.085)
+smoother.SetDataPoint(3,125.0,1.09,0.15)
 smoothed = smoother.MakeSmoothedTH1()
+
+smoother_1 = PyHistogramSmoother()
+smoother_1.SetNumberOfDataPoints(4)
+smoother_1.SetDimension(1)
+smoother_1.SetOrder(1)
+smoother_1.SetBandwidth(0, 0.4)
+smoother_1.SetNbins(0, 100)
+smoother_1.SetScaleFunction(0, ROOT.TF1("ln scale", "TMath::Log(x)", -1.0, 1.0))
+smoother_1.SetInvScaleFunction(0, ROOT.TF1("invert ln scale", "TMath::Exp(x)", -1.0, 1.0))
+smoother_1.SetKernel(ROOT.TF1("gaus", "TMath::Gaus(x, 0, 1, 0)"))
+smoother_1.LoadData(unsmoothed)
+smoother_1.SetDataPoint(0,25.0,1.1,0.2)
+smoother_1.SetDataPoint(1,40.0,1.2,0.09)
+smoother_1.SetDataPoint(2,75.0,1.01,0.085)
+smoother_1.SetDataPoint(3,101,1.09,0.15)
+smoothed_1 = smoother_1.MakeSmoothedTH1()
 
 unsmoothed.SetStats(False)
 unsmoothed.GetXaxis().SetTitle("p_{T}")
+unsmoothed.GetYaxis().SetRangeUser(0.7,1.4)
 unsmoothed.Draw()
 smoothed.SetStats(False)
 smoothed.SetTitle("smoothed p_{T}")
 smoothed.Draw("same")
+smoothed_1.SetStats(False)
+smoothed_1.SetTitle("smoothed p_{T} w/ average")
+smoothed_1.SetLineColor(2)
+smoothed_1.Draw("same")
 
-leg = Legend([unsmoothed], leftmargin=0.5,
-             topmargin=0.04, rightmargin=0.15,
-             textsize=20, entryheight=0.1)
-leg.AddEntry(smoothed, label=smoothed.GetTitle(), style="l")
+leg = ROOT.TLegend(0.2,0.2,0.5,0.4)
+leg.AddEntry(unsmoothed,"unsmoothed p_{T}","lep")
+leg.AddEntry(smoothed,"smoothed p_{T} w/ bin center","l")
+leg.AddEntry(smoothed_1,"smoothed p_{T} (last bin at 101 GeV)","l")
+leg.SetBorderSize(0)
+#leg.SetTextSize(0.001)
 leg.Draw()
 
-c.SetLogx(True)
-c
+
+#c.SetLogx(True)
+c.Update()
 
 
-reduced_hists = []
-for b in unsmoothed:
-    if not b.overflow:
-        print unsmoothed.GetBinCenter(b.idx), b.value, b.error
+#reduced_hists = []
+#for b in unsmoothed:
+#    if not b.overflow:
+#        print unsmoothed.GetBinCenter(b.idx), b.value, b.error
 
 
 
