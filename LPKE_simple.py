@@ -89,7 +89,7 @@ class PyHistogramSmoother(ROOTHistogramSmoother):
 
 
 smoother = PyHistogramSmoother()
-smoother.SetNumberOfDataPoints(4)
+#smoother.SetNumberOfDataPoints(3)
 smoother.SetDimension(1)
 smoother.SetOrder(1)
 smoother.SetBandwidth(0, 0.4)
@@ -98,10 +98,8 @@ smoother.SetScaleFunction(0, ROOT.TF1("ln scale", "TMath::Log(x)", -1.0, 1.0))
 smoother.SetInvScaleFunction(0, ROOT.TF1("invert ln scale", "TMath::Exp(x)", -1.0, 1.0))
 smoother.SetKernel(ROOT.TF1("gaus", "TMath::Gaus(x, 0, 1, 0)"))
 
-
 set_style('ATLAS')
 c = Canvas(width=800, height=600)
-
 
 unsmoothed = Hist([20, 30, 50, 100, 150], title="unsmoothed p_{T}", legendstyle='pe')
 unsmoothed[1] = (1.1, 0.2)
@@ -109,12 +107,16 @@ unsmoothed[2] = (1.2, 0.09)
 unsmoothed[3] = (1.01, 0.085)
 unsmoothed[4] = (1.09, 0.15)
 
-
 smoother.LoadData(unsmoothed)
-smoother.SetDataPoint(0,25.0,1.1,0.2)
-smoother.SetDataPoint(1,40.0,1.2,0.09)
-smoother.SetDataPoint(2,75.0,1.01,0.085)
-smoother.SetDataPoint(3,125.0,1.09,0.15)
+#smoother.SetDataPoint(0,25.0,1.1,0.2)
+#smoother.SetDataPoint(1,40.0,1.2,0.09)
+#smoother.SetDataPoint(2,75.0,1.01,0.085)
+#smoother.SetDataPoint(3,125.0,1.09,0.15)
+
+for i in range(1,unsmoothed.GetNbinsX()):
+    smoother.SetNumberOfDataPoints(unsmoothed.GetNbinsX())
+    smoother.SetDataPoint(i-1,unsmoothed.GetBinCenter(i), unsmoothed.GetBinContent(i), unsmoothed.GetBinError(i))
+
 smoothed = smoother.MakeSmoothedTH1()
 
 smoother_1 = PyHistogramSmoother()
@@ -130,7 +132,7 @@ smoother_1.LoadData(unsmoothed)
 smoother_1.SetDataPoint(0,25.0,1.1,0.2)
 smoother_1.SetDataPoint(1,40.0,1.2,0.09)
 smoother_1.SetDataPoint(2,75.0,1.01,0.085)
-smoother_1.SetDataPoint(3,101,1.09,0.15)
+smoother_1.SetDataPoint(3,101.0,1.09,0.15)
 smoothed_1 = smoother_1.MakeSmoothedTH1()
 
 unsmoothed.SetStats(False)
@@ -150,13 +152,10 @@ leg.AddEntry(unsmoothed,"unsmoothed p_{T}","lep")
 leg.AddEntry(smoothed,"smoothed p_{T} w/ bin center","l")
 leg.AddEntry(smoothed_1,"smoothed p_{T} (last bin at 101 GeV)","l")
 leg.SetBorderSize(0)
-#leg.SetTextSize(0.001)
 leg.Draw()
-
 
 #c.SetLogx(True)
 c.Update()
-
 
 #reduced_hists = []
 #for b in unsmoothed:
