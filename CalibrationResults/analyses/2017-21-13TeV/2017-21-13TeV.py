@@ -23,99 +23,14 @@ description = "Flavor tagging recommendations for release 21"
 # we are dealing only with what we want to deal with.
 #
 
-taggers = [
-#60%
-    ["MV2c10",    "FixedCutBEff_60"],
-    ["MV2c10mu",  "FixedCutBEff_60"],
-    ["MV2c10rnn", "FixedCutBEff_60"],
-    ["DL1",       "FixedCutBEff_60"],
-    ["DL1mu",     "FixedCutBEff_60"],
-    ["DL1rnn",    "FixedCutBEff_60"],
-    ["MV2r",      "FixedCutBEff_60"],
-    ["MV2rmu",    "FixedCutBEff_60"],
-    ["DL1r",      "FixedCutBEff_60"],
-    ["DL1rmu",    "FixedCutBEff_60"],
-    ["MV2c10",    "HybBEff_60"],
-    ["MV2c10mu",  "HybBEff_60"],
-    ["MV2c10rnn", "HybBEff_60"],
-    ["DL1",       "HybBEff_60"],
-    ["DL1mu",     "HybBEff_60"],
-    ["DL1rnn",    "HybBEff_60"],
-    ["MV2r",      "HybBEff_60"],
-    ["MV2rmu",    "HybBEff_60"],
-    ["DL1r",      "HybBEff_60"],
-    ["DL1rmu",    "HybBEff_60"],
-#70%
-    ["MV2c10",    "FixedCutBEff_70"],
-    ["MV2c10mu",  "FixedCutBEff_70"],
-    ["MV2c10rnn", "FixedCutBEff_70"],
-    ["DL1",       "FixedCutBEff_70"],
-    ["DL1mu",     "FixedCutBEff_70"],
-    ["DL1rnn",    "FixedCutBEff_70"],
-    ["MV2r",      "FixedCutBEff_70"],
-    ["MV2rmu",    "FixedCutBEff_70"],
-    ["DL1r",      "FixedCutBEff_70"],
-    ["DL1rmu",    "FixedCutBEff_70"],
-    ["MV2c10",    "HybBEff_70"],
-    ["MV2c10mu",  "HybBEff_70"],
-    ["MV2c10rnn", "HybBEff_70"],
-    ["DL1",       "HybBEff_70"],
-    ["DL1mu",     "HybBEff_70"],
-    ["DL1rnn",    "HybBEff_70"],
-    ["MV2r",      "HybBEff_70"],
-    ["MV2rmu",    "HybBEff_70"],
-    ["DL1r",      "HybBEff_70"],
-    ["DL1rmu",    "HybBEff_70"],
-#77%
-    ["MV2c10",    "FixedCutBEff_77"],
-    ["MV2c10mu",  "FixedCutBEff_77"],
-    ["MV2c10rnn", "FixedCutBEff_77"],
-    ["DL1",       "FixedCutBEff_77"],
-    ["DL1mu",     "FixedCutBEff_77"],
-    ["DL1rnn",    "FixedCutBEff_77"],
-    ["MV2r",      "FixedCutBEff_77"],
-    ["MV2rmu",    "FixedCutBEff_77"],
-    ["DL1r",      "FixedCutBEff_77"],
-    ["DL1rmu",    "FixedCutBEff_77"],
-    ["MV2c10",    "HybBEff_77"],
-    ["MV2c10mu",  "HybBEff_77"],
-    ["MV2c10rnn", "HybBEff_77"],
-    ["DL1",       "HybBEff_77"],
-    ["DL1mu",     "HybBEff_77"],
-    ["DL1rnn",    "HybBEff_77"],
-    ["MV2r",      "HybBEff_77"],
-    ["MV2rmu",    "HybBEff_77"],
-    ["DL1r",      "HybBEff_77"],
-    ["DL1rmu",    "HybBEff_77"],
-#85%
-    ["MV2c10",    "FixedCutBEff_85"],
-    ["MV2c10mu",  "FixedCutBEff_85"],
-    ["MV2c10rnn", "FixedCutBEff_85"],
-    ["DL1",       "FixedCutBEff_85"],
-    ["DL1mu",     "FixedCutBEff_85"],
-    ["DL1rnn",    "FixedCutBEff_85"],
-    ["MV2r",      "FixedCutBEff_85"],
-    ["MV2rmu",    "FixedCutBEff_85"],
-    ["DL1r",      "FixedCutBEff_85"],
-    ["DL1rmu",    "FixedCutBEff_85"],
-    ["MV2c10",    "HybBEff_85"],
-    ["MV2c10mu",  "HybBEff_85"],
-    ["MV2c10rnn", "HybBEff_85"],
-    ["DL1",       "HybBEff_85"],
-    ["DL1mu",     "HybBEff_85"],
-    ["DL1rnn",    "HybBEff_85"],
-    ["MV2r",      "HybBEff_85"],
-    ["MV2rmu",    "HybBEff_85"],
-    ["DL1r",      "HybBEff_85"],
-    ["DL1rmu",    "HybBEff_85"],
+taggers =  [[tagger_i,wp_i] for wp_i in ['FixedCutBEff_'+x for x in ['60','70','77','85']] for tagger_i in ['MV2c10','MV2r','MV2rmu','DL1','DL1r','DL1rmu']]
+
+taggers+= [
 #DL1 c-tagger
     ["DL1rnn", "CTag_Tight"],
     ["DL1rnn", "CTag_Loose"],
     ["DL1", "CTag_Tight"],
     ["DL1", "CTag_Loose"],
-#MV2 c-tagger
-    ["MV2cl100_MV2c100", "CTag_Tight"],
-    ["MV2cl100_MV2c100", "CTag_Loose"],
 # 30% for efficiency maps, requested by Matthias, implemented by Jonathan in Efficiency Maps
     ["MV2c10",    "FixedCutBEff_30"],
     ]
@@ -276,7 +191,7 @@ all_calojets = ttbar_pdf_extrap \
 # The CDI file.
 
 master_cdi_file = all_calojets
-defaultSFs = master_cdi_file.make_cdi("MC16-CDI", "defaults.txt","cdi_eff_maps_Oct_2018.root","BTag_WP_Sep_2018.root","Continuous-CDI-02Oct2018.root","21")
+defaultSFs = master_cdi_file.make_cdi("MC16-CDI", "defaults.txt","cdi_eff_maps_April2019.root","BTag_WP_April2019.root","Continuous-CDI-02Oct2018.root","21")
 master_cdi_file.plot("MC16-CDI", effOnly=True)
 master_cdi_file.dump(linage=True, name="master-cdi-linage")
 master_cdi_file.plot("MC16-CDI-Tagger-Trends", effOnly=True, byTaggerEff=True)
