@@ -27,6 +27,7 @@ taggers = ['MV2c10', 'DL1']
 
 jet_collections = []
 jet_collections.append("AntiKt4EMTopoJets")
+jet_collections.append("AntiKt4EMPFlowJets")
 jet_collections.append("AntiKtVR30Rmax4Rmin02TrackJets")
 
 wpoints = []
