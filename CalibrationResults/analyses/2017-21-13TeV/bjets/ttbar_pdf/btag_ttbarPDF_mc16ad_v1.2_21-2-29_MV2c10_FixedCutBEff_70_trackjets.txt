@@ -1059,7 +1059,7 @@ Analysis(ttbar_PDF,bottom,MV2c10,FixedCutBEff_70,AntiKt2PV0TrackJets){
 		sys(FT_EFF_e_b_70_stat_np_35,0.0%)
 		sys(FT_EFF_e_b_70_stat_np_36,-0.0%)
 	}
-	bin(250<pt<600,0<abseta<2.5)
+	bin(250<pt<400,0<abseta<2.5)
 	{
 		central_value(0.97,0)
 		sys(FT_EFF_CaloJet_extrap,5%)
