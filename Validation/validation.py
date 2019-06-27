@@ -7,7 +7,6 @@ import os, sys
 import ROOT
 import argparse
 import collections
-from IPython import embed
 
 # Path
 MYROOT = os.getenv('MYROOT')
@@ -320,7 +319,9 @@ def get_ratio_plot(hists):
                     ref_index = ref_hist.FindBin(x_value)
                     if ref_hist.GetBinContent(ref_index) != 0:
                         new_value = h_ratio.GetBinContent(i) / ref_hist.GetBinContent(ref_index)
-                        new_error = new_value * ROOT.TMath.Sqrt( (h_ratio.GetBinError(i)/h_ratio.GetBinContent(i))**2 + (ref_hist.GetBinError(ref_index)/ref_hist.GetBinContent(ref_index))**2)
+                        if h_ratio.GetBinContent(i) > 0. and ref_hist.GetBinContent(ref_index) > 0: 
+                            new_error = new_value * ROOT.TMath.Sqrt( (h_ratio.GetBinError(i)/h_ratio.GetBinContent(i))**2 + (ref_hist.GetBinError(ref_index)/ref_hist.GetBinContent(ref_index))**2)
+                        else: new_error = 0. 
                     else:
                         new_value = 0
                         new_error = 0
