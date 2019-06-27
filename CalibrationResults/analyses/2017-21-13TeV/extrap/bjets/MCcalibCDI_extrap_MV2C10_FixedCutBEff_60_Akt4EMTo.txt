@@ -1,6 +1,54 @@
 Analysis(Run2MCcalib,bottom,MV2c10,FixedCutBEff_60,AntiKt4EMTopoJets){
 
-bin(250.<pt<600.,0<abseta<2.5)
+bin(250.<pt<400.,0<abseta<2.5)
+{
+	central_value(1.000000,0.003339)
+	sys(TRK_RES_Z0_MEAS,0.730772%)
+	sys(TRK_RES_D0_MEAS,0.795335%)
+	sys(TRK_FAKE_RATE_LOOSE_TIDE,0.203480%)
+	sys(TRK_FAKE_RATE_LOOSE,0.011479%)
+	sys(TRK_EFF_LOOSE_TIDE,0.150760%)
+	sys(TRK_EFF_LOOSE_PP0,0.170990%)
+	sys(TRK_EFF_LOOSE_PHYSMODEL,0.086906%)
+	sys(TRK_EFF_LOOSE_IBL,0.057051%)
+	sys(TRK_EFF_LOOSE_GLOBAL,0.116955%)
+	sys(jet_syst,0.652149%)
+	sys(fragm_hadr,4.963528%)
+	sys(metastable_interaction,1.000%)
+}
+bin(400.<pt<450.,0<abseta<2.5)
+{
+	central_value(1.000000,0.003543)
+	sys(TRK_RES_Z0_MEAS,0.042661%)
+	sys(TRK_RES_D0_MEAS,0.791800%)
+	sys(TRK_FAKE_RATE_LOOSE_TIDE,0.315886%)
+	sys(TRK_FAKE_RATE_LOOSE,0.149010%)
+	sys(TRK_EFF_LOOSE_TIDE,0.135084%)
+	sys(TRK_EFF_LOOSE_PP0,0.229087%)
+	sys(TRK_EFF_LOOSE_PHYSMODEL,0.165760%)
+	sys(TRK_EFF_LOOSE_IBL,0.124744%)
+	sys(TRK_EFF_LOOSE_GLOBAL,0.005088%)
+	sys(jet_syst,0.780225%)
+	sys(fragm_hadr,3.239150%)
+	sys(metastable_interaction,1.000%)
+}
+bin(450.<pt<500.,0<abseta<2.5)
+{
+	central_value(1.000000,0.003815)
+	sys(TRK_RES_Z0_MEAS,0.583994%)
+	sys(TRK_RES_D0_MEAS,1.066613%)
+	sys(TRK_FAKE_RATE_LOOSE_TIDE,0.530106%)
+	sys(TRK_FAKE_RATE_LOOSE,0.183067%)
+	sys(TRK_EFF_LOOSE_TIDE,0.397113%)
+	sys(TRK_EFF_LOOSE_PP0,0.392580%)
+	sys(TRK_EFF_LOOSE_PHYSMODEL,0.235724%)
+	sys(TRK_EFF_LOOSE_IBL,0.259078%)
+	sys(TRK_EFF_LOOSE_GLOBAL,0.140963%)
+	sys(jet_syst,0.533691%)
+	sys(fragm_hadr,5.008090%)
+	sys(metastable_interaction,1.000%)
+}
+bin(500.<pt<560.,0<abseta<2.5)
 {
 	central_value(1.000000,0.003678)
 	sys(TRK_RES_Z0_MEAS,0.387237%)
@@ -14,8 +62,9 @@ bin(250.<pt<600.,0<abseta<2.5)
 	sys(TRK_EFF_LOOSE_GLOBAL,0.151964%)
 	sys(jet_syst,0.842244%)
 	sys(fragm_hadr,2.067676%)
+	sys(metastable_interaction,1.000%)
 }
-bin(600.<pt<620.,0<abseta<2.5)
+bin(560.<pt<620.,0<abseta<2.5)
 {
 	central_value(1.000000,0.003953)
 	sys(TRK_RES_Z0_MEAS,0.224908%)
@@ -29,6 +78,7 @@ bin(600.<pt<620.,0<abseta<2.5)
 	sys(TRK_EFF_LOOSE_GLOBAL,0.120832%)
 	sys(jet_syst,1.006398%)
 	sys(fragm_hadr,3.263884%)
+	sys(metastable_interaction,1.000%)
 }
 bin(620.<pt<680.,0<abseta<2.5)
 {
@@ -44,6 +94,7 @@ bin(620.<pt<680.,0<abseta<2.5)
 	sys(TRK_EFF_LOOSE_GLOBAL,0.185020%)
 	sys(jet_syst,1.740177%)
 	sys(fragm_hadr,3.560542%)
+	sys(metastable_interaction,2.000%)
 }
 bin(680.<pt<740.,0<abseta<2.5)
 {
@@ -59,6 +110,7 @@ bin(680.<pt<740.,0<abseta<2.5)
 	sys(TRK_EFF_LOOSE_GLOBAL,0.094368%)
 	sys(jet_syst,1.306212%)
 	sys(fragm_hadr,6.659754%)
+	sys(metastable_interaction,2.000%)
 }
 bin(740.<pt<800.,0<abseta<2.5)
 {
@@ -74,6 +126,7 @@ bin(740.<pt<800.,0<abseta<2.5)
 	sys(TRK_EFF_LOOSE_GLOBAL,0.016295%)
 	sys(jet_syst,1.368671%)
 	sys(fragm_hadr,5.757834%)
+	sys(metastable_interaction,2.000%)
 }
 bin(800.<pt<880.,0<abseta<2.5)
 {
@@ -89,6 +142,7 @@ bin(800.<pt<880.,0<abseta<2.5)
 	sys(TRK_EFF_LOOSE_GLOBAL,0.209417%)
 	sys(jet_syst,1.195681%)
 	sys(fragm_hadr,7.988133%)
+	sys(metastable_interaction,2.000%)
 }
 bin(880.<pt<960.,0<abseta<2.5)
 {
@@ -104,6 +158,7 @@ bin(880.<pt<960.,0<abseta<2.5)
 	sys(TRK_EFF_LOOSE_GLOBAL,0.023048%)
 	sys(jet_syst,2.488860%)
 	sys(fragm_hadr,0.085002%)
+	sys(metastable_interaction,2.000%)
 }
 bin(960.<pt<1080.,0<abseta<2.5)
 {
@@ -119,6 +174,7 @@ bin(960.<pt<1080.,0<abseta<2.5)
 	sys(TRK_EFF_LOOSE_GLOBAL,0.079517%)
 	sys(jet_syst,4.173843%)
 	sys(fragm_hadr,3.454955%)
+	sys(metastable_interaction,2.000%)
 }
 bin(1080.<pt<1200.,0<abseta<2.5)
 {
@@ -134,6 +190,7 @@ bin(1080.<pt<1200.,0<abseta<2.5)
 	sys(TRK_EFF_LOOSE_GLOBAL,0.501623%)
 	sys(jet_syst,3.428048%)
 	sys(fragm_hadr,1.242531%)
+	sys(metastable_interaction,3.000%)
 }
 bin(1200.<pt<1500.,0<abseta<2.5)
 {
@@ -149,6 +206,7 @@ bin(1200.<pt<1500.,0<abseta<2.5)
 	sys(TRK_EFF_LOOSE_GLOBAL,0.565723%)
 	sys(jet_syst,6.183548%)
 	sys(fragm_hadr,3.100464%)
+	sys(metastable_interaction,4.000%)
 }
 bin(1500.<pt<3000.,0<abseta<2.5)
 {
@@ -163,6 +221,7 @@ bin(1500.<pt<3000.,0<abseta<2.5)
 	sys(TRK_EFF_LOOSE_IBL,0.110924%)
 	sys(TRK_EFF_LOOSE_GLOBAL,0.294699%)
 	sys(jet_syst,12.352662%)
-	sys(fragm_hadr,0.000%)
+	sys(fragm_hadr,5.42%)
+	sys(metastable_interaction,4.000%)
 }
 }
