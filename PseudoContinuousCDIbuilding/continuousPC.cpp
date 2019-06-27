@@ -263,12 +263,12 @@ int main(int argc, char* argv[]){
   const int npTbins  = pTbins.size()-1; // here -1 is needed because pTbins contains the boundaries of the bins
   const int netabins = etabins.size()-1; // here -1 is needed because etabins contains the boundaries of the bins
   const int ntbins = op3D.eff.size(); // tagweight bins
-//  int ntbins   = ops.size() + 1;// tagweight bins, const int ntbins
-//  if(Is3D){
-//    ntbins = ops.size(); //all the tagweight bins are given in the 3D input !!
-//    //npTbins = pTbins.size(); // here -1 is needed because pTbins contains the boundaries of the bins
-//    //netabins = etabins.size(); //
-//  }
+  //  int ntbins   = ops.size() + 1;// tagweight bins, const int ntbins
+  //  if(Is3D){
+  //    ntbins = ops.size(); //all the tagweight bins are given in the 3D input !!
+  //    //npTbins = pTbins.size(); // here -1 is needed because pTbins contains the boundaries of the bins
+  //    //netabins = etabins.size(); //
+  //  }
   cout << "#tagweight bins: " << ntbins <<endl; //---debug
   const int nkbins   = npTbins*netabins;// kinematic bins
 
@@ -285,6 +285,8 @@ int main(int argc, char* argv[]){
     cout << " --> EM Jets ";
   else if (jetcoll.find("VR") != string::npos)
     cout << " --> VR Jets ";
+  else if (jetcoll.find("PFlow") != string::npos)
+    cout << " --> PFlow Jets ";
   else
     cout << " --> LC Jets ";
   cout << " --> " << tagger;
@@ -552,7 +554,7 @@ int main(int argc, char* argv[]){
 
     sfilePath << "figures/"
 	      << flavour << "/"
-	      << (jetcoll.find("EM") != string::npos ? "EM" : (jetcoll.find("VR") != string::npos ? "VR" : "LC") )
+	      << (jetcoll.find("EM") != string::npos ? "EM" : (jetcoll.find("VR") != string::npos ? "VR" : (jetcoll.find("PFlow")!=string::npos ? "PFlow" : "LC") ) )
 	      << "/" << tagger << "/";
     gSystem->mkdir(sfilePath.str().c_str(),true);
 

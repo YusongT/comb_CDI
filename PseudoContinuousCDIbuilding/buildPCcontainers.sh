@@ -1,3 +1,4 @@
+echo -e "make\n"
 make
 
 export bjets=../CalibrationResults/analyses/2017-21-13TeV/bjets/ttbar_pdf/continuous/

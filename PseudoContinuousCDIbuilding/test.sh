@@ -47,12 +47,20 @@ if [ $(ls $em_mv2c10_B | wc -l) -gt 0 ]; then
 ./continuousPC $em_mv2c10_B; fi;
 if [ $(ls $vr_mv2c10_B | wc -l) -gt 0 ]; then
 ./continuousPC $vr_mv2c10_B; fi;
+if [ $(ls $em_mv2c10r_B | wc -l) -gt 0 ]; then
+./continuousPC $em_mv2c10r_B; fi;
+if [ $(ls $vr_mv2c10r_B | wc -l) -gt 0 ]; then
+./continuousPC $vr_mv2c10r_B; fi;
 mv out_bottom.root out_bottom_MV2c10.root
 #--DL1
 if [ $(ls $em_dl1_B | wc -l) -gt 0 ]; then
 ./continuousPC $em_dl1_B; fi;
 if [ $(ls $vr_dl1_B | wc -l) -gt 0 ]; then
 ./continuousPC $vr_dl1_B; fi;
+if [ $(ls $em_dl1r_B | wc -l) -gt 0 ]; then
+./continuousPC $em_dl1r_B; fi;
+if [ $(ls $vr_dl1r_B | wc -l) -gt 0 ]; then
+./continuousPC $vr_dl1r_B; fi;
 mv out_bottom.root out_bottom_DL1.root
 
 echo -e '\n'
@@ -63,12 +71,20 @@ if [ $(ls $em_mv2c10_L | wc -l) -gt 0 ]; then
 ./continuousPC $em_mv2c10_L; fi;
 if [ $(ls $vr_mv2c10_L | wc -l) -gt 0 ]; then
 ./continuousPC $vr_mv2c10_L; fi;
+if [ $(ls $em_mv2c10r_L | wc -l) -gt 0 ]; then
+./continuousPC $em_mv2c10r_L; fi;
+if [ $(ls $vr_mv2c10r_L | wc -l) -gt 0 ]; then
+./continuousPC $vr_mv2c10r_L; fi;
 mv out_light.root out_light_MV2c10.root
 #--DL1
 if [ $(ls $em_dl1_L | wc -l) -gt 0 ]; then
 ./continuousPC $em_dl1_L; fi;
 if [ $(ls $vr_dl1_L | wc -l) -gt 0 ]; then
 ./continuousPC $vr_dl1_L; fi;
+if [ $(ls $em_dl1r_L | wc -l) -gt 0 ]; then
+./continuousPC $em_dl1r_L; fi;
+if [ $(ls $vr_dl1r_L | wc -l) -gt 0 ]; then
+./continuousPC $vr_dl1r_L; fi;
 mv out_light.root out_light_DL1.root
 
 echo -e '\n'
@@ -79,6 +95,10 @@ if [ $(ls $em_mv2c10_C | wc -l) -gt 0 ]; then
 ./continuousPC $em_mv2c10_C; fi;
 if [ $(ls $vr_mv2c10_C | wc -l) -gt 0 ]; then
 ./continuousPC $vr_mv2c10_C; fi;
+if [ $(ls $em_mv2c10r_C | wc -l) -gt 0 ]; then
+./continuousPC $em_mv2c10r_C; fi;
+if [ $(ls $vr_mv2c10r_C | wc -l) -gt 0 ]; then
+./continuousPC $vr_mv2c10r_C; fi;
 mv out_charm.root out_charm_MV2c10.root
 cp out_charm_MV2c10.root out_tau_MV2c10.root
 #--DL1
@@ -86,6 +106,10 @@ if [ $(ls $em_dl1_C | wc -l) -gt 0 ]; then
 ./continuousPC $em_dl1_C; fi;
 if [ $(ls $vr_dl1_C | wc -l) -gt 0 ]; then
 ./continuousPC $vr_dl1_C; fi;
+if [ $(ls $em_dl1r_C | wc -l) -gt 0 ]; then
+./continuousPC $em_dl1r_C; fi;
+if [ $(ls $vr_dl1r_C | wc -l) -gt 0 ]; then
+./continuousPC $vr_dl1r_C; fi;
 mv out_charm.root out_charm_DL1.root
 cp out_charm_DL1.root out_tau_DL1.root
  

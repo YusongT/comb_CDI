@@ -366,8 +366,8 @@ void buildPseudoContinuousCDI(){
           //cin.get();
 	  //          tagger  = config.Contains("MV1c") ? "MV1c" : (config.Contains("MV1") ? "MV1" : (config.Contains("MV2c20") ? "MV2c20" : (config.Contains("MV2c10") ? "MV2c10" : "XXX") ) );
           tagger  = config.Contains("MV2c10") ? "MV2c10" : ( (config.Contains("DL1r") ? "DL1r" : (config.Contains("DL1") ? "DL1" : (config.Contains("MV2r") ? "MV2r" : "YY"))) ) ;
-          jetcoll = config.Contains("EM")   ? "EM"   : (config.Contains("VR") ? "VR" : (config.Contains("LC")  ? "LC"  : "YY")) ;
-	  collection = config.Contains("AntiKt4EMTopoJets") ? "AntiKt4EMTopoJets" : (config.Contains("AntiKtVR30Rmax4Rmin02TrackJets") ? "AntiKtVR30Rmax4Rmin02TrackJets" : "YY");
+          jetcoll = config.Contains("EM")   ? "EM"   : (config.Contains("VR") ? "VR" : (config.Contains("PFlow") ? "PFlow" : (config.Contains("LC")  ? "LC"  : "YY"))) ;
+	  collection = config.Contains("AntiKt4EMTopoJets") ? "AntiKt4EMTopoJets" : (config.Contains("AntiKtVR30Rmax4Rmin02TrackJets") ? "AntiKtVR30Rmax4Rmin02TrackJets" : (config.Contains("AntiKt4EMPFlowJets") ? "AntiKt4EMPFlowJets" : "YY"));
         }
         else {
           cout << "No configuration data retrieved" << endl;
