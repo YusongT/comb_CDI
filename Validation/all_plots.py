@@ -142,7 +142,7 @@ if __name__ == '__main__':
                     
                     leg = ROOT.TLegend(0.7,0.7,0.9,0.9)
                     leg.AddEntry(h_sys_up,"Smoothed SF","f")
-                    leg.AddEntry(h_1,"Data","LEP")
+                    leg.AddEntry(h_1,"Unsmoothed SF","LEP")
                     leg.SetBorderSize(1)
                     leg.SetFillColor(0)
                     leg.SetLineWidth(0)
