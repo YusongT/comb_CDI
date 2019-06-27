@@ -1,3 +1,4 @@
+echo -e "make\n"
 make
 
 export bjets=../CalibrationResults/analyses/2017-21-13TeV/bjets/ttbar_pdf/continuous/
@@ -39,8 +40,6 @@ if [ $(ls *.root | wc -l) -gt 0 ]; then
 rm *.root; fi;
 #rm out*.root
 
-echo -e "make"
-make
 
 echo -e '\n'
 echo 'Bottom'
