@@ -20,10 +20,10 @@ CalibrationResults:
             - Validation/output/*
     variables:
         ATLAS_LOCAL_ROOT_BASE: /cvmfs/atlas.cern.ch/repo/ATLASLocalRootBase
-        BJETS: /builds/atlas-ftag-calibration/comb_CDI/CalibrationResults/analyses/2017-21-13TeV/bjets/ttbar_pdf
-        CJETS: /builds/atlas-ftag-calibration/comb_CDI/CalibrationResults/analyses/2017-21-13TeV/cjets/ttbarC
-        LJETS: /builds/atlas-ftag-calibration/comb_CDI/CalibrationResults/analyses/2017-21-13TeV/ljets/negative_tags
-        MYROOT: "$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
+        BJETS: ${CDI_BUILDS_DIR}/atlas-ftag-calibration/comb_CDI/CalibrationResults/analyses/2017-21-13TeV/bjets/ttbar_pdf
+        CJETS: ${CDI_BUILDS_DIR}/atlas-ftag-calibration/comb_CDI/CalibrationResults/analyses/2017-21-13TeV/cjets/ttbarC
+        LJETS: ${CDI_BUILDS_DIR}/atlas-ftag-calibration/comb_CDI/CalibrationResults/analyses/2017-21-13TeV/ljets/negative_tags
+        MYROOT: ${CDI_BUILDS_DIR}
         BuildNumber: ${CI_JOB_ID}
     script:
         - pwd
