@@ -23,7 +23,7 @@ CalibrationResults:
         BJETS: /builds/atlas-ftag-calibration/comb_CDI/CalibrationResults/analyses/2017-21-13TeV/bjets/ttbar_pdf
         CJETS: /builds/atlas-ftag-calibration/comb_CDI/CalibrationResults/analyses/2017-21-13TeV/cjets/ttbarC
         LJETS: /builds/atlas-ftag-calibration/comb_CDI/CalibrationResults/analyses/2017-21-13TeV/ljets/negative_tags
-        MYROOT: /builds/atlas-ftag-calibration/comb_CDI/Validation/
+        MYROOT: "$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
         BuildNumber: ${CI_JOB_ID}
     script:
         - pwd
