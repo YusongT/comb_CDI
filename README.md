@@ -1,3 +1,50 @@
+# Description
+Framework to build the CDI file that will be officially released on cvmfs at each iterations of the FTAG group. 
+
+The framework is directly linked to [inputs_CDI](https://gitlab.cern.ch/atlas-ftag-calibration/inputs_CDI) via an automated Gitlab CI pipeline. Text inputs are submitted by calibration groups directly on `inputs_CDI` and are then pushed to this framework (`comb_CDI`). Each text inputs (cumulative or continuous) will trigger an automated build of the CDI file that can then be saved in Gitlab artifacts. This way, every CDI file can be traced via the commit that triggered the pipeline as well as the artifacts used to upload the official CDI file to cvmfs. 
+
+CDI contacts: [Andrea Coccaro](mailto:andrea.coccaro@cern.ch) and [Marko Stamenkovic](mailto:marko.stamenkovic@cern.ch) (for any questions related to this Gitlab page). 
+
+# Setting up the framework
+Building a local version of the CDI file is made possible by following this set of instructions.
+
+First, clone the current repository in your local working directory.
+```
+git clone https://:@gitlab.cern.ch:8443/atlas-ftag-calibration/comb_CDI.git
+cd comb_CDI
+```
+Then, in order to trigger a build of the CDI file, use the following shell script (every main steps of the CDI build are stored in the script).
+```
+source build.sh
+```
+In ~30 minutes, the CDI build should be completed. The final CDI file can be found in `CalibrationResults`. 
+```
+comb_CDI/CalibrationResults/2017-21-13TeV-MC16-CDI.root
+```
+and
+```
+comb_CDI/CalibrationResults/2017-21-13TeV-MC16-CDI_smooth.root
+```
+
+## Text inputs and configuation file
+Text inputs (in 2018) are divided per jet flavour (bottom, charm, light). They can be found under the following repositories:
+```
+comb_CDI/CalibrationResults/analyses/2017-21-13TeV/bjets
+comb_CDI/CalibrationResults/analyses/2017-21-13TeV/cjets
+comb_CDI/CalibrationResults/analyses/2017-21-13TeV/ljets
+```
+The configuration file used to setup the CDI framework is stored at the following path:
+```
+comb_CDI/CalibrationResults/analyses/2017-21-13TeV/2017-21-13TeV.py
+```
+It contains every informations relevant to build the CDI file. 
+
+## Smoothing procedure
+The smoothing procedure is applied as an extra step once the non-smoothed CDI file is built. The relevant packages for the smoothing procedure can be found under:
+```
+comb_CDI/PostProcessingTools/
+```
+
 # Updates
 ## CDI release : September 21
 Jira ticket [AFT-378](https://its.cern.ch/jira/browse/AFT-378)
@@ -39,3 +86,113 @@ Example for 29.06.18 June CDI file, the commit number is `acedbf90`
 git checkout acedbf90
 ```
 This will check you out the framework used to produce the CDI file. 
+
+## Validation via plots
+## Overlay two different CDI files
+Script to validate the CDI file are contained in:
+```
+comb_CDI/Validation/validation.py
+```
+Usage:
+```
+cd Validation   # Scripts dont work outside of Validation
+source setup.sh
+python Validation/validation.py
+    --CDI October2018 June2018 May2018 (and/or others)
+    --tagger MV2c10 DL1 (and/or others)
+    --jets AntiKt4EMTopoJets AntiKtVR30Rmax4Rmin02TrackJets  (and/or others)
+    --wp FixedCutBEff_70 FixedCutBEff_77 (and/or others)
+    --flavour B C Light (and/or others)
+    --SF default_SF  # Default SF, can also use specific SFs such as ttbar_PDF or other provided (see CDI for more info)
+    --object result  # Can also plot unique systematic variations / or 'all' to plot every (SF + each systs) in the CDI file 
+    --extrapolation  # Add extrapolation to the SFs
+    --batch # Not drawing the plots (X11 forwarding) but just saving them
+```
+Plots all the different combinations with a comparison of the CDI files indicated.
+## Plot smoothed SFs + unsmoothed SFs
+Script to plot the smoothed + unsmoothed SFs:
+```
+comb_CDI/Validation/all_plots.py
+```
+Usage:
+```
+cd Validation
+source setup.sh
+python all_plots.py
+    --batch # Not drawing the plots (X11 forwarding) but just saving them
+# Currently only plotting:
+#   MV2c10 / DL1
+#   AntiKt4EMTopoJets AntiKtVR30Rmax4Rmin02TrackJets  (other jet collections are copies of AntiKt4EMTopoJets)
+#   FixedCutBEff_60 FixedCutBEff_70 FixedCutBEff_77 FixedCutBEff_85
+#   B C Light flavours
+# Please override script to add elements to be plotted (pretty straighforward)
+```
+## Plot ratio of efficiency maps between ref CDI and dev CDI
+Script to plot ratio of efficiency maps from one release to the other
+```
+comb_CDI/Validation/compare_eff_maps_diff_CDI.py
+```
+Usage:
+```
+cd Validation
+source setup.sh
+python compare_eff_maps_diff_CDI.py
+    --dev October2018 (or June2018, May2018, February2018)
+    --ref October2018 (or June2018, May2018, February2018)
+    --batch # Not drawing the plots (X11 forwarding) but just saving them
+```
+Script plots all ratio of efficiency maps for CalibrationBinned maps and fine maps. Script tries to run on all DSID's, please override DSIDs if needed.
+# Extracting informations from a CDI file
+1. Setting up the environment containing `Analysis::CalibrationDataHistogramContainer`
+```
+# Possibility 1: setup using RootCore
+# In command line
+setupATLAS
+rcSetup Base,2.3.35
+rc find_packages
+rc compile
+
+# In python script
+rootCore_import_result = ROOT.gROOT.Macro('$ROOTCOREDIR/scripts/load_packages.C')
+if rootCore_import_result != 0 and rootCore_import_result!=1:
+    print "Couldn't import RootCore packages"
+else:
+    from ROOT.Analysis import CalibrationDataHistogramContainer
+
+# Possibility 2: setup using Athena
+setupATLAS
+asetup AthAnalysis,21.2.38
+# Directly in python scripts
+import ROOT
+ROOT.xAOD.Init().ignore()
+from ROOT.Analysis import CalibrationDataHistogramContainer
+```
+2. Overriding class methods to read CDI file easily
+```
+# In python script
+import ROOT
+def GetKeyNames(self, path = "", key = ""):  # Method to retrieve name of available objects in CDI
+    if path:
+        self.cd(path)
+    return [key.GetName() for key in ROOT.gDirectory.GetListOfKeys()] # Method to retreive object with specific path + name in CDI file
+def GetKeyObject(self, path = "", key = ""):
+    if path:
+        self.cd(path)
+    return ROOT.gDirectory.Get(key)
+ROOT.TFile.GetKeyNames = GetKeyNames
+ROOT.TFile.GetKeyObject = GetKeyObject
+
+def getitem(self, key): # Override CalibrationDataHistogramContainer in order to use it as object['name']
+    return self.GetValue(key)
+ROOT.TMap.__getitem__ = getitem
+ROOT.Analysis.CalibrationDataHistogramContainer.__getitem__ = getitem
+
+# In __main__
+    # Example on how to open a CDI file and read informations from it
+    f = ROOT.TFile('path/to/cdi/file', 'READ')
+    container = f.GetKeyObject('MV2c10/AntiKt4EMTopoJets/FixedCutBEff_70/B/', 'default_SF')
+    sf = container['result'] # Contains the SF TH2 binned in pt - eta (need to project it one 1D to get SFs plots in 0 < abs(eta) < 2.5)
+    tot_sys = container['systematics'] # Contains total systematic uncertainty - TH2 binned in pt - eta
+    extrap = container['extrapolation'] # Contains few bins of the extrapolation 
+```
+
