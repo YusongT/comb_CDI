@@ -1,6 +1,6 @@
 Analysis(Run2MCcalib,bottom,DL1,HybBEff_70,AntiKt4EMTopoJets){
 
-bin(250.<pt<400.,0<abseta<2.5)
+bin(250.<pt<600.,0<abseta<2.5)
 {
 	central_value(1.000000,0.002118)
 	sys(TRK_RES_Z0_MEAS,0.419270%)
@@ -16,55 +16,8 @@ bin(250.<pt<400.,0<abseta<2.5)
 	sys(fragm_hadr,3.100722%)
 	sys(metastable_interaction,1.000%)
 }
-bin(400.<pt<450.,0<abseta<2.5)
-{
-	central_value(1.000000,0.002092)
-	sys(TRK_RES_Z0_MEAS,0.130075%)
-	sys(TRK_RES_D0_MEAS,0.372472%)
-	sys(TRK_FAKE_RATE_LOOSE_TIDE,0.113025%)
-	sys(TRK_FAKE_RATE_LOOSE,0.013263%)
-	sys(TRK_EFF_LOOSE_TIDE,0.046817%)
-	sys(TRK_EFF_LOOSE_PP0,0.091077%)
-	sys(TRK_EFF_LOOSE_PHYSMODEL,0.025484%)
-	sys(TRK_EFF_LOOSE_IBL,0.009223%)
-	sys(TRK_EFF_LOOSE_GLOBAL,0.049646%)
-	sys(jet_syst,0.424777%)
-	sys(fragm_hadr,2.336620%)
-	sys(metastable_interaction,1.000%)
-}
-bin(450.<pt<500.,0<abseta<2.5)
-{
-	central_value(1.000000,0.002116)
-	sys(TRK_RES_Z0_MEAS,0.173795%)
-	sys(TRK_RES_D0_MEAS,0.339521%)
-	sys(TRK_FAKE_RATE_LOOSE_TIDE,0.132588%)
-	sys(TRK_FAKE_RATE_LOOSE,0.037414%)
-	sys(TRK_EFF_LOOSE_TIDE,0.095359%)
-	sys(TRK_EFF_LOOSE_PP0,0.118603%)
-	sys(TRK_EFF_LOOSE_PHYSMODEL,0.084361%)
-	sys(TRK_EFF_LOOSE_IBL,0.033416%)
-	sys(TRK_EFF_LOOSE_GLOBAL,0.037778%)
-	sys(jet_syst,0.319841%)
-	sys(fragm_hadr,2.744430%)
-	sys(metastable_interaction,1.000%)
-}
-bin(500.<pt<560.,0<abseta<2.5)
-{
-	central_value(1.000000,0.001950)
-	sys(TRK_RES_Z0_MEAS,0.257936%)
-	sys(TRK_RES_D0_MEAS,0.255454%)
-	sys(TRK_FAKE_RATE_LOOSE_TIDE,0.131361%)
-	sys(TRK_FAKE_RATE_LOOSE,0.033241%)
-	sys(TRK_EFF_LOOSE_TIDE,0.097146%)
-	sys(TRK_EFF_LOOSE_PP0,0.098350%)
-	sys(TRK_EFF_LOOSE_PHYSMODEL,0.051884%)
-	sys(TRK_EFF_LOOSE_IBL,0.021449%)
-	sys(TRK_EFF_LOOSE_GLOBAL,0.009712%)
-	sys(jet_syst,0.368883%)
-	sys(fragm_hadr,2.307072%)
-	sys(metastable_interaction,1.000%)
-}
-bin(560.<pt<620.,0<abseta<2.5)
+
+bin(600.<pt<620.,0<abseta<2.5)
 {
 	central_value(1.000000,0.001974)
 	sys(TRK_RES_Z0_MEAS,0.368904%)
