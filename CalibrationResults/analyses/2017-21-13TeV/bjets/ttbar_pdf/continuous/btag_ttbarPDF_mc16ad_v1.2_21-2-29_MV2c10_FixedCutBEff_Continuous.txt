@@ -136,6 +136,7 @@ Analysis(ttbar_PDF,bottom,MV2c10,Continuous,AntiKt4EMTopoJets){
 		sys(FT_EFF_b-PDF_stat_np_34,-0.0%)
 		sys(FT_EFF_b-PDF_stat_np_35,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,0.0%)
+    sys(FT_EFF_b-PDF_YEARDEP,-14.49%)
 	}
 	bin(20<pt<30,0<abseta<2.5,FixedCutBEff_85<tagweight<FixedCutBEff_77)
 	{
@@ -267,6 +268,7 @@ Analysis(ttbar_PDF,bottom,MV2c10,Continuous,AntiKt4EMTopoJets){
 		sys(FT_EFF_b-PDF_stat_np_34,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_35,-0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,-0.0%)
+    sys(FT_EFF_b-PDF_YEARDEP,5.34%)
 	}
 	bin(20<pt<30,0<abseta<2.5,FixedCutBEff_77<tagweight<FixedCutBEff_70)
 	{
@@ -398,6 +400,7 @@ Analysis(ttbar_PDF,bottom,MV2c10,Continuous,AntiKt4EMTopoJets){
 		sys(FT_EFF_b-PDF_stat_np_34,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_35,-0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,-0.0%)
+    sys(FT_EFF_b-PDF_YEARDEP,9.17%)
 	}
 	bin(20<pt<30,0<abseta<2.5,FixedCutBEff_70<tagweight<FixedCutBEff_60)
 	{
@@ -529,6 +532,7 @@ Analysis(ttbar_PDF,bottom,MV2c10,Continuous,AntiKt4EMTopoJets){
 		sys(FT_EFF_b-PDF_stat_np_34,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_35,-0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,-0.0%)
+    sys(FT_EFF_b-PDF_YEARDEP,8.65%)
 	}
 	bin(20<pt<30,0<abseta<2.5,FixedCutBEff_60<tagweight)
 	{
@@ -660,6 +664,7 @@ Analysis(ttbar_PDF,bottom,MV2c10,Continuous,AntiKt4EMTopoJets){
 		sys(FT_EFF_b-PDF_stat_np_34,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_35,-0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,-0.0%)
+    sys(FT_EFF_b-PDF_YEARDEP,4.46%)
 	}
 	bin(30<pt<40,0<abseta<2.5,tagweight<FixedCutBEff_85)
 	{
@@ -791,6 +796,7 @@ Analysis(ttbar_PDF,bottom,MV2c10,Continuous,AntiKt4EMTopoJets){
 		sys(FT_EFF_b-PDF_stat_np_34,-0.0%)
 		sys(FT_EFF_b-PDF_stat_np_35,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,0.0%)
+    sys(FT_EFF_b-PDF_YEARDEP,-6.95%)
 	}
 	bin(30<pt<40,0<abseta<2.5,FixedCutBEff_85<tagweight<FixedCutBEff_77)
 	{
@@ -922,6 +928,7 @@ Analysis(ttbar_PDF,bottom,MV2c10,Continuous,AntiKt4EMTopoJets){
 		sys(FT_EFF_b-PDF_stat_np_34,-0.0%)
 		sys(FT_EFF_b-PDF_stat_np_35,-0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,0.0%)
+    sys(FT_EFF_b-PDF_YEARDEP,1.24%)
 	}
 	bin(30<pt<40,0<abseta<2.5,FixedCutBEff_77<tagweight<FixedCutBEff_70)
 	{
@@ -1053,6 +1060,7 @@ Analysis(ttbar_PDF,bottom,MV2c10,Continuous,AntiKt4EMTopoJets){
 		sys(FT_EFF_b-PDF_stat_np_34,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_35,-0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,-0.0%)
+    sys(FT_EFF_b-PDF_YEARDEP,3.98%)
 	}
 	bin(30<pt<40,0<abseta<2.5,FixedCutBEff_70<tagweight<FixedCutBEff_60)
 	{
@@ -1184,6 +1192,7 @@ Analysis(ttbar_PDF,bottom,MV2c10,Continuous,AntiKt4EMTopoJets){
 		sys(FT_EFF_b-PDF_stat_np_34,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_35,-0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,-0.0%)
+    sys(FT_EFF_b-PDF_YEARDEP,7.00%)
 	}
 	bin(30<pt<40,0<abseta<2.5,FixedCutBEff_60<tagweight)
 	{
@@ -1315,6 +1324,7 @@ Analysis(ttbar_PDF,bottom,MV2c10,Continuous,AntiKt4EMTopoJets){
 		sys(FT_EFF_b-PDF_stat_np_34,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_35,-0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,-0.0%)
+    sys(FT_EFF_b-PDF_YEARDEP,0.77%)
 	}
 	bin(40<pt<60,0<abseta<2.5,tagweight<FixedCutBEff_85)
 	{
@@ -1446,6 +1456,7 @@ Analysis(ttbar_PDF,bottom,MV2c10,Continuous,AntiKt4EMTopoJets){
 		sys(FT_EFF_b-PDF_stat_np_34,-0.0%)
 		sys(FT_EFF_b-PDF_stat_np_35,0.03%)
 		sys(FT_EFF_b-PDF_stat_np_36,0.0%)
+    sys(FT_EFF_b-PDF_YEARDEP,0.73%)
 	}
 	bin(40<pt<60,0<abseta<2.5,FixedCutBEff_85<tagweight<FixedCutBEff_77)
 	{
@@ -1577,6 +1588,7 @@ Analysis(ttbar_PDF,bottom,MV2c10,Continuous,AntiKt4EMTopoJets){
 		sys(FT_EFF_b-PDF_stat_np_34,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_35,0.66%)
 		sys(FT_EFF_b-PDF_stat_np_36,0.0%)
+    sys(FT_EFF_b-PDF_YEARDEP,-1.97%)
 	}
 	bin(40<pt<60,0<abseta<2.5,FixedCutBEff_77<tagweight<FixedCutBEff_70)
 	{
@@ -1708,6 +1720,7 @@ Analysis(ttbar_PDF,bottom,MV2c10,Continuous,AntiKt4EMTopoJets){
 		sys(FT_EFF_b-PDF_stat_np_34,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_35,-1.42%)
 		sys(FT_EFF_b-PDF_stat_np_36,-0.0%)
+    sys(FT_EFF_b-PDF_YEARDEP,-5.52%)
 	}
 	bin(40<pt<60,0<abseta<2.5,FixedCutBEff_70<tagweight<FixedCutBEff_60)
 	{
@@ -1839,6 +1852,7 @@ Analysis(ttbar_PDF,bottom,MV2c10,Continuous,AntiKt4EMTopoJets){
 		sys(FT_EFF_b-PDF_stat_np_34,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_35,0.35%)
 		sys(FT_EFF_b-PDF_stat_np_36,-0.0%)
+    sys(FT_EFF_b-PDF_YEARDEP,0.68%)
 	}
 	bin(40<pt<60,0<abseta<2.5,FixedCutBEff_60<tagweight)
 	{
@@ -1970,6 +1984,7 @@ Analysis(ttbar_PDF,bottom,MV2c10,Continuous,AntiKt4EMTopoJets){
 		sys(FT_EFF_b-PDF_stat_np_34,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_35,0.01%)
 		sys(FT_EFF_b-PDF_stat_np_36,-0.0%)
+    sys(FT_EFF_b-PDF_YEARDEP,0.58%)
 	}
 	bin(60<pt<85,0<abseta<2.5,tagweight<FixedCutBEff_85)
 	{
@@ -2101,6 +2116,7 @@ Analysis(ttbar_PDF,bottom,MV2c10,Continuous,AntiKt4EMTopoJets){
 		sys(FT_EFF_b-PDF_stat_np_34,0.08%)
 		sys(FT_EFF_b-PDF_stat_np_35,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,0.05%)
+    sys(FT_EFF_b-PDF_YEARDEP,-7.73%)
 	}
 	bin(60<pt<85,0<abseta<2.5,FixedCutBEff_85<tagweight<FixedCutBEff_77)
 	{
@@ -2232,6 +2248,7 @@ Analysis(ttbar_PDF,bottom,MV2c10,Continuous,AntiKt4EMTopoJets){
 		sys(FT_EFF_b-PDF_stat_np_34,-1.21%)
 		sys(FT_EFF_b-PDF_stat_np_35,-0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,0.71%)
+    sys(FT_EFF_b-PDF_YEARDEP,-1.62%)
 	}
 	bin(60<pt<85,0<abseta<2.5,FixedCutBEff_77<tagweight<FixedCutBEff_70)
 	{
@@ -2363,6 +2380,7 @@ Analysis(ttbar_PDF,bottom,MV2c10,Continuous,AntiKt4EMTopoJets){
 		sys(FT_EFF_b-PDF_stat_np_34,-0.3%)
 		sys(FT_EFF_b-PDF_stat_np_35,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,-1.57%)
+    sys(FT_EFF_b-PDF_YEARDEP,1.06%)
 	}
 	bin(60<pt<85,0<abseta<2.5,FixedCutBEff_70<tagweight<FixedCutBEff_60)
 	{
@@ -2494,6 +2512,7 @@ Analysis(ttbar_PDF,bottom,MV2c10,Continuous,AntiKt4EMTopoJets){
 		sys(FT_EFF_b-PDF_stat_np_34,0.99%)
 		sys(FT_EFF_b-PDF_stat_np_35,-0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,0.33%)
+    sys(FT_EFF_b-PDF_YEARDEP,2.73%)
 	}
 	bin(60<pt<85,0<abseta<2.5,FixedCutBEff_60<tagweight)
 	{
@@ -2625,6 +2644,7 @@ Analysis(ttbar_PDF,bottom,MV2c10,Continuous,AntiKt4EMTopoJets){
 		sys(FT_EFF_b-PDF_stat_np_34,0.01%)
 		sys(FT_EFF_b-PDF_stat_np_35,-0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,0.01%)
+    sys(FT_EFF_b-PDF_YEARDEP,1.32%)
 	}
 	bin(85<pt<110,0<abseta<2.5,tagweight<FixedCutBEff_85)
 	{
@@ -2756,6 +2776,7 @@ Analysis(ttbar_PDF,bottom,MV2c10,Continuous,AntiKt4EMTopoJets){
 		sys(FT_EFF_b-PDF_stat_np_34,-0.0%)
 		sys(FT_EFF_b-PDF_stat_np_35,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,0.0%)
+    sys(FT_EFF_b-PDF_YEARDEP,2.79%)
 	}
 	bin(85<pt<110,0<abseta<2.5,FixedCutBEff_85<tagweight<FixedCutBEff_77)
 	{
@@ -2887,6 +2908,7 @@ Analysis(ttbar_PDF,bottom,MV2c10,Continuous,AntiKt4EMTopoJets){
 		sys(FT_EFF_b-PDF_stat_np_34,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_35,-0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,-0.0%)
+    sys(FT_EFF_b-PDF_YEARDEP,-5.77%)
 	}
 	bin(85<pt<110,0<abseta<2.5,FixedCutBEff_77<tagweight<FixedCutBEff_70)
 	{
@@ -3018,6 +3040,7 @@ Analysis(ttbar_PDF,bottom,MV2c10,Continuous,AntiKt4EMTopoJets){
 		sys(FT_EFF_b-PDF_stat_np_34,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_35,-0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,-0.0%)
+    sys(FT_EFF_b-PDF_YEARDEP,-1.19%)
 	}
 	bin(85<pt<110,0<abseta<2.5,FixedCutBEff_70<tagweight<FixedCutBEff_60)
 	{
@@ -3149,6 +3172,7 @@ Analysis(ttbar_PDF,bottom,MV2c10,Continuous,AntiKt4EMTopoJets){
 		sys(FT_EFF_b-PDF_stat_np_34,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_35,-0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,-0.0%)
+    sys(FT_EFF_b-PDF_YEARDEP,0.98%)
 	}
 	bin(85<pt<110,0<abseta<2.5,FixedCutBEff_60<tagweight)
 	{
@@ -3280,6 +3304,7 @@ Analysis(ttbar_PDF,bottom,MV2c10,Continuous,AntiKt4EMTopoJets){
 		sys(FT_EFF_b-PDF_stat_np_34,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_35,-0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,-0.0%)
+    sys(FT_EFF_b-PDF_YEARDEP,0.14%)
 	}
 	bin(110<pt<140,0<abseta<2.5,tagweight<FixedCutBEff_85)
 	{
@@ -3411,6 +3436,7 @@ Analysis(ttbar_PDF,bottom,MV2c10,Continuous,AntiKt4EMTopoJets){
 		sys(FT_EFF_b-PDF_stat_np_34,-0.0%)
 		sys(FT_EFF_b-PDF_stat_np_35,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,0.0%)
+    sys(FT_EFF_b-PDF_YEARDEP,-10.36%)
 	}
 	bin(110<pt<140,0<abseta<2.5,FixedCutBEff_85<tagweight<FixedCutBEff_77)
 	{
@@ -3542,6 +3568,7 @@ Analysis(ttbar_PDF,bottom,MV2c10,Continuous,AntiKt4EMTopoJets){
 		sys(FT_EFF_b-PDF_stat_np_34,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_35,-0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,-0.0%)
+    sys(FT_EFF_b-PDF_YEARDEP,-4.18%)
 	}
 	bin(110<pt<140,0<abseta<2.5,FixedCutBEff_77<tagweight<FixedCutBEff_70)
 	{
@@ -3673,6 +3700,7 @@ Analysis(ttbar_PDF,bottom,MV2c10,Continuous,AntiKt4EMTopoJets){
 		sys(FT_EFF_b-PDF_stat_np_34,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_35,-0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,-0.0%)
+    sys(FT_EFF_b-PDF_YEARDEP,-5.34%)
 	}
 	bin(110<pt<140,0<abseta<2.5,FixedCutBEff_70<tagweight<FixedCutBEff_60)
 	{
@@ -3804,6 +3832,7 @@ Analysis(ttbar_PDF,bottom,MV2c10,Continuous,AntiKt4EMTopoJets){
 		sys(FT_EFF_b-PDF_stat_np_34,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_35,-0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,-0.0%)
+    sys(FT_EFF_b-PDF_YEARDEP,-0.47%)
 	}
 	bin(110<pt<140,0<abseta<2.5,FixedCutBEff_60<tagweight)
 	{
@@ -3935,6 +3964,7 @@ Analysis(ttbar_PDF,bottom,MV2c10,Continuous,AntiKt4EMTopoJets){
 		sys(FT_EFF_b-PDF_stat_np_34,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_35,-0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,-0.0%)
+    sys(FT_EFF_b-PDF_YEARDEP,2.66%)
 	}
 	bin(140<pt<175,0<abseta<2.5,tagweight<FixedCutBEff_85)
 	{
@@ -4066,6 +4096,7 @@ Analysis(ttbar_PDF,bottom,MV2c10,Continuous,AntiKt4EMTopoJets){
 		sys(FT_EFF_b-PDF_stat_np_34,-0.0%)
 		sys(FT_EFF_b-PDF_stat_np_35,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,0.0%)
+    sys(FT_EFF_b-PDF_YEARDEP,22.15%)
 	}
 	bin(140<pt<175,0<abseta<2.5,FixedCutBEff_85<tagweight<FixedCutBEff_77)
 	{
@@ -4197,6 +4228,7 @@ Analysis(ttbar_PDF,bottom,MV2c10,Continuous,AntiKt4EMTopoJets){
 		sys(FT_EFF_b-PDF_stat_np_34,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_35,-0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,-0.0%)
+    sys(FT_EFF_b-PDF_YEARDEP,-4.84%)
 	}
 	bin(140<pt<175,0<abseta<2.5,FixedCutBEff_77<tagweight<FixedCutBEff_70)
 	{
@@ -4328,6 +4360,7 @@ Analysis(ttbar_PDF,bottom,MV2c10,Continuous,AntiKt4EMTopoJets){
 		sys(FT_EFF_b-PDF_stat_np_34,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_35,-0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,-0.0%)
+    sys(FT_EFF_b-PDF_YEARDEP,-10.06%)
 	}
 	bin(140<pt<175,0<abseta<2.5,FixedCutBEff_70<tagweight<FixedCutBEff_60)
 	{
@@ -4459,6 +4492,7 @@ Analysis(ttbar_PDF,bottom,MV2c10,Continuous,AntiKt4EMTopoJets){
 		sys(FT_EFF_b-PDF_stat_np_34,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_35,-0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,-0.0%)
+    sys(FT_EFF_b-PDF_YEARDEP,10.22%)
 	}
 	bin(140<pt<175,0<abseta<2.5,FixedCutBEff_60<tagweight)
 	{
@@ -4590,6 +4624,7 @@ Analysis(ttbar_PDF,bottom,MV2c10,Continuous,AntiKt4EMTopoJets){
 		sys(FT_EFF_b-PDF_stat_np_34,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_35,-0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,-0.0%)
+    sys(FT_EFF_b-PDF_YEARDEP,-2.94%)
 	}
 	bin(175<pt<250,0<abseta<2.5,tagweight<FixedCutBEff_85)
 	{
@@ -4721,6 +4756,7 @@ Analysis(ttbar_PDF,bottom,MV2c10,Continuous,AntiKt4EMTopoJets){
 		sys(FT_EFF_b-PDF_stat_np_34,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_35,-0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,-0.0%)
+    sys(FT_EFF_b-PDF_YEARDEP,-17.34%)
 	}
 	bin(175<pt<250,0<abseta<2.5,FixedCutBEff_85<tagweight<FixedCutBEff_77)
 	{
@@ -4852,6 +4888,7 @@ Analysis(ttbar_PDF,bottom,MV2c10,Continuous,AntiKt4EMTopoJets){
 		sys(FT_EFF_b-PDF_stat_np_34,-0.0%)
 		sys(FT_EFF_b-PDF_stat_np_35,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,0.0%)
+    sys(FT_EFF_b-PDF_YEARDEP,3.84%)
 	}
 	bin(175<pt<250,0<abseta<2.5,FixedCutBEff_77<tagweight<FixedCutBEff_70)
 	{
@@ -4983,6 +5020,7 @@ Analysis(ttbar_PDF,bottom,MV2c10,Continuous,AntiKt4EMTopoJets){
 		sys(FT_EFF_b-PDF_stat_np_34,-0.0%)
 		sys(FT_EFF_b-PDF_stat_np_35,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,0.0%)
+    sys(FT_EFF_b-PDF_YEARDEP,-5.88%)
 	}
 	bin(175<pt<250,0<abseta<2.5,FixedCutBEff_70<tagweight<FixedCutBEff_60)
 	{
@@ -5114,6 +5152,7 @@ Analysis(ttbar_PDF,bottom,MV2c10,Continuous,AntiKt4EMTopoJets){
 		sys(FT_EFF_b-PDF_stat_np_34,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_35,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,0.0%)
+    sys(FT_EFF_b-PDF_YEARDEP,-8.93%)
 	}
 	bin(175<pt<250,0<abseta<2.5,FixedCutBEff_60<tagweight)
 	{
@@ -5245,6 +5284,7 @@ Analysis(ttbar_PDF,bottom,MV2c10,Continuous,AntiKt4EMTopoJets){
 		sys(FT_EFF_b-PDF_stat_np_34,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_35,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,0.0%)
+    sys(FT_EFF_b-PDF_YEARDEP,4.90%)
 	}
 	bin(250<pt<600,0<abseta<2.5,tagweight<FixedCutBEff_85)
 	{
@@ -5376,6 +5416,7 @@ Analysis(ttbar_PDF,bottom,MV2c10,Continuous,AntiKt4EMTopoJets){
 		sys(FT_EFF_b-PDF_stat_np_34,-0.0%)
 		sys(FT_EFF_b-PDF_stat_np_35,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,0.0%)
+    sys(FT_EFF_b-PDF_YEARDEP,0.55%)
 	}
 	bin(250<pt<600,0<abseta<2.5,FixedCutBEff_85<tagweight<FixedCutBEff_77)
 	{
@@ -5507,6 +5548,7 @@ Analysis(ttbar_PDF,bottom,MV2c10,Continuous,AntiKt4EMTopoJets){
 		sys(FT_EFF_b-PDF_stat_np_34,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_35,-0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,-0.0%)
+    sys(FT_EFF_b-PDF_YEARDEP,-9.20%)
 	}
 	bin(250<pt<600,0<abseta<2.5,FixedCutBEff_77<tagweight<FixedCutBEff_70)
 	{
@@ -5638,6 +5680,7 @@ Analysis(ttbar_PDF,bottom,MV2c10,Continuous,AntiKt4EMTopoJets){
 		sys(FT_EFF_b-PDF_stat_np_34,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_35,-0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,-0.0%)
+    sys(FT_EFF_b-PDF_YEARDEP,-17.65%)
 	}
 	bin(250<pt<600,0<abseta<2.5,FixedCutBEff_70<tagweight<FixedCutBEff_60)
 	{
@@ -5769,6 +5812,7 @@ Analysis(ttbar_PDF,bottom,MV2c10,Continuous,AntiKt4EMTopoJets){
 		sys(FT_EFF_b-PDF_stat_np_34,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_35,-0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,-0.0%)
+    sys(FT_EFF_b-PDF_YEARDEP,-15.27%)
 	}
 	bin(250<pt<600,0<abseta<2.5,FixedCutBEff_60<tagweight)
 	{
@@ -5900,5 +5944,6 @@ Analysis(ttbar_PDF,bottom,MV2c10,Continuous,AntiKt4EMTopoJets){
 		sys(FT_EFF_b-PDF_stat_np_34,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_35,-0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,-0.0%)
+    sys(FT_EFF_b-PDF_YEARDEP,7.41%)
 	}
 }
