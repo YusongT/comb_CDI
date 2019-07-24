@@ -134,7 +134,6 @@ Analysis(ttbar_PDF,bottom,DL1,FixedCutBEff_85,AntiKt2PV0TrackJets){
 		sys(FT_EFF_e_b_85_stat_np_34,0.0%)
 		sys(FT_EFF_e_b_85_stat_np_35,0.0%)
 		sys(FT_EFF_e_b_85_stat_np_36,-0.0%)
-    sys(FT_EFF_b-PDF_YEARDEP,5.80%)
 	}
 	bin(30<pt<40,0<abseta<2.5)
 	{
@@ -267,7 +266,6 @@ Analysis(ttbar_PDF,bottom,DL1,FixedCutBEff_85,AntiKt2PV0TrackJets){
 		sys(FT_EFF_e_b_85_stat_np_34,0.0%)
 		sys(FT_EFF_e_b_85_stat_np_35,0.0%)
 		sys(FT_EFF_e_b_85_stat_np_36,-0.0%)
-    sys(FT_EFF_b-PDF_YEARDEP,1.89%)
 	}
 	bin(40<pt<60,0<abseta<2.5)
 	{
@@ -400,7 +398,6 @@ Analysis(ttbar_PDF,bottom,DL1,FixedCutBEff_85,AntiKt2PV0TrackJets){
 		sys(FT_EFF_e_b_85_stat_np_34,0.0%)
 		sys(FT_EFF_e_b_85_stat_np_35,0.02%)
 		sys(FT_EFF_e_b_85_stat_np_36,-0.0%)
-    sys(FT_EFF_b-PDF_YEARDEP,-0.14%)
 	}
 	bin(60<pt<85,0<abseta<2.5)
 	{
@@ -533,7 +530,6 @@ Analysis(ttbar_PDF,bottom,DL1,FixedCutBEff_85,AntiKt2PV0TrackJets){
 		sys(FT_EFF_e_b_85_stat_np_34,0.0%)
 		sys(FT_EFF_e_b_85_stat_np_35,-0.0%)
 		sys(FT_EFF_e_b_85_stat_np_36,-0.02%)
-    sys(FT_EFF_b-PDF_YEARDEP,1.21%)
 	}
 	bin(85<pt<110,0<abseta<2.5)
 	{
@@ -666,7 +662,6 @@ Analysis(ttbar_PDF,bottom,DL1,FixedCutBEff_85,AntiKt2PV0TrackJets){
 		sys(FT_EFF_e_b_85_stat_np_34,0.02%)
 		sys(FT_EFF_e_b_85_stat_np_35,0.0%)
 		sys(FT_EFF_e_b_85_stat_np_36,-0.0%)
-    sys(FT_EFF_b-PDF_YEARDEP,-0.34%)
 	}
 	bin(110<pt<140,0<abseta<2.5)
 	{
@@ -799,7 +794,6 @@ Analysis(ttbar_PDF,bottom,DL1,FixedCutBEff_85,AntiKt2PV0TrackJets){
 		sys(FT_EFF_e_b_85_stat_np_34,0.0%)
 		sys(FT_EFF_e_b_85_stat_np_35,0.0%)
 		sys(FT_EFF_e_b_85_stat_np_36,-0.0%)
-    sys(FT_EFF_b-PDF_YEARDEP,1.26%)
 	}
 	bin(140<pt<175,0<abseta<2.5)
 	{
@@ -932,7 +926,6 @@ Analysis(ttbar_PDF,bottom,DL1,FixedCutBEff_85,AntiKt2PV0TrackJets){
 		sys(FT_EFF_e_b_85_stat_np_34,0.0%)
 		sys(FT_EFF_e_b_85_stat_np_35,0.0%)
 		sys(FT_EFF_e_b_85_stat_np_36,-0.0%)
-    sys(FT_EFF_b-PDF_YEARDEP,-2.24%)
 	}
 	bin(175<pt<250,0<abseta<2.5)
 	{
@@ -1065,7 +1058,6 @@ Analysis(ttbar_PDF,bottom,DL1,FixedCutBEff_85,AntiKt2PV0TrackJets){
 		sys(FT_EFF_e_b_85_stat_np_34,0.0%)
 		sys(FT_EFF_e_b_85_stat_np_35,-0.0%)
 		sys(FT_EFF_e_b_85_stat_np_36,0.0%)
-    sys(FT_EFF_b-PDF_YEARDEP,1.95%)
 	}
 	bin(250<pt<600,0<abseta<2.5)
 	{
@@ -1198,6 +1190,5 @@ Analysis(ttbar_PDF,bottom,DL1,FixedCutBEff_85,AntiKt2PV0TrackJets){
 		sys(FT_EFF_e_b_85_stat_np_34,-0.0%)
 		sys(FT_EFF_e_b_85_stat_np_35,0.0%)
 		sys(FT_EFF_e_b_85_stat_np_36,-0.0%)
-    sys(FT_EFF_b-PDF_YEARDEP,-0.09%)
 	}
 }

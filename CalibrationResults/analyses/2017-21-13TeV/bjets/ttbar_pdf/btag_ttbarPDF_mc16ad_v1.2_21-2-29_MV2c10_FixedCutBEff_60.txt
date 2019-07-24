@@ -133,7 +133,6 @@ Analysis(ttbar_PDF,bottom,MV2c10,FixedCutBEff_60,AntiKt4EMTopoJets){
 		sys(FT_EFF_e_b_60_stat_np_34,-0.0%)
 		sys(FT_EFF_e_b_60_stat_np_35,-0.0%)
 		sys(FT_EFF_e_b_60_stat_np_36,0.0%)
-    sys(FT_EFF_b-PDF_YEARDEP,4.46%)
 	}
 	bin(30<pt<40,0<abseta<2.5)
 	{
@@ -265,7 +264,6 @@ Analysis(ttbar_PDF,bottom,MV2c10,FixedCutBEff_60,AntiKt4EMTopoJets){
 		sys(FT_EFF_e_b_60_stat_np_34,0.0%)
 		sys(FT_EFF_e_b_60_stat_np_35,-0.0%)
 		sys(FT_EFF_e_b_60_stat_np_36,0.0%)
-    sys(FT_EFF_b-PDF_YEARDEP,0.77%)
 	}
 	bin(40<pt<60,0<abseta<2.5)
 	{
@@ -397,7 +395,6 @@ Analysis(ttbar_PDF,bottom,MV2c10,FixedCutBEff_60,AntiKt4EMTopoJets){
 		sys(FT_EFF_e_b_60_stat_np_34,-0.0%)
 		sys(FT_EFF_e_b_60_stat_np_35,0.02%)
 		sys(FT_EFF_e_b_60_stat_np_36,-0.0%)
-    sys(FT_EFF_b-PDF_YEARDEP,0.58%)
 	}
 	bin(60<pt<85,0<abseta<2.5)
 	{
@@ -529,7 +526,6 @@ Analysis(ttbar_PDF,bottom,MV2c10,FixedCutBEff_60,AntiKt4EMTopoJets){
 		sys(FT_EFF_e_b_60_stat_np_34,-0.0%)
 		sys(FT_EFF_e_b_60_stat_np_35,-0.0%)
 		sys(FT_EFF_e_b_60_stat_np_36,-0.02%)
-    sys(FT_EFF_b-PDF_YEARDEP,1.32%)
 	}
 	bin(85<pt<110,0<abseta<2.5)
 	{
@@ -661,7 +657,6 @@ Analysis(ttbar_PDF,bottom,MV2c10,FixedCutBEff_60,AntiKt4EMTopoJets){
 		sys(FT_EFF_e_b_60_stat_np_34,0.02%)
 		sys(FT_EFF_e_b_60_stat_np_35,-0.0%)
 		sys(FT_EFF_e_b_60_stat_np_36,0.0%)
-    sys(FT_EFF_b-PDF_YEARDEP,0.14%)
 	}
 	bin(110<pt<140,0<abseta<2.5)
 	{
@@ -793,7 +788,6 @@ Analysis(ttbar_PDF,bottom,MV2c10,FixedCutBEff_60,AntiKt4EMTopoJets){
 		sys(FT_EFF_e_b_60_stat_np_34,-0.0%)
 		sys(FT_EFF_e_b_60_stat_np_35,-0.0%)
 		sys(FT_EFF_e_b_60_stat_np_36,0.0%)
-    sys(FT_EFF_b-PDF_YEARDEP,2.66%)
 	}
 	bin(140<pt<175,0<abseta<2.5)
 	{
@@ -925,7 +919,6 @@ Analysis(ttbar_PDF,bottom,MV2c10,FixedCutBEff_60,AntiKt4EMTopoJets){
 		sys(FT_EFF_e_b_60_stat_np_34,-0.0%)
 		sys(FT_EFF_e_b_60_stat_np_35,0.0%)
 		sys(FT_EFF_e_b_60_stat_np_36,0.0%)
-    sys(FT_EFF_b-PDF_YEARDEP,-2.94%)
 	}
 	bin(175<pt<250,0<abseta<2.5)
 	{
@@ -1057,7 +1050,6 @@ Analysis(ttbar_PDF,bottom,MV2c10,FixedCutBEff_60,AntiKt4EMTopoJets){
 		sys(FT_EFF_e_b_60_stat_np_34,0.0%)
 		sys(FT_EFF_e_b_60_stat_np_35,0.0%)
 		sys(FT_EFF_e_b_60_stat_np_36,0.0%)
-    sys(FT_EFF_b-PDF_YEARDEP,4.90%)
 	}
 	bin(250<pt<600,0<abseta<2.5)
 	{
@@ -1189,6 +1181,5 @@ Analysis(ttbar_PDF,bottom,MV2c10,FixedCutBEff_60,AntiKt4EMTopoJets){
 		sys(FT_EFF_e_b_60_stat_np_34,-0.0%)
 		sys(FT_EFF_e_b_60_stat_np_35,-0.0%)
 		sys(FT_EFF_e_b_60_stat_np_36,-0.0%)
-    sys(FT_EFF_b-PDF_YEARDEP,7.41%)
 	}
 }
