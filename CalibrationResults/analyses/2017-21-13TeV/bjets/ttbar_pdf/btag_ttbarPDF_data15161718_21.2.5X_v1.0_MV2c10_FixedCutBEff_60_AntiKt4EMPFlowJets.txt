@@ -5,7 +5,7 @@ Analysis(ttbar_PDF,bottom,MV2c10,FixedCutBEff_60,AntiKt4EMPFlowJets){
 
 	bin(20<pt<30,0<abseta<2.5)
 	{
-		central_value(0.92,0)
+		central_value(0.9204,0)
 		sys(FT_EFF_MC_stat_nominal,0.44%)
 		sys(EG_RESOLUTION_ALL,-0.15%)
 		sys(EG_SCALE_ALL,-0.4%)
@@ -178,7 +178,7 @@ Analysis(ttbar_PDF,bottom,MV2c10,FixedCutBEff_60,AntiKt4EMPFlowJets){
 	}
 	bin(30<pt<40,0<abseta<2.5)
 	{
-		central_value(0.99,0)
+		central_value(0.9893,0)
 		sys(FT_EFF_MC_stat_nominal,0.28%)
 		sys(EG_RESOLUTION_ALL,0.16%)
 		sys(EG_SCALE_ALL,-0.11%)
@@ -347,10 +347,11 @@ Analysis(ttbar_PDF,bottom,MV2c10,FixedCutBEff_60,AntiKt4EMPFlowJets){
 		sys(FT_EFF_b-PDF_stat_np_33,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_34,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_35,-0.0%)
-		sys(FT_EFF_b-PDF_stat_np_36,-0.0%)	}
+		sys(FT_EFF_b-PDF_stat_np_36,-0.0%)
+	}
 	bin(40<pt<60,0<abseta<2.5)
 	{
-		central_value(0.99,0)
+		central_value(0.9918,0)
 		sys(FT_EFF_MC_stat_nominal,0.11%)
 		sys(EG_RESOLUTION_ALL,0.03%)
 		sys(EG_SCALE_ALL,-0.07%)
@@ -523,7 +524,7 @@ Analysis(ttbar_PDF,bottom,MV2c10,FixedCutBEff_60,AntiKt4EMPFlowJets){
 	}
 	bin(60<pt<85,0<abseta<2.5)
 	{
-		central_value(0.99,0)
+		central_value(0.9897,0)
 		sys(FT_EFF_MC_stat_nominal,0.1%)
 		sys(EG_RESOLUTION_ALL,-0.02%)
 		sys(EG_SCALE_ALL,-0.03%)
@@ -657,7 +658,6 @@ Analysis(ttbar_PDF,bottom,MV2c10,FixedCutBEff_60,AntiKt4EMPFlowJets){
 		sys(FT_EFF_PDF4LHC_np_28,-0.0%)
 		sys(FT_EFF_PDF4LHC_np_29,0.0%)
 		sys(FT_EFF_PDF4LHC_np_30,0.0%)
-		sys(FT_EFF_PDF4LHC_np_30,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_1,0.02%)
 		sys(FT_EFF_b-PDF_stat_np_2,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_3,0.03%)
@@ -697,7 +697,7 @@ Analysis(ttbar_PDF,bottom,MV2c10,FixedCutBEff_60,AntiKt4EMPFlowJets){
 	}
 	bin(85<pt<110,0<abseta<2.5)
 	{
-		central_value(1.0,0)
+		central_value(1.0013,0)
 		sys(FT_EFF_MC_stat_nominal,0.08%)
 		sys(EG_RESOLUTION_ALL,0.01%)
 		sys(EG_SCALE_ALL,-0.03%)
@@ -870,7 +870,7 @@ Analysis(ttbar_PDF,bottom,MV2c10,FixedCutBEff_60,AntiKt4EMPFlowJets){
 	}
 	bin(110<pt<140,0<abseta<2.5)
 	{
-		central_value(1.0,0)
+		central_value(1.0016,0)
 		sys(FT_EFF_MC_stat_nominal,0.09%)
 		sys(EG_RESOLUTION_ALL,-0.05%)
 		sys(EG_SCALE_ALL,-0.03%)
@@ -1043,7 +1043,7 @@ Analysis(ttbar_PDF,bottom,MV2c10,FixedCutBEff_60,AntiKt4EMPFlowJets){
 	}
 	bin(140<pt<175,0<abseta<2.5)
 	{
-		central_value(1.0,0)
+		central_value(0.9996,0)
 		sys(FT_EFF_MC_stat_nominal,0.1%)
 		sys(EG_RESOLUTION_ALL,-0.02%)
 		sys(EG_SCALE_ALL,-0.01%)
@@ -1216,7 +1216,7 @@ Analysis(ttbar_PDF,bottom,MV2c10,FixedCutBEff_60,AntiKt4EMPFlowJets){
 	}
 	bin(175<pt<250,0<abseta<2.5)
 	{
-		central_value(1.0,0)
+		central_value(1.0011,0)
 		sys(FT_EFF_MC_stat_nominal,0.13%)
 		sys(EG_RESOLUTION_ALL,0.03%)
 		sys(EG_SCALE_ALL,0.02%)
@@ -1389,7 +1389,7 @@ Analysis(ttbar_PDF,bottom,MV2c10,FixedCutBEff_60,AntiKt4EMPFlowJets){
 	}
 	bin(250<pt<400,0<abseta<2.5)
 	{
-		central_value(0.97,0)
+		central_value(0.9747,0)
 		sys(FT_EFF_MC_stat_nominal,0.24%)
 		sys(EG_RESOLUTION_ALL,0.04%)
 		sys(EG_SCALE_ALL,0.01%)
