@@ -1,10 +1,10 @@
 Analysis(ttbar_PDF,bottom,DL1,Continuous,AntiKt4EMPFlowJets){
 
 	meta_data_s (Hadronization, Pythia8EvtGen)
-	meta_data_s (TagWeightBinEdge,FixedCutBEff_60,2.73598694801)
-	meta_data_s (TagWeightBinEdge,FixedCutBEff_70,2.01504683495)
-	meta_data_s (TagWeightBinEdge,FixedCutBEff_77,1.44686043262)
-	meta_data_s (TagWeightBinEdge,FixedCutBEff_85,0.463453054428)
+	meta_data_s (TagWeightBinEdge,FixedCutBEff_60,2.7511177063)
+	meta_data_s (TagWeightBinEdge,FixedCutBEff_70,2.00790405273)
+	meta_data_s (TagWeightBinEdge,FixedCutBEff_77,1.4200797081)
+	meta_data_s (TagWeightBinEdge,FixedCutBEff_85,0.40758010745)
 
 	bin(20<pt<30,0<abseta<2.5,tagweight<FixedCutBEff_85)
 	{
