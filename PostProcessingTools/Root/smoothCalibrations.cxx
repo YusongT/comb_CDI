@@ -349,6 +349,7 @@ void HarvestHistograms (TFile *f, TFile *of, data_map_t &m)
 bool SmoothHistogram (TH1            &unsmoothed,
                       KernelSmoother &smoother,
                       const bool     &uniaxis = true,
+		      const vector<double> ptav = {},
                       const KernelSmoother::NumericalMatrix_t *cov = nullptr)
 {
   // check for dimension here
@@ -629,7 +630,9 @@ bool SmoothHistogram (TH1            &unsmoothed,
             }
           }
 
-          // static int counter = 0;
+	  Info("SmoothHistogram", "Optimal bandwidth: %f", h_optimal);
+	  
+	  // static int counter = 0;
           // auto f = TFile::Open(Form("bandwidth_selection_%d.root", counter), "RECREATE");
           // f->cd();
           // auto c1 = new TCanvas(Form("c1_%d", counter), "#chi^{2} and Effective Residual Degrees of Freedom (effDoF)", 600, 400);
@@ -688,15 +691,25 @@ bool SmoothHistogram (TH1            &unsmoothed,
           delete []prob;
 
           if (h_prev > 0.0) smoother.SetBandwidth(0, h_prev);
-          else {
+	  else {
             Info("SmoothHistogram", "setting \"optimal\" bandwidth at %f", h_optimal);
             smoother.SetBandwidth(0, h_optimal);
           }
         }
 
-        Info("SmoothHistogram", "at %s bin %d", other_axis->GetTitle(), i);
+
+	smoother.SetNumberOfDataPoints(to_smooth.GetNbinsX());
+	for (int i = 0; i < ptav.size(); i++){
+	    smoother.SetDataPoint(i,ptav[i],to_smooth.GetBinContent(i+1),to_smooth.GetBinError(i+1));
+	}
+	
+	
+
+	Info("SmoothHistogram", "at %s bin %d", other_axis->GetTitle(), i);
         smoothed_histos.push_back(smoother.MakeSmoothedTH1());
       }
+
+      
 
       // Rebin and fill original 2D histogram
       int other_bin = 1;
@@ -765,10 +778,11 @@ bool SmoothHistogram (TH1            &unsmoothed,
 } // SmoothHistogram
 
 TH1* GetNuisanceVariation (KernelSmoother &smoother,
-
                            // const TH1 &result, const TH1 &unsmoothed_result,
                            TH1 &variation, const int &bin = -1,
-                           const bool &uniaxis = true)
+                           const bool &uniaxis = true,
+			   const vector<double> ptav = {})
+
 {
   auto var = bin >= 0 ? static_cast<TH1*>(variation.Clone()) : &variation;
 
@@ -793,7 +807,7 @@ TH1* GetNuisanceVariation (KernelSmoother &smoother,
   //       however, the addition/subtraction introduces numerical instability
   //       and the functional form of a kernel smoother makes this unnecessary
   // var->Add(&unsmoothed_result);
-  if (!SmoothHistogram(*var, smoother, uniaxis)) {
+  if (!SmoothHistogram(*var, smoother, uniaxis, ptav)) {
     Error("GetNuisanceVariation", "unable to smooth nuisance variation %s", var->GetName());
     return nullptr;
   }
@@ -1108,8 +1122,15 @@ void Analysis::smoothCalibrations (TString      fileName,
       result_no_error.SetDirectory(0);
       unsmoothed_result.SetDirectory(0);
       
+      vector<double> ptaverage;
+      if(c->Contains("pt_average")){
+	TVectorD &pt_average = *static_cast<TVectorD*>((*c)("pt_average"));
+	for (int i = 0; i < pt_average.GetNoElements(); i++){
+	  ptaverage.push_back(pt_average[i]);
+	}
+      }
       smoother.UseWeightedData(false);
-      if (!SmoothHistogram(total_systematics, smoother, uniaxis)) {
+      if (!SmoothHistogram(total_systematics, smoother, uniaxis,ptaverage)) {
 	Fatal("smoothCalibrations", "unable to smooth \"systematics\" histogram - aborting...");
 	return;
       }
@@ -1233,6 +1254,7 @@ void Analysis::smoothCalibrations (TString      fileName,
       // auto L1CV_optimal = GetOptimalLCVWidthX(0.05);
       // cout << "Optimal Bandwidth: " << optimal_bandwidth << "\t\t" << L1CV_optimal << endl;
       // smoother.SetBandwidth(0, optimal_bandwidth < 0.4 ? 0.4 : optimal_bandwidth);
+      //Analysis::optimizeLeaveOneOutCrossValidation(smoother,9,0.1);
       
       // calculate varaince-covariance matrix
       KernelSmoother::NumericalMatrix_t cov(GetTotalRealNbins(result), GetTotalRealNbins(result)); 
@@ -1297,6 +1319,9 @@ void Analysis::smoothCalibrations (TString      fileName,
 	    // TODO: remove whenever new way is developed
 	    // cov(row, col) = uncor_cov(row, col); // OLD WAY
 	    if (row != col) cov(col, row) = cov(row, col);
+	    //if (row != col) cov(col,row) = cov(row,col) = 0;
+	    std::cout<< "Row: " << row << " " << "Col: " << col << " " << ": " << cov(row,col) << std::endl;
+	    std::cout<< "Col: " << col << " " << "Row: " << row << " " << ": " << cov(col,row) << std::endl;
 	  }
 	// TODO: testing
 	// cov.UnitMatrix();
@@ -1340,7 +1365,7 @@ void Analysis::smoothCalibrations (TString      fileName,
 	Info("smoothCalibrations", "\t\tnumber of %s bins - %d", title, naxis_bins);
       }
       
-      if (!SmoothHistogram(result, smoother, uniaxis, &cov)) {
+      if (!SmoothHistogram(result, smoother, uniaxis, ptaverage,&cov)) {
 	Fatal("smoothCalibrations", "unable to smooth \"result\" histogram - aborting...");
 	return;
       }
@@ -1372,7 +1397,7 @@ void Analysis::smoothCalibrations (TString      fileName,
 	Info("smoothCalibrations", "\t\tnumber of smoothed %s bins - %d", title, naxis_bins);
       }
       
-      if (!SmoothHistogram(result_no_error, smoother, uniaxis)) {
+      if (!SmoothHistogram(result_no_error, smoother, uniaxis, ptaverage)) {
 	Fatal("smoothCalibrations", "unable to smooth \"result\" (no bin errors) histogram - aborting...");
 	return;
       }
@@ -1424,7 +1449,7 @@ void Analysis::smoothCalibrations (TString      fileName,
 	//   if (smoother.GetDimension() == 1) --dim;
 	//   Info("smoothCalibrations", "\t\tnumber of smoothed %s bins - %lu", title, smoother.GetNbins(dim));
 	// }
-	TH1 *stat_nuis = GetNuisanceVariation(smoother, /*result_no_error, unsmoothed_result,*/ *stat_var, bin, uniaxis);
+	TH1 *stat_nuis = GetNuisanceVariation(smoother, /*result_no_error, unsmoothed_result,*/ *stat_var, bin, uniaxis,ptaverage);
 	stat_nuis->SetName(new_key->GetString().Data());
 	stat_nuis->SetTitle(Form("stat_nuis_%d_of_%d", count, total_count));
 	
@@ -1492,8 +1517,8 @@ void Analysis::smoothCalibrations (TString      fileName,
             //   Info("smoothCalibrations", "\t\tnumber of smoothed %s bins - %lu", title, smoother.GetNbins(dim));
             // }
 
-            GetNuisanceVariation(smoother, /*result_no_error, unsmoothed_result,*/ h, -1, uniaxis);
-            GetNuisanceVariation(smoother, /*result_no_error, unsmoothed_result,*/ h_error, -1, uniaxis);
+            GetNuisanceVariation(smoother, /*result_no_error, unsmoothed_result,*/ h, -1, uniaxis,ptaverage);
+            GetNuisanceVariation(smoother, /*result_no_error, unsmoothed_result,*/ h_error, -1, uniaxis,ptaverage);
 
             {
               auto nbins = GetTotalNbins(h);
@@ -1559,8 +1584,8 @@ void Analysis::smoothCalibrations (TString      fileName,
           //   Info("smoothCalibrations", "\t\tnumber of smoothed %s bins - %lu", title, smoother.GetNbins(dim));
           // }
 
-          TH1 *syst_nuis_error = GetNuisanceVariation(smoother, /*result_no_error, unsmoothed_result,*/ h_error, bin, uniaxis);
-          TH1 *syst_nuis = GetNuisanceVariation(smoother, /*result_no_error, unsmoothed_result,*/ *syst_var, bin, uniaxis);
+          TH1 *syst_nuis_error = GetNuisanceVariation(smoother, /*result_no_error, unsmoothed_result,*/ h_error, bin, uniaxis,ptaverage);
+          TH1 *syst_nuis = GetNuisanceVariation(smoother, /*result_no_error, unsmoothed_result,*/ *syst_var, bin, uniaxis,ptaverage);
           syst_nuis->SetName(new_key->GetString().Data());
           syst_nuis->SetTitle(Form("%s_nuis_%d_of_%d", k->GetString().Data(), count, total_count));
 

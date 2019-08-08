@@ -91,7 +91,7 @@ class ParserTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testParseBinMetadata3);
   CPPUNIT_TEST(testParseBinMetadata4);
   CPPUNIT_TEST(testParseBinMetadata5);
-  CPPUNIT_TEST(testParseBinMetadataHayden);
+  CPPUNIT_TEST(testParseBinMetadata6);
 
   CPPUNIT_TEST(testParseMetadata1);
   CPPUNIT_TEST(testParseMetadata2);
@@ -814,9 +814,9 @@ class ParserTest : public CppUnit::TestFixture
 
 
   //TEST 
-  void testParseBinMetadataHayden()
+  void testParseBinMetadata6()
   {
-    cout << "Test testParseBinMetadataHayden" << endl;
+    cout << "Test testParseBinMetadata6" << endl;
     CalibrationInfo result (Parse("Analysis(ptrel, bottom, SV0, 0.50, MyJets){bin(20<pt<30){central_value(0.5,0.01) meta_data (pt_average, 20.0)}}"));
 
     CPPUNIT_ASSERT(result.Analyses.size() == 1);

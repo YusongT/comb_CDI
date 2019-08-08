@@ -7,6 +7,7 @@
 #include "Combination/CommonCommandLineUtils.h"
 #include "Combination/CalibrationDataModelStreams.h"
 #include "Combination/FitLinage.h"
+#include "Combination/BinNameUtils.h"
 
 #include "CalibrationDataInterface/CalibrationDataContainer.h"
 
@@ -25,6 +26,7 @@
 #include <iterator>
 #include <sstream>
 #include <cmath>
+#include <TVector.h>
 
 
 using Analysis::CalibrationDataHistogramContainer;
@@ -165,6 +167,7 @@ namespace {
     const string &_name;
   };
 
+
   // Extract a systematic error
   class get_sys_error
   {
@@ -184,6 +187,7 @@ namespace {
   private:
     const string &_name;
   };
+
 
 
   // Returns a list of all systematic errors used in this analysis
@@ -247,7 +251,19 @@ namespace {
   CalibrationDataContainer *ConvertToCDIRegularBins (const CalibrationAnalysis &eff, const std::string &name)
   {
     CalibrationDataHistogramContainer *result = new CalibrationDataHistogramContainer(name.c_str());
+ 
+    double ptavval[eff.bins.size()];
+    for (size_t i_b = 0; i_b < eff.bins.size(); i_b++) {
+      const CalibrationBin &b(eff.bins[i_b]);
+      string binname(OPBinName(b));
+      for (map<string, pair<double, double> >::const_iterator i_m = b.metadata.begin(); i_m != b.metadata.end(); i_m++) {
+	ptavval[i_b] = i_m->second.first; 
+      }
+    }
+    TVectorD *ptaverage = new TVectorD(eff.bins.size(),ptavval);
+    result->setUncertainty("pt_average",ptaverage);
 
+    
     // grab the hadronization setting...
     map<string,string>::const_iterator hadFind = eff.metadata_s.find("Hadronization");
     string hadronization ("unknown");
@@ -445,6 +461,8 @@ namespace {
     for (size_t ibin = 0; ibin < ana.bins.size(); ibin++) {
       const CalibrationBin &b(ana.bins[ibin]);
 
+      
+
       int binIndex = mapper.getBin(b.binSpec);
 
       mapped_histograms["central"](mapper).set(binIndex, b.centralValue, b.centralValueStatisticalError);
@@ -454,6 +472,7 @@ namespace {
 	mapped_histograms[e.name](mapper).set(binIndex, e.value);
       }
     }
+
 
     //
     // Finally, stuff this back into the main container.
