@@ -273,12 +273,12 @@ sources_ljets = negative_tags_sf + negative_tag_Zjet
 
 ####################################
 # all together for calo-jets
-#all_calojets = ttbar_pdf_7_sf \
-#    + negative_tag_Zjet \
-#    + negative_tags_sf \
-#    + ttc_sf
+all_calojets = ttbar_pdf_7_sf \
+    + negative_tag_Zjet \
+    + negative_tags_sf \
+    + ttc_sf
 
-all_calojets = sources_bjets
+#all_calojets = sources_bjets
 
 ####################################
 # The CDI file.
@@ -290,11 +290,11 @@ defaultSFs = master_cdi_file.make_cdi("MC16-CDI", "defaults.txt","cdi_eff_maps_O
 #master_cdi_file.plot("MC16-CDI-Tagger-Trends", effOnly=True, byTaggerEff=True)
 #master_cdi_file.dump(sysErrors = True, name="master")
 #master_cdi_file.dump(metadata = True, name="master-metadata")
-master_cdi_file.dump(metabins = True, name="master-metabins")
+#master_cdi_file.dump(metabins = True, name="master-metabins")
 #(sources_bjets+sources_cjets+sources_ljets).dump(sysErrors = True, name="sources")
 #sources_bjets.dump(sysErrors = True, name='sources')
 
-master_cdi_file.make_smooth("MC16-CDI","1","0.74","300")
+master_cdi_file.make_smooth("MC16-CDI","1","0.74","0.2","4.0","300")
 #master_cdi_file.make_nuisance_parameters("MC16-CDI")
 
 

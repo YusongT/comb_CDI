@@ -10,8 +10,8 @@ import comboGlobals
 # We will filter out input files on some criteria
 #
 
-def dump(sfObj, check=False, linage=False, sysErrors = False, metadata = False, name="", cnames=None):
-    fc = Dump(sfObj, check, linage, sysErrors, name, metadata, cnames)
+def dump(sfObj, check=False, linage=False, sysErrors = False, metadata = False, metabins = False, name="", cnames=None):
+    fc = Dump(sfObj, check, linage, sysErrors, name, metadata, metabins, cnames)
     comboGlobals.Commands += [fc]
     return sfObj
 
@@ -20,13 +20,14 @@ def dump(sfObj, check=False, linage=False, sysErrors = False, metadata = False, 
 #
 
 class Dump:
-    def __init__ (self, sfinfo, check, linage, sysErrors, name, metadata, cnames):
+    def __init__ (self, sfinfo, check, linage, sysErrors, name, metadata, metabins, cnames):
         self._sf = sfinfo
         self._linage = linage
         self._check = check
         self._sysErrors = sysErrors
         self._name = name
         self._metadata = metadata
+        self._metabins = metabins
         self._cnames = cnames
 
     def Execute (self, html, configInfo):
@@ -51,6 +52,11 @@ class Dump:
             title = "metadata"
             args = "--meta"
 			
+        if self._metabins:
+            ftype = "txt"
+            title = "metabins"
+            args = "--metaBins"
+
         if self._linage:
             ftype = "txt"
             title = "linage"

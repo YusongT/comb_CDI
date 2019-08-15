@@ -28,12 +28,12 @@ from ROOT.Analysis import CalibrationDataHistogramContainer
 
 # Argument parser
 parser = argparse.ArgumentParser()
-parser.add_argument('--reference', help='Reference CDI file to be compared too (default = latest officially released CDI file)', default = '2017-21-13TeV-MC16-CDI-2018-06-29_v1.root')
-parser.add_argument('--input', help='Input CDI file to be compared (default = comb_CDI/CalibrationResults/2017-21-13TeV-MC16-CDI_smooth.root', default = '2017-21-13TeV-MC16-CDI_smooth.root')
-parser.add_argument('--CDI', nargs='*', default=['June2018','October2018'] ,help='CDIs to be compared (example: May2018, June2018, October2018,...)' )
+parser.add_argument('--reference', help='Reference CDI file to be compared too (default = latest officially released CDI file)', default = '2017-21-13TeV-MC16-CDI-2018-10-19_v1.root')
+parser.add_argument('--input', help='Input CDI file to be compared (default = comb_CDI/CalibrationResults/2017-21-13TeV-MC16-CDI_smooth.root', default = '2017-21-13TeV-MC16-CDI_poly2_smoothing_0.4.root')
+parser.add_argument('--CDI', nargs='*', default=['CustomCDI','October2018'] ,help='CDIs to be compared (example: May2018, June2018, October2018,...)' )
 parser.add_argument('--tagger', nargs='*',default=['MV2c10'], help='Tagger to be analysed (default = [MV2c10, DL1])')
 parser.add_argument('--jets', nargs='*', default=['AntiKt4EMTopoJets'])
-parser.add_argument('--wp', nargs='*', default=['FixedCutBEff_70'])
+parser.add_argument('--wp', nargs='*', default=['FixedCutBEff_60'])
 parser.add_argument('--flavour', nargs='*', default=['B'])
 parser.add_argument('--SF', nargs='*', default=['default_SF'])
 parser.add_argument('--object', nargs='*', default=['result'])
@@ -150,8 +150,8 @@ def set_xaxis_extrema(hist):
     for h in hist:
         max_x = max(max_x, h.GetXaxis().GetXmax())
         min_x = min(min_x, h.GetXaxis().GetXmin())
-
-    h.GetXaxis().SetRangeUser(min_x,max_x)
+    for h in hist:
+        h.GetXaxis().SetRangeUser(min_x,max_x)
 
 def canvas(name):
     c = ROOT.TCanvas(name,"",800,600)
@@ -485,7 +485,7 @@ def get_all_objects(CDIs,path, container):
     ret = []
     for key in CDIs:
         value = CDI_files[key]
-        if value == '2017-21-13TeV-MC16-CDI_smooth.root':
+        if value == '2017-21-13TeV-MC16-CDI_poly2_smoothing_0.4.root':
             path = local_path
         else:
             path = cvmfs_path

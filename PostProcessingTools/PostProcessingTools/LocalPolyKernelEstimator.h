@@ -250,8 +250,8 @@ protected:
        m_fastInvert      = false;                   // use fast matrix inversion
   mutable bool m_update  = true;                    // internal
   size_t m_dim           = 1,                       // covariate dimension
-         m_order         = 0;                       // polynomial order of estimator
-  Numeric_t m_tol        = 1e-104;// std::sqrt(std::numeric_limits<Numeric_t>::min());  // numerical zero
+         m_order         = 1;                       // polynomial order of estimator
+  Numeric_t m_tol        = 1e-324;// std::sqrt(std::numeric_limits<Numeric_t>::min());  // numerical zero
   NumericalMatrix_t           m_covarianceMatrix;   // store variance-covariance matrix
   mutable NumericalVector_t   m_weights,            // keep persistent only to avoid recreating each evaluation
                               m_backup_weights,     // keep persistent only to avoid recreating each evaluation

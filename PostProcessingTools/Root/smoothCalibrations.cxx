@@ -1320,8 +1320,8 @@ void Analysis::smoothCalibrations (TString      fileName,
 	    // cov(row, col) = uncor_cov(row, col); // OLD WAY
 	    if (row != col) cov(col, row) = cov(row, col);
 	    //if (row != col) cov(col,row) = cov(row,col) = 0;
-	    std::cout<< "Row: " << row << " " << "Col: " << col << " " << ": " << cov(row,col) << std::endl;
-	    std::cout<< "Col: " << col << " " << "Row: " << row << " " << ": " << cov(col,row) << std::endl;
+	    //std::cout<< "Row: " << row << " " << "Col: " << col << " " << ": " << cov(row,col) << std::endl;
+	    //std::cout<< "Col: " << col << " " << "Row: " << row << " " << ": " << cov(col,row) << std::endl;
 	  }
 	// TODO: testing
 	// cov.UnitMatrix();
