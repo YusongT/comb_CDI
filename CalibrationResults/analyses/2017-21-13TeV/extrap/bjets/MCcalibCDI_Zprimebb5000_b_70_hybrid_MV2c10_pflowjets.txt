@@ -1,4 +1,4 @@
-Analysis(Run2MCcalib,bottom,MV2c10,HybBEff_70,AntiKt4EMPFlowJets){
+Analysis(Run2MCcalib,bottom,MV2c10,HybBEff_70,AntiKt4EMPFlowJets_BTagging201810){
 bin(250<pt<600,0<abseta<2.5)
 { 
    central_value(1.0,0.0255)
