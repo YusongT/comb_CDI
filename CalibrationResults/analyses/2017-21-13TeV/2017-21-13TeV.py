@@ -41,7 +41,7 @@ taggers+= [
 
 sfObject.restrict_good = lambda self: self.filter(
     taggers=taggers,
-    jets=["AntiKt4EMTopoJets","AntiKt2PV0TrackJets","AntiKtVR30Rmax4Rmin02TrackJets","AntiKt4EMPFlowJets"],
+    jets=["AntiKt4EMTopoJets_BTagging201810","AntiKt2PV0TrackJets","AntiKtVR30Rmax4Rmin02TrackJets","AntiKt4EMPFlowJets_BTagging201810","AntiKt4EMPFlowJets_BTagging201903"],
     ).verify_OPs("21")
 
 sfObject.restrict_ignore = lambda self: self.filter(
@@ -191,7 +191,7 @@ all_calojets = ttbar_pdf_extrap \
 # The CDI file.
 
 master_cdi_file = all_calojets
-defaultSFs = master_cdi_file.make_cdi("MC16-CDI", "defaults.txt","cdi_eff_maps_Sep2019.root","BTag_WP_Sep2019.root","Continuous-CDI-29Jul2019.root","21")
+defaultSFs = master_cdi_file.make_cdi("MC16-CDI", "defaults.txt","cdi_eff_maps_Sep2019.root","BTag_WP_Sep2019.root","Continuous-CDI-27Sep2019.root","21")
 master_cdi_file.plot("MC16-CDI", effOnly=True)
 master_cdi_file.dump(linage=True, name="master-cdi-linage")
 master_cdi_file.plot("MC16-CDI-Tagger-Trends", effOnly=True, byTaggerEff=True)
