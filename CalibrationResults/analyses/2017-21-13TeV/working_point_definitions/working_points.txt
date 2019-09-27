@@ -81,8 +81,8 @@ DL1rnn	AntiKt4EMTopoJets_BTagging201810	FixedCutBEff_60	4.310564995	0.03
 DL1rnn	AntiKt4EMTopoJets_BTagging201810	FixedCutBEff_70	2.980293512	0.03
 DL1rnn	AntiKt4EMTopoJets_BTagging201810	FixedCutBEff_77	2.229615927	0.03
 DL1rnn	AntiKt4EMTopoJets_BTagging201810	FixedCutBEff_85	1.315735221	0.03
-DL1rnn	AntiKt4EMTopoJets_BTagging201810	CTag_Loose	1.275939584	-1
-DL1rnn	AntiKt4EMTopoJets_BTagging201810	CTag_Tight	2.725013018	-1
+DL1rnn	AntiKt4EMTopoJets_BTagging201810	CTag_Loose	1.275939584	0.18
+DL1rnn	AntiKt4EMTopoJets_BTagging201810	CTag_Tight	2.725013018	0.08
 MV2r	AntiKt4EMTopoJets_BTagging201810	FixedCutBEff_60	0.922860444	-1
 MV2r	AntiKt4EMTopoJets_BTagging201810	FixedCutBEff_70	0.8031317	-1
 MV2r	AntiKt4EMTopoJets_BTagging201810	FixedCutBEff_77	0.614139557	-1
