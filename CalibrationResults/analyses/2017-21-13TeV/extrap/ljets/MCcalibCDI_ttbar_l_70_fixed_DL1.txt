@@ -1,4 +1,4 @@
-Analysis(Run2MCcalib,light,DL1,FixedCutBEff_70,AntiKt4EMTopoJets_BTagging201810){
+Analysis(Run2MCcalib,light,DL1r,FixedCutBEff_70,AntiKt4EMTopoJets_BTagging201810){
 bin(150<pt<300,0<abseta<2.5)
 { 
    central_value(1.0,0.0255)
