@@ -1,4 +1,4 @@
-Analysis(negative_tag_Zjet,light,DL1,FixedCutBEff_85,AntiKt4EMPFlowJets_BTagging201903) {
+Analysis(negative_tag_Zjet,light,DL1r,FixedCutBEff_85,AntiKt4EMPFlowJets_BTagging201903) {
 
 meta_data_s(Hadronization, Pythia8EvtGen)
 meta_data_s(OperatingPoint, 0.11)
