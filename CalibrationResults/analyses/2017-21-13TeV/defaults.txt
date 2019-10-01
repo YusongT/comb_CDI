@@ -75,6 +75,11 @@ Default(ttbarC, tau, DL1r, *, AntiKt2PV0TrackJets)
 Default(ttbarC, tau, DL1r, *, AntiKtVR30Rmax4Rmin02TrackJets)
 Default(ttbarC, tau, DL1r, *, AntiKt4EMPFlowJets_BTagging201810)
 Default(ttbarC, tau, DL1r, *, AntiKt4EMPFlowJets_BTagging201903)
+Default(ttbarC, tau, DL1rmu, *, AntiKt4EMTopoJets_BTagging201810)
+Default(ttbarC, tau, DL1rmu, *, AntiKt2PV0TrackJets)
+Default(ttbarC, tau, DL1rmu, *, AntiKtVR30Rmax4Rmin02TrackJets)
+Default(ttbarC, tau, DL1rmu, *, AntiKt4EMPFlowJets_BTagging201810)
+Default(ttbarC, tau, DL1rmu, *, AntiKt4EMPFlowJets_BTagging201903)
 
 # light
 Default(negative_tag_Zjet, light, MV2c10, *, AntiKt4EMTopoJets_BTagging201810)
