@@ -1,0 +1,59 @@
+Analysis(negative_tag_Zjet,light,DL1,FixedCutBEff_77,AntiKt2PV0TrackJets_BTagging201810) {
+
+meta_data_s(Hadronization, Pythia8EvtGen)
+meta_data_s(OperatingPoint, 0.645)
+
+
+bin(10<pt<50,0.0<abseta<2.5)
+{
+
+central_value(1.16,7.22%)
+		sys(FT_EFF_CaloJet_extrap,40%)
+sys(FT_EFF_FlipTaggerExtrap,20.00%)
+sys(FT_EFF_Generator,3.45%)
+sys(FT_EFF_CharmSF,3.75%)
+sys(FT_EFF_Year_Dependence,15.0%)
+
+}
+
+
+bin(50<pt<100,0.0<abseta<2.5)
+{
+
+central_value(0.96,4.96%)
+		sys(FT_EFF_CaloJet_extrap,40%)
+sys(FT_EFF_FlipTaggerExtrap,20.00%)
+sys(FT_EFF_Generator,5.71%)
+sys(FT_EFF_CharmSF,4.88%)
+sys(FT_EFF_Year_Dependence,15.0%)
+
+}
+
+
+bin(100<pt<150,0.0<abseta<2.5)
+{
+
+central_value(0.96,5.35%)
+		sys(FT_EFF_CaloJet_extrap,40%)
+sys(FT_EFF_FlipTaggerExtrap,20.00%)
+sys(FT_EFF_Generator,5.98%)
+sys(FT_EFF_CharmSF,6.02%)
+sys(FT_EFF_Year_Dependence,15.0%)
+
+}
+
+
+bin(150<pt<300,0.0<abseta<2.5)
+{
+
+central_value(1.07,6.25%)
+		sys(FT_EFF_CaloJet_extrap,40%)
+sys(FT_EFF_FlipTaggerExtrap,20.00%)
+sys(FT_EFF_Generator,0.48%)
+sys(FT_EFF_CharmSF,5.22%)
+sys(FT_EFF_Year_Dependence,15.0%)
+
+}
+
+
+}
