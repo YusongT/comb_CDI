@@ -23,7 +23,7 @@ description = "Flavor tagging recommendations for release 21"
 # we are dealing only with what we want to deal with.
 #
 
-taggers =  [[tagger_i,wp_i] for wp_i in ['FixedCutBEff_'+x for x in ['60','70','77','85']] for tagger_i in ['MV2c10','MV2r','MV2rmu','DL1','DL1r','DL1rmu']]
+taggers =  [[tagger_i,wp_i] for wp_i in ['FixedCutBEff_'+x for x in ['60','70','77','85']] for tagger_i in ['MV2c10','DL1','DL1r','DL1rmu']]
 
 taggers+= [
 #DL1 c-tagger
