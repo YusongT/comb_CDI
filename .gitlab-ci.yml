@@ -17,11 +17,13 @@ CalibrationResults:
     artifacts:
         paths:
             - CalibrationResults/*
+            - Validation/output/*
     variables:
         ATLAS_LOCAL_ROOT_BASE: /cvmfs/atlas.cern.ch/repo/ATLASLocalRootBase
-        BJETS: /builds/atlas-ftag-calibration/comb_CDI/CalibrationResults/analyses/2017-21-13TeV/bjets/ttbar_pdf
-        CJETS: /builds/atlas-ftag-calibration/comb_CDI/CalibrationResults/analyses/2017-21-13TeV/cjets/ttbarC
-        LJETS: /builds/atlas-ftag-calibration/comb_CDI/CalibrationResults/analyses/2017-21-13TeV/ljets/negative_tags
+        BJETS: ./analyses/2017-21-13TeV/bjets/ttbar_pdf
+        CJETS: ./analyses/2017-21-13TeV/cjets/ttbarC
+        LJETS: ./analyses/2017-21-13TeV/ljets/negative_tags
+        MYROOT: ${CDI_BUILDS_DIR}
         BuildNumber: ${CI_JOB_ID}
     script:
         - pwd
@@ -45,6 +47,12 @@ CalibrationResults:
         - set -e
         - if [ ${testB} -gt 0 ] && [ ${testC} -gt 0 ] && [ ${testL} -gt 0 ]; then source scripts/runall.sh; fi;
         - ls 2017-21-13TeV-MC16-CDI_smooth.root
-        - cd ..
-
+        - cd ../Validation
+        - set +e
+        - asetup 21.2.38,AthAnalysis
+        - python validation.py --CDI CustomCDI October2018 June2018 --tagger MV2c10 DL1 --jets AntiKt4EMTopoJets AntiKt4EMPFlowJets AntiKtVR30Rmax4Rmin02TrackJets --wp FixedCutBEff_60 FixedCutBEff_70 FixedCutBEff_77 FixedCutBEff_85 --flavour B C Light --object result --SF default_SF --batch
+        - python validation.py --CDI CustomCDI October2018 June2018 --tagger MV2c10 DL1 --jets AntiKt4EMTopoJets AntiKt4EMPFlowJets AntiKtVR30Rmax4Rmin02TrackJets --wp FixedCutBEff_60 FixedCutBEff_70 FixedCutBEff_77 FixedCutBEff_85 --flavour B C Light --object result --SF default_SF --batch --extrapolation
+        - python all_plots.py --batch
+        - python compare_eff_maps_diff_CDI.py --batch --dev CustomCDI --ref October2018
+        - set -e
 

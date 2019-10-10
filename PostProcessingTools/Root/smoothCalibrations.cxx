@@ -689,7 +689,7 @@ bool SmoothHistogram (TH1            &unsmoothed,
           delete []effDoF;
           delete []chi2red;
           delete []prob;
-
+	  
           if (h_prev > 0.0) smoother.SetBandwidth(0, h_prev);
 	  else {
             Info("SmoothHistogram", "setting \"optimal\" bandwidth at %f", h_optimal);
@@ -698,12 +698,36 @@ bool SmoothHistogram (TH1            &unsmoothed,
         }
 
 
-	smoother.SetNumberOfDataPoints(to_smooth.GetNbinsX());
+	
+	//double tol_low = 20.0;
+	//double tol_high = 600.0;
+	//smoother.SetNumberOfDataPoints(to_smooth.GetNbinsX());
+	//for (int i = 0; i < ptav.size(); i++){
+	//  if (ptav[i] < tol_low || ptav[i] > tol_high){
+	//    smoother.SetNumberOfDataPoints(to_smooth.GetNbinsX());
+	//    smoother.SetDataPoint(i,to_smooth.GetBinCenter(i+1),to_smooth.GetBinContent(i+1),to_smooth.GetBinError(i+1));
+	//  }
+	//  if (ptav[i] > tol_low || ptav[i] < tol_high){
+	//    smoother.SetNumberOfDataPoints(to_smooth.GetNbinsX());
+	//    smoother.SetDataPoint(i,ptav[i],to_smooth.GetBinContent(i+1),to_smooth.GetBinError(i+1));
+	//  }
+	// std::cout<< ptav[i] << std::endl;
+	//} 
+	
+	bool zeros = std::all_of(ptav.begin(), ptav.end(), [](int i){ return i==0; });
 	for (int i = 0; i < ptav.size(); i++){
-	    smoother.SetDataPoint(i,ptav[i],to_smooth.GetBinContent(i+1),to_smooth.GetBinError(i+1));
+	  if (zeros){
+	    smoother.SetNumberOfDataPoints(to_smooth.GetNbinsX());                                                                                                                                                                                                            
+	    smoother.SetDataPoint(i,to_smooth.GetBinCenter(i+1),to_smooth.GetBinContent(i+1),to_smooth.GetBinError(i+1));
+	  }
+	  if (!(zeros)){
+	    smoother.SetNumberOfDataPoints(to_smooth.GetNbinsX());                                                                                                                                                                                                            
+	    smoother.SetDataPoint(i,ptav[i],to_smooth.GetBinContent(i+1),to_smooth.GetBinError(i+1)); 
+	  }
+	  std::cout << ptav[i] << std::endl;
 	}
-	
-	
+
+
 
 	Info("SmoothHistogram", "at %s bin %d", other_axis->GetTitle(), i);
         smoothed_histos.push_back(smoother.MakeSmoothedTH1());
@@ -1129,6 +1153,9 @@ void Analysis::smoothCalibrations (TString      fileName,
 	  ptaverage.push_back(pt_average[i]);
 	}
       }
+      
+      
+      
       smoother.UseWeightedData(false);
       if (!SmoothHistogram(total_systematics, smoother, uniaxis,ptaverage)) {
 	Fatal("smoothCalibrations", "unable to smooth \"systematics\" histogram - aborting...");

@@ -256,13 +256,16 @@ namespace {
     for (size_t i_b = 0; i_b < eff.bins.size(); i_b++) {
       const CalibrationBin &b(eff.bins[i_b]);
       string binname(OPBinName(b));
+      if (b.metadata.size() == 0){
+	ptavval[i_b] = 0;
+      }
       for (map<string, pair<double, double> >::const_iterator i_m = b.metadata.begin(); i_m != b.metadata.end(); i_m++) {
 	ptavval[i_b] = i_m->second.first; 
       }
     }
     TVectorD *ptaverage = new TVectorD(eff.bins.size(),ptavval);
     result->setUncertainty("pt_average",ptaverage);
-
+    
     
     // grab the hadronization setting...
     map<string,string>::const_iterator hadFind = eff.metadata_s.find("Hadronization");

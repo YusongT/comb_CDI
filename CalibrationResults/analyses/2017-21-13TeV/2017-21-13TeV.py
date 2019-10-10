@@ -23,102 +23,19 @@ description = "Flavor tagging recommendations for release 21"
 # we are dealing only with what we want to deal with.
 #
 
-taggers = [
-#60%
-#    ["MV2c10",    "FixedCutBEff_60"],
-#    ["MV2c10mu",  "FixedCutBEff_60"],
-#    ["MV2c10rnn", "FixedCutBEff_60"],
-#    ["DL1",       "FixedCutBEff_60"],
-#    ["DL1mu",     "FixedCutBEff_60"],
-#    ["DL1rnn",    "FixedCutBEff_60"],
-#    ["MV2r",      "FixedCutBEff_60"],
-#    ["MV2rmu",    "FixedCutBEff_60"],
-#    ["DL1r",      "FixedCutBEff_60"],
-#    ["DL1rmu",    "FixedCutBEff_60"],
-#    ["MV2c10",    "HybBEff_60"],
-#    ["MV2c10mu",  "HybBEff_60"],
-#    ["MV2c10rnn", "HybBEff_60"],
-#    ["DL1",       "HybBEff_60"],
-#    ["DL1mu",     "HybBEff_60"],
-#    ["DL1rnn",    "HybBEff_60"],
-#    ["MV2r",      "HybBEff_60"],
-#    ["MV2rmu",    "HybBEff_60"],
-#    ["DL1r",      "HybBEff_60"],
-#    ["DL1rmu",    "HybBEff_60"],
-#70%
-    ["MV2c10",    "FixedCutBEff_70"],
-#    ["MV2c10mu",  "FixedCutBEff_70"],
-#    ["MV2c10rnn", "FixedCutBEff_70"],
-#    ["DL1",       "FixedCutBEff_70"],
-#    ["DL1mu",     "FixedCutBEff_70"],
-#    ["DL1rnn",    "FixedCutBEff_70"],
-#    ["MV2r",      "FixedCutBEff_70"],
-#    ["MV2rmu",    "FixedCutBEff_70"],
-#    ["DL1r",      "FixedCutBEff_70"],
-#    ["DL1rmu",    "FixedCutBEff_70"],
-#    ["MV2c10",    "HybBEff_70"],
-#    ["MV2c10mu",  "HybBEff_70"],
-#    ["MV2c10rnn", "HybBEff_70"],
-#    ["DL1",       "HybBEff_70"],
-#    ["DL1mu",     "HybBEff_70"],
-#    ["DL1rnn",    "HybBEff_70"],
-#    ["MV2r",      "HybBEff_70"],
-#    ["MV2rmu",    "HybBEff_70"],
-#    ["DL1r",      "HybBEff_70"],
-#    ["DL1rmu",    "HybBEff_70"],
-#77%
-#    ["MV2c10",    "FixedCutBEff_77"],
-#    ["MV2c10mu",  "FixedCutBEff_77"],
-#    ["MV2c10rnn", "FixedCutBEff_77"],
-#    ["DL1",       "FixedCutBEff_77"],
-#    ["DL1mu",     "FixedCutBEff_77"],
-#    ["DL1rnn",    "FixedCutBEff_77"],
-#    ["MV2r",      "FixedCutBEff_77"],
-#    ["MV2rmu",    "FixedCutBEff_77"],
-#    ["DL1r",      "FixedCutBEff_77"],
-#    ["DL1rmu",    "FixedCutBEff_77"],
-#    ["MV2c10",    "HybBEff_77"],
-#    ["MV2c10mu",  "HybBEff_77"],
-#    ["MV2c10rnn", "HybBEff_77"],
-#   ["DL1",       "HybBEff_77"],
-#    ["DL1mu",     "HybBEff_77"],
-#    ["DL1rnn",    "HybBEff_77"],
-#    ["MV2r",      "HybBEff_77"],
-#    ["MV2rmu",    "HybBEff_77"],
-#    ["DL1r",      "HybBEff_77"],
-#    ["DL1rmu",    "HybBEff_77"],
-#85%
-#    ["MV2c10",    "FixedCutBEff_85"],
-#    ["MV2c10mu",  "FixedCutBEff_85"],
-#    ["MV2c10rnn", "FixedCutBEff_85"],
-#    ["DL1",       "FixedCutBEff_85"],
-#    ["DL1mu",     "FixedCutBEff_85"],
-#    ["DL1rnn",    "FixedCutBEff_85"],
-#    ["MV2r",      "FixedCutBEff_85"],
-#    ["MV2rmu",    "FixedCutBEff_85"],
-#    ["DL1r",      "FixedCutBEff_85"],
-#    ["DL1rmu",    "FixedCutBEff_85"],
-#    ["MV2c10",    "HybBEff_85"],
-#    ["MV2c10mu",  "HybBEff_85"],
-#    ["MV2c10rnn", "HybBEff_85"],
-#    ["DL1",       "HybBEff_85"],
-#    ["DL1mu",     "HybBEff_85"],
-#    ["DL1rnn",    "HybBEff_85"],
-#    ["MV2r",      "HybBEff_85"],
-#    ["MV2rmu",    "HybBEff_85"],
-#    ["DL1r",      "HybBEff_85"],
-#    ["DL1rmu",    "HybBEff_85"],
+#taggers =  [[tagger_i,wp_i] for wp_i in ['FixedCutBEff_'+x for x in ['60','70','77','85']] for tagger_i in ['MV2c10','MV2r','MV2rmu','DL1','DL1r','DL1rmu']]
+
+taggers = [[tagger_i,wp_i] for wp_i in ['FixedCutBEff_'+x for x in ['60','70','77','85']] for tagger_i in ['MV2c10']]
+
+#taggers+= [
 #DL1 c-tagger
 #    ["DL1rnn", "CTag_Tight"],
 #    ["DL1rnn", "CTag_Loose"],
 #    ["DL1", "CTag_Tight"],
 #    ["DL1", "CTag_Loose"],
-#MV2 c-tagger
-#    ["MV2cl100_MV2c100", "CTag_Tight"],
-#    ["MV2cl100_MV2c100", "CTag_Loose"],
 # 30% for efficiency maps, requested by Matthias, implemented by Jonathan in Efficiency Maps
 #    ["MV2c10",    "FixedCutBEff_30"],
-    ]
+#    ]
 
 #
 # We are only looking at the following (a nice way to add a function onto an object!):
@@ -126,8 +43,8 @@ taggers = [
 
 sfObject.restrict_good = lambda self: self.filter(
     taggers=taggers,
-    #jets=["AntiKt4EMTopoJets","AntiKtVR30Rmax4Rmin02TrackJets"]
-    jets=["AntiKt4EMTopoJets"]
+    #jets=["AntiKt4EMTopoJets","AntiKt2PV0TrackJets","AntiKtVR30Rmax4Rmin02TrackJets","AntiKt4EMPFlowJets"],
+    jets=["AntiKt4EMPFlowJets"],
     ).verify_OPs("21")
 
 sfObject.restrict_ignore = lambda self: self.filter(
@@ -148,13 +65,9 @@ sfObject.restrict_tight = lambda self: self.restrict_good().restrict_ignore_tigh
 # b-jets
 
 # recommendations from release 21
-#ttbar_pdf_7_sf = files("bjets/ttbar_pdf/btag*.txt") \
-#                 .restrict() \
-#                 .filter(analyses = ["ttbar_PDF"])
-
-ttbar_pdf_7_sf = files("bjets/ttbar_pdf/btag_ttbarPDF_mc16ad_v2.0_21-2-53_MV2c10_FixedCutBEff_70.txt") \
-    .restrict() \
-    .filter(analyses = ["ttbar_PDF"])
+ttbar_pdf_7_sf = files("bjets/ttbar_pdf/btag*.txt") \
+                 .restrict() \
+                 .filter(analyses = ["ttbar_PDF"])
 
 # extrapolation
 #mcCalib_b = files("extrap/bjets/MCcalibCDI*.txt") \
@@ -217,7 +130,7 @@ negative_tags_sf = files("ljets/negative_tags/negtag*.txt") \
                        .filter(analyses = ["negative_tags"])
 
 #sources_ljets = negative_tag_Zjet_sf + negative_tags_sf
-sources_ljets = negative_tags_sf + negative_tag_Zjet
+sources_ljets = negative_tag_Zjet + negative_tags_sf
 
 ###### c-tagger ##########
 
@@ -273,29 +186,28 @@ sources_ljets = negative_tags_sf + negative_tag_Zjet
 
 ####################################
 # all together for calo-jets
-all_calojets = ttbar_pdf_7_sf \
-    + negative_tag_Zjet \
-    + negative_tags_sf \
-    + ttc_sf
+#all_calojets = ttbar_pdf_extrap \
+#               + ttc_sf_extrap \
+#               + ttc_tau_sf_extrap \
+#               + negative_tag_Zjet_sf + negative_tags_sf + all_cTag_calojets
 
-#all_calojets = sources_bjets
+all_calojets = sources_bjets \
+    + sources_cjets \
+    + sources_ljets
 
 ####################################
 # The CDI file.
 
 master_cdi_file = all_calojets
-defaultSFs = master_cdi_file.make_cdi("MC16-CDI", "defaults.txt","cdi_eff_maps_Oct_2018.root","BTag_WP_Sep_2018.root","Continuous-CDI-02Oct2018.root","21")
+defaultSFs = master_cdi_file.make_cdi("MC16-CDI", "defaults.txt","cdi_eff_maps_June2019.root","BTag_WP_April2019.root","Continuous-CDI-29Jul2019.root","21")
 #master_cdi_file.plot("MC16-CDI", effOnly=True)
 #master_cdi_file.dump(linage=True, name="master-cdi-linage")
 #master_cdi_file.plot("MC16-CDI-Tagger-Trends", effOnly=True, byTaggerEff=True)
 #master_cdi_file.dump(sysErrors = True, name="master")
 #master_cdi_file.dump(metadata = True, name="master-metadata")
-#master_cdi_file.dump(metabins = True, name="master-metabins")
 #(sources_bjets+sources_cjets+sources_ljets).dump(sysErrors = True, name="sources")
-#sources_bjets.dump(sysErrors = True, name='sources')
-
-master_cdi_file.make_smooth("MC16-CDI","1","0.74","0.2","4.0","300")
+#master_cdi_file.make_smooth("MC16-CDI","1","0.5","300")
+#master_cdi_file.make_smooth("MC16-CDI","1","0.4","0.2","6.7","300")
 #master_cdi_file.make_nuisance_parameters("MC16-CDI")
-
 
 # Done!

@@ -88,25 +88,60 @@ git checkout acedbf90
 This will check you out the framework used to produce the CDI file. 
 
 ## Validation via plots
+## Overlay two different CDI files
 Script to validate the CDI file are contained in:
 ```
 comb_CDI/Validation/validation.py
 ```
 Usage:
 ```
-source Validation/setup.sh
+cd Validation   # Scripts dont work outside of Validation
+source setup.sh
 python Validation/validation.py
-    --CDI October2018 June2018 May2018
-    --tagger MV2c10 DL1
-    --jets AntiKt4EMTopoJets AntiKtVR30Rmax4Rmin02TrackJets
-    --wp FixedCutBEff_70 FixedCutBEff_77
-    --flavour B C Light
-    --SF default_SF
-    --object result
-    --extrapolation 
+    --CDI October2018 June2018 May2018 (and/or others)
+    --tagger MV2c10 DL1 (and/or others)
+    --jets AntiKt4EMTopoJets AntiKtVR30Rmax4Rmin02TrackJets  (and/or others)
+    --wp FixedCutBEff_70 FixedCutBEff_77 (and/or others)
+    --flavour B C Light (and/or others)
+    --SF default_SF  # Default SF, can also use specific SFs such as ttbar_PDF or other provided (see CDI for more info)
+    --object result  # Can also plot unique systematic variations / or 'all' to plot every (SF + each systs) in the CDI file 
+    --extrapolation  # Add extrapolation to the SFs
+    --batch # Not drawing the plots (X11 forwarding) but just saving them
 ```
 Plots all the different combinations with a comparison of the CDI files indicated.
-
+## Plot smoothed SFs + unsmoothed SFs
+Script to plot the smoothed + unsmoothed SFs:
+```
+comb_CDI/Validation/all_plots.py
+```
+Usage:
+```
+cd Validation
+source setup.sh
+python all_plots.py
+    --batch # Not drawing the plots (X11 forwarding) but just saving them
+# Currently only plotting:
+#   MV2c10 / DL1
+#   AntiKt4EMTopoJets AntiKtVR30Rmax4Rmin02TrackJets  (other jet collections are copies of AntiKt4EMTopoJets)
+#   FixedCutBEff_60 FixedCutBEff_70 FixedCutBEff_77 FixedCutBEff_85
+#   B C Light flavours
+# Please override script to add elements to be plotted (pretty straighforward)
+```
+## Plot ratio of efficiency maps between ref CDI and dev CDI
+Script to plot ratio of efficiency maps from one release to the other
+```
+comb_CDI/Validation/compare_eff_maps_diff_CDI.py
+```
+Usage:
+```
+cd Validation
+source setup.sh
+python compare_eff_maps_diff_CDI.py
+    --dev October2018 (or June2018, May2018, February2018)
+    --ref October2018 (or June2018, May2018, February2018)
+    --batch # Not drawing the plots (X11 forwarding) but just saving them
+```
+Script plots all ratio of efficiency maps for CalibrationBinned maps and fine maps. Script tries to run on all DSID's, please override DSIDs if needed.
 # Extracting informations from a CDI file
 1. Setting up the environment containing `Analysis::CalibrationDataHistogramContainer`
 ```

@@ -1,5 +1,6 @@
 Analysis(ttbarC,charm,MV2c10,Continuous,AntiKtVR30Rmax4Rmin02TrackJets){
-
+      
+        meta_data_s (Hadronization, Pythia8EvtGen)
         meta_data_s (TagWeightBinEdge,FixedCutBEff_85,0.0481442213058)
         meta_data_s (TagWeightBinEdge,FixedCutBEff_77,0.577664315701)
         meta_data_s (TagWeightBinEdge,FixedCutBEff_70,0.792091488838)
