@@ -28,7 +28,8 @@ smoothCalibrations (TString  fileName,
                     size_t   order = 0,
                     bool     smoothB = true,
                     bool     smoothC = true,
-                    bool     smoothLigh = true);
+                    bool     smoothLight = true,
+		    bool     shouldOptimise = false);
 
 void
 smoothContinuousCalibrations (TString  fileName,

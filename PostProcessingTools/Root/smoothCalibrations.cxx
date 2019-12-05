@@ -5,6 +5,7 @@
 // Author   : Jeffrey Wayne Hetherly
 // Purpose  : Pre-processing macro to smooth calibrations
 
+//Edited by Hayden Smith (hayden.smith@physics.ox.ac.uk) for bandwidth optimisation 
 
 #include <tuple>
 #include <string>
@@ -12,6 +13,9 @@
 #include <vector>
 #include <set>
 #include <cmath>
+#include <sstream>
+#include <fstream>
+#include <boost/algorithm/string/replace.hpp>
 
 #include "TROOT.h"
 #include "TError.h"
@@ -34,6 +38,8 @@
 #include "TObjString.h"
 #include "TRegexp.h"
 #include "TVectorD.h"
+#include "TMatrixD.h"
+#include "TMatrixDEigen.h"
 
 #include "PostProcessingTools/SmoothingUtils.h"
 #include "PostProcessingTools/DynamicHistogramSmoother.h"
@@ -349,8 +355,23 @@ void HarvestHistograms (TFile *f, TFile *of, data_map_t &m)
 bool SmoothHistogram (TH1            &unsmoothed,
                       KernelSmoother &smoother,
                       const bool     &uniaxis = true,
+		      const TString  &full_name = "",
+		      const bool     &shouldOptimise = false,
                       const KernelSmoother::NumericalMatrix_t *cov = nullptr)
 {
+  //full_name has the form: DL1/AntiKt4EMPFlowJets_BTagging201810/FixedCutBEff_70/B so we want to remove the '/' and replace with '_' for later use, we also want to fill a vector with each of the pieces of the name
+  std::string full_name_str(full_name);
+  boost::replace_all(full_name_str, "/", " ");
+  std::vector<string> array_SF_name;
+  std::stringstream ss(full_name_str);
+  std::string temp_t;
+  while (ss >> temp_t)
+    array_SF_name.push_back(temp_t);
+
+  //Here we now replace 'FixedCutBEff_70' with just 70 for example
+  boost::replace_all(array_SF_name[2],"FixedCutBEff_","");
+ 
+
   // check for dimension here
   auto ndim  = unsmoothed.GetDimension();
   auto nbins = GetTotalNbins(unsmoothed);
@@ -581,26 +602,24 @@ bool SmoothHistogram (TH1            &unsmoothed,
         smoother.LoadData(to_smooth, false);
         if (cov) smoother.SetCovarianceMatrix(reduced_cov);
         // NOTE: optimal bandwidth selection based on non-parametric reduced chi^2
-        if (cov) {
+        if (cov && shouldOptimise==true) {
           reduced_cov.Invert();
           auto h_prev = smoother.GetBandwidth(0),
-               h_optimal = 0.0,
-               chired_optimal = 10.0;
-          int npoints = 100;
-          double h_initial = 0.05,
-                 h_delta = 0.05;
+	    h_optimal = 0.0;
+	  
+	  int npoints = 1000;
+          double h_initial = 0.2,
+                 h_delta = 0.01;
           double *hs = new double[npoints],
                  *chi2 = new double[npoints],
                  *effDoF = new double[npoints],
-                 *chi2red = new double[npoints],
+	         *risk = new double[npoints],
                  *prob = new double[npoints];
           for (int ibandwidth = 0; ibandwidth < npoints; ++ibandwidth) {
             hs[ibandwidth] = h_initial + (npoints - ibandwidth)*h_delta;
             smoother.SetBandwidth(0, hs[ibandwidth]);
-            chi2[ibandwidth] = ComputeChiSquared(to_smooth, smoother, reduced_cov);
-
-            // NOTE: retrieve regression eff. DoF
-            auto H = smoother.ComputeHhat();
+	    //Here we are computing the smoothing matrix to calculate the eff. DoF
+	    auto H = smoother.ComputeHhat();
             // NOTE: convert h to residual eff. DoF (H -> I - H)
             for (Int_t ii = 0; ii < H.GetNrows(); ++ii) {
               for (Int_t jj = ii; jj < H.GetNcols(); ++jj) {
@@ -611,82 +630,133 @@ bool SmoothHistogram (TH1            &unsmoothed,
                 }
               }
             }
-            auto HH = H*H.T();
-            double trace_HH = 0.0;
-	    double trace_H  = 0.0;
+            //auto HH = H*H.T();
+            //double trace_HH = 0.0;
+	    //double trace_H  = 0.0;
 
-            for (Int_t ii = 0; ii < HH.GetNrows(); ++ii) {
-              trace_HH += HH(ii, ii);
-              trace_H += H(ii, ii);
-            }
+	    //Now we want to read in the covariance matrices for each jet flavour and working point, as produced by the python script in BandwidthOptimisation. First, we fill a 2D vector with this information and then fill a KernelSmoother::NumericalMatrix
+	    std::vector <std::vector<double>> elements;
+	    elements.resize(pt_axis->GetNbins());
 
-            effDoF[ibandwidth] = trace_HH;
-            chi2red[ibandwidth] = chi2[ibandwidth]/effDoF[ibandwidth];
-            prob[ibandwidth] = 1.0 - TMath::Prob(chi2[ibandwidth], effDoF[ibandwidth]);
-            if (chired_optimal > TMath::Abs(1.0 - chi2red[ibandwidth])) {
-              h_optimal = hs[ibandwidth];
-              chired_optimal = TMath::Abs(1.0 - chi2red[ibandwidth]);
-            }
-          }
+	    std::ifstream stat_corr_matrix ("../../BandwidthOptimisation/covariance_matrices/CovMatrix_"+array_SF_name[3]+"_"+array_SF_name[2]+".txt");
+	    std::string str;
 
-          // static int counter = 0;
-          // auto f = TFile::Open(Form("bandwidth_selection_%d.root", counter), "RECREATE");
-          // f->cd();
-          // auto c1 = new TCanvas(Form("c1_%d", counter), "#chi^{2} and Effective Residual Degrees of Freedom (effDoF)", 600, 400);
-          // ++counter;
-          // c1->cd();
-          //
-          // // auto gr1 = new TGraph(npoints, hs, chi2);
-          // auto gr1 = new TGraph(npoints, hs, chi2red);
-          // // auto gr1 = new TGraph(npoints, hs, prob);
-          // gr1->SetTitle("#chi^{2} and Effective Residual Degrees of Freedom (effDoF)");
-          // gr1->SetMarkerColor(kBlue);
-          // gr1->SetMarkerStyle(21);
-          // gr1->GetXaxis()->SetTitle("bandwidth");
-          // // gr1->GetYaxis()->SetTitle("1 - p-value");
-          // gr1->GetYaxis()->SetTitle("#chi^{2}_{red}");
-          // // gr1->GetYaxis()->SetTitle("#chi^{2}");
-          // gr1->GetYaxis()->SetTitleSize(0.07);
-          // gr1->Draw();
-          // c1->Update();
-          //
-          // // auto gr2 = new TGraph(npoints, hs, effDoF);
-          // // //scale gr2 to the pad coordinates
-          // // auto rightmax = 1.1*gr2->GetYaxis()->GetXmax(),
-          // //      rightmin = 0.9*gr2->GetYaxis()->GetXmin();
-          // // auto fa = new TF1("fa", "([3] - [2])*x/([1] - [0]) + [2]", -5, 1000);
-          // // fa->SetParameter(0, rightmin);
-          // // fa->SetParameter(1, rightmax);
-          // // fa->SetParameter(2, gr1->GetYaxis()->GetXmin());
-          // // fa->SetParameter(3, gr1->GetYaxis()->GetXmax());
-          // // gr2->Apply(fa);
-          // // // auto scale = gPad->GetUymax()/rightmax;
-          // // gr2->SetMarkerColor(kRed);
-          // // gr2->SetMarkerStyle(20);
-          // // // gr2->GetYaxis()->SetTitle("effDoF");
-          // // // gr2->Scale(scale);
-          // // gr2->Draw("same");
-          // // c1->Update();
-          // //
-          // // // draw an axis on the right side
-          // // TGaxis *axis = new TGaxis(gr1->GetXaxis()->GetXmax(), gr1->GetYaxis()->GetXmin(),
-          // //                           gr1->GetXaxis()->GetXmax(), gr1->GetYaxis()->GetXmax(), rightmin, rightmax, 510, "+L");
-          // // axis->SetTitle("effDoF");
-          // // axis->SetLineColor(kRed);
-          // // axis->SetLabelColor(kRed);
-          // // axis->Draw();
-          // // c1->Update();
-          //
-          // c1->Write();
-          // f->Close();
-          // // delete fa;
+	    int m = 0;
+	    if (stat_corr_matrix.is_open()){
+	      while (std::getline(stat_corr_matrix,str)){
+		if (str == "---"){
+		  m++;
+		  continue;
+		}
+		elements[m].push_back(std::stod(str));
+	      }
+	      stat_corr_matrix.close();
+	    }
+	    else std::cout<<"Unable to open file - check file path and that the covariance matrices are correctly constructed!"<<std::endl;
+	    
 
-          delete []hs;
-          delete []chi2;
-          delete []effDoF;
-          delete []chi2red;
-          delete []prob;
+	    int nelements = (pt_axis->GetNbins())*(pt_axis->GetNbins()); 
+	    TArrayD data(nelements);
+	      
+	    int el=0;
+	    for (int i=0; i < elements.size(); ++i){
+	      for (int j=0; j< elements[i].size(); ++j){
+		data[el] = elements[i][j];
+		el++;
+	      }
+	    }
 
+	    TMatrixD covmatrix(pt_axis->GetNbins(),pt_axis->GetNbins());
+	    covmatrix.SetMatrixArray(data.GetArray());
+	    TMatrixDEigen eigen(covmatrix);
+	    TMatrixD eigenVal = eigen.GetEigenValues();
+	    TMatrixD eigenVec = eigen.GetEigenVectors();
+	        
+	    TMatrixD orthog_basis = (eigenVec.T())*H*eigenVec;
+	        
+	    double trace_transform = 0;
+	    for (Int_t i = 0; i<orthog_basis.GetNrows(); ++i){
+	      for (Int_t j=0; j<orthog_basis.GetNcols(); ++j){
+		if (i==j){
+		  trace_transform += TMatrixDRow(orthog_basis,i)(j);
+		}
+	      }
+	    }
+	        
+            //for (Int_t ii = 0; ii < HH.GetNrows(); ++ii) {
+            //  trace_HH += HH(ii, ii);
+            //  trace_H += H(ii, ii);
+	    // }
+	        
+	        
+	    chi2[ibandwidth] = ComputeChiSquared(to_smooth, smoother, (covmatrix.Invert()));
+	    effDoF[ibandwidth] = trace_transform;
+	    //prob[ibandwidth] = 1.0 - TMath::Prob(chi2[ibandwidth], effDoF[ibandwidth]);
+	    risk[ibandwidth] = chi2[ibandwidth] + 2*effDoF[ibandwidth];
+	  }
+
+	  if (shouldOptimise==true){
+	    auto f = TFile::Open(Form("optimiseBandwidth_%s_%s_%s_%s.root",(array_SF_name[0]).c_str(),(array_SF_name[1]).c_str(),(array_SF_name[2]).c_str(),(array_SF_name[3]).c_str()), "RECREATE");
+	    f->cd();
+	    auto c1 = new TCanvas("c1_chi2", "EffDoF and chi2", 600, 400);
+	    auto c2 = new TCanvas("c2_risk", "Risk", 600, 400);
+	    auto c3 = new TCanvas("c3_effDoF", "EffDoF", 600, 400);
+	    auto c4 = new TCanvas("c4_pval", "EffDoF and pval", 600, 400);
+	    
+	    c1->cd();
+	    auto gr1 = new TGraph(npoints, hs, chi2);
+	    gr1->SetMarkerColor(kBlue);
+	    gr1->SetMarkerStyle(21);
+	    gr1->SetName("chi2");
+	    gr1->GetXaxis()->SetTitle("Bandwidth");
+	    gr1->GetYaxis()->SetTitle("#chi^{2}");
+	    gr1->Draw();
+	    c1->Update();
+	    c1->Write();
+	    
+	    c2->cd();
+	    auto gr2 = new TGraph(npoints, hs, risk);
+	    gr2->SetMarkerColor(kBlue);
+	    gr2->SetMarkerStyle(21);
+	    gr2->GetXaxis()->SetTitle("Bandwidth");
+	    gr2->GetYaxis()->SetTitle("Risk");
+	    gr2->Draw();
+	    c2->Update();
+	    c2->Write();
+	    
+	    c3->cd();
+	    auto gr3 = new TGraph(npoints,hs,effDoF);
+	    gr3->SetMarkerColor(kBlue);
+	    gr3->SetMarkerStyle(21);
+	    gr3->GetXaxis()->SetTitle("Bandwidth");
+	    gr3->GetYaxis()->SetTitle("Eff. DoF");
+	    gr3->Draw();
+	    c3->Update();
+	    c3->Write();
+	    
+	    //c4->cd();
+	    //auto gr4 = new TGraph(npoints,hs,prob);
+	    //gr4->SetMarkerColor(kBlue);
+	    //gr4->SetMarkerStyle(21);
+	    //gr4->GetXaxis()->SetTitle("Bandwidth");
+	    //gr4->GetYaxis()->SetTitle("1 - p-value");
+	    //gr4->Draw();
+	    //c4->Update();
+	    //c4->Write();
+	    c1->Close();
+	    c2->Close();
+	    c3->Close();
+	    //c4->Close();
+	    f->Close();
+	    
+	    
+	    delete []hs;
+	    delete []chi2;
+	    delete []effDoF;
+	    delete []risk;
+	    delete []prob;
+	  }
+	  
           if (h_prev > 0.0) smoother.SetBandwidth(0, h_prev);
           else {
             Info("SmoothHistogram", "setting \"optimal\" bandwidth at %f", h_optimal);
@@ -768,7 +838,9 @@ TH1* GetNuisanceVariation (KernelSmoother &smoother,
 
                            // const TH1 &result, const TH1 &unsmoothed_result,
                            TH1 &variation, const int &bin = -1,
-                           const bool &uniaxis = true)
+                           const bool &uniaxis = true,
+			   const TString &full_name = "",
+			   const bool &shouldOptimise = false)
 {
   auto var = bin >= 0 ? static_cast<TH1*>(variation.Clone()) : &variation;
 
@@ -793,7 +865,7 @@ TH1* GetNuisanceVariation (KernelSmoother &smoother,
   //       however, the addition/subtraction introduces numerical instability
   //       and the functional form of a kernel smoother makes this unnecessary
   // var->Add(&unsmoothed_result);
-  if (!SmoothHistogram(*var, smoother, uniaxis)) {
+  if (!SmoothHistogram(*var, smoother, uniaxis, full_name, shouldOptimise)) {
     Error("GetNuisanceVariation", "unable to smooth nuisance variation %s", var->GetName());
     return nullptr;
   }
@@ -901,7 +973,8 @@ void Analysis::smoothCalibrations (TString      fileName,
                                    size_t       order,
                                    bool         smoothB,
                                    bool         smoothC,
-                                   bool         smoothLight)
+                                   bool         smoothLight,
+				   bool         shouldOptimise)
 {
   TString output_tag = TString::Format("_order_%zu_smoothing_%g_ptbins_%u", order, pt_smoothing, pt_bins),
   new_file_name(fileName);
@@ -1109,7 +1182,7 @@ void Analysis::smoothCalibrations (TString      fileName,
       unsmoothed_result.SetDirectory(0);
       
       smoother.UseWeightedData(false);
-      if (!SmoothHistogram(total_systematics, smoother, uniaxis)) {
+      if (!SmoothHistogram(total_systematics, smoother, uniaxis, directory_name.Data(), shouldOptimise)) {
 	Fatal("smoothCalibrations", "unable to smooth \"systematics\" histogram - aborting...");
 	return;
       }
@@ -1340,7 +1413,7 @@ void Analysis::smoothCalibrations (TString      fileName,
 	Info("smoothCalibrations", "\t\tnumber of %s bins - %d", title, naxis_bins);
       }
       
-      if (!SmoothHistogram(result, smoother, uniaxis, &cov)) {
+      if (!SmoothHistogram(result, smoother, uniaxis, directory_name.Data(), shouldOptimise, &cov)) {
 	Fatal("smoothCalibrations", "unable to smooth \"result\" histogram - aborting...");
 	return;
       }
@@ -1372,7 +1445,7 @@ void Analysis::smoothCalibrations (TString      fileName,
 	Info("smoothCalibrations", "\t\tnumber of smoothed %s bins - %d", title, naxis_bins);
       }
       
-      if (!SmoothHistogram(result_no_error, smoother, uniaxis)) {
+      if (!SmoothHistogram(result_no_error, smoother, uniaxis, directory_name.Data(), shouldOptimise)) {
 	Fatal("smoothCalibrations", "unable to smooth \"result\" (no bin errors) histogram - aborting...");
 	return;
       }
@@ -1424,7 +1497,7 @@ void Analysis::smoothCalibrations (TString      fileName,
 	//   if (smoother.GetDimension() == 1) --dim;
 	//   Info("smoothCalibrations", "\t\tnumber of smoothed %s bins - %lu", title, smoother.GetNbins(dim));
 	// }
-	TH1 *stat_nuis = GetNuisanceVariation(smoother, /*result_no_error, unsmoothed_result,*/ *stat_var, bin, uniaxis);
+	TH1 *stat_nuis = GetNuisanceVariation(smoother, /*result_no_error, unsmoothed_result,*/ *stat_var, bin, uniaxis,directory_name.Data(), shouldOptimise);
 	stat_nuis->SetName(new_key->GetString().Data());
 	stat_nuis->SetTitle(Form("stat_nuis_%d_of_%d", count, total_count));
 	
@@ -1492,8 +1565,8 @@ void Analysis::smoothCalibrations (TString      fileName,
             //   Info("smoothCalibrations", "\t\tnumber of smoothed %s bins - %lu", title, smoother.GetNbins(dim));
             // }
 
-            GetNuisanceVariation(smoother, /*result_no_error, unsmoothed_result,*/ h, -1, uniaxis);
-            GetNuisanceVariation(smoother, /*result_no_error, unsmoothed_result,*/ h_error, -1, uniaxis);
+            GetNuisanceVariation(smoother, /*result_no_error, unsmoothed_result,*/ h, -1, uniaxis, directory_name.Data(), shouldOptimise);
+            GetNuisanceVariation(smoother, /*result_no_error, unsmoothed_result,*/ h_error, -1, uniaxis, directory_name.Data(), shouldOptimise);
 
             {
               auto nbins = GetTotalNbins(h);
@@ -1559,8 +1632,8 @@ void Analysis::smoothCalibrations (TString      fileName,
           //   Info("smoothCalibrations", "\t\tnumber of smoothed %s bins - %lu", title, smoother.GetNbins(dim));
           // }
 
-          TH1 *syst_nuis_error = GetNuisanceVariation(smoother, /*result_no_error, unsmoothed_result,*/ h_error, bin, uniaxis);
-          TH1 *syst_nuis = GetNuisanceVariation(smoother, /*result_no_error, unsmoothed_result,*/ *syst_var, bin, uniaxis);
+          TH1 *syst_nuis_error = GetNuisanceVariation(smoother, /*result_no_error, unsmoothed_result,*/ h_error, bin, uniaxis, directory_name.Data(), shouldOptimise);
+          TH1 *syst_nuis = GetNuisanceVariation(smoother, /*result_no_error, unsmoothed_result,*/ *syst_var, bin, uniaxis, directory_name.Data(), shouldOptimise);
           syst_nuis->SetName(new_key->GetString().Data());
           syst_nuis->SetTitle(Form("%s_nuis_%d_of_%d", k->GetString().Data(), count, total_count));
 

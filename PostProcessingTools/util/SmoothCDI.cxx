@@ -24,7 +24,8 @@ it's first parameter. Aborting!" << std::endl;
   size_t kernel_order   = 0;
   bool   sB             = true,
          sC             = true,
-         sLight         = true;
+         sLight         = true,
+         sOptimise      = false;
   std::cout << "Running " << args[0] << " ..." << std::endl;
 
   if (args.size() >= 3) container = args[2];
@@ -47,6 +48,8 @@ it's first parameter. Aborting!" << std::endl;
 
   if (args.size() >= 12) lightNPset = args[11];
 
+  if (args.size() >= 13) sOptimise = args[12] == "false";
+
   std::cout << "with the following parameters:" << std::endl;
   std::cout << "\tinput file - " << args[1] << std::endl;
   std::cout << "\tnumber of smoothed bins - " << number_of_bins << std::endl;
@@ -58,6 +61,8 @@ it's first parameter. Aborting!" << std::endl;
   if (sC) std::cout << "\twill smooth c-jet scale factors" << std::endl;
 
   if (sLight) std::cout << "\twill smooth light-jet scale factors" << std::endl;
+
+  if (sOptimise==true) std::cout << "Will run the optimisation procedure" << std::endl;
 
   std::vector<int> bNPvec, cNPvec, lightNPvec;
   std::vector<std::string> tokens;
@@ -92,7 +97,7 @@ it's first parameter. Aborting!" << std::endl;
   for (auto &s : tokens) lightNPvec.emplace_back(std::stoi(s));
   tokens.clear();
 
-  Analysis::smoothCalibrations(args[1], container.c_str(), bNPvec, cNPvec, lightNPvec, number_of_bins, bandwidth, kernel_order, sB, sC, sLight);
+  Analysis::smoothCalibrations(args[1], container.c_str(), bNPvec, cNPvec, lightNPvec, number_of_bins, bandwidth, kernel_order, sB, sC, sLight, sOptimise);
 
   return 0;
 } // main
