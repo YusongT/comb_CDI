@@ -204,7 +204,7 @@ defaultSFs = master_cdi_file.make_cdi("MC16-CDI", "defaults.txt","cdi_eff_maps_S
 #master_cdi_file.dump(metadata = True, name="master-metadata")
 #(sources_bjets+sources_cjets+sources_ljets).dump(sysErrors = True, name="sources")
 
-#master_cdi_file.make_smooth("MC16-CDI","1","0.4","300")
+master_cdi_file.make_smooth("MC16-CDI","1","0.4","300")
 #master_cdi_file.make_nuisance_parameters("MC16-CDI")
 
 # Done!
