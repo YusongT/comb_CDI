@@ -7,7 +7,7 @@ smooth_c_jets="true"
 c_NP_set="4,4,3"
 smooth_light_jets="true"
 light_NP_set="12,5,4"
-shouldOptimise=0
+shouldOptimise="false"
 
 echo "First arg: $1"
 echo "Second arg (order): $2"

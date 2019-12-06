@@ -175,34 +175,3 @@ def plot_covariance_matrix(CovMatrix,flavour=str(),wp=str()):
     plt.close()
 
 
-if __name__ == '__main__':
-    
-    for wp in wps:
-        
-        print " "
-        print "------------------------------------------------------"
-        print "BUILDING COVARIANCE MATRICES" 
-        print "------------------------------------------------------"
-        print "Building covariance matrix for the b-jet "+wp+"% SF"
-        b = build_covariance_matrix_B(wp)
-        print "------------------------------------------------------"
-        print "Building covariance matrix for the c-jet "+wp+"% SF"
-        c = build_covariance_matrix_C(wp)
-        print "------------------------------------------------------"
-        print "Building covariance matrix for the light-jet "+wp+"% SF"
-        l = build_covariance_matrix_Light(wp)
-        print "------------------------------------------------------"
-        print " "
-        print "------------------------------------------------------"
-        print "PLOTTING COVARIANCE MATRICES"
-        print "------------------------------------------------------"
-        print "Plotting covariance matrix for the b-jet "+wp+"% SF"
-        plot_covariance_matrix(b, "B", wp)
-        print "------------------------------------------------------"
-        print "Plotting covariance matrix for the c-jet "+wp+"% SF"
-        plot_covariance_matrix(c, "C", wp)
-        print "------------------------------------------------------"
-        print "Plotting covariance matrix for the light-jet "+wp+"% SF"
-        plot_covariance_matrix(l, "Light", wp)
-        print "------------------------------------------------------"
-        print " " 

@@ -602,11 +602,9 @@ bool SmoothHistogram (TH1            &unsmoothed,
         smoother.LoadData(to_smooth, false);
         if (cov) smoother.SetCovarianceMatrix(reduced_cov);
         // NOTE: optimal bandwidth selection based on non-parametric reduced chi^2
-        if (cov && shouldOptimise==true) {
-          reduced_cov.Invert();
-          auto h_prev = smoother.GetBandwidth(0),
+        if (cov && shouldOptimise==true && array_SF_name[0]=="DL1" && (array_SF_name[3]=="B" || array_SF_name[3]=="C" || array_SF_name[3]=="Light")) {
+  	  auto h_prev = smoother.GetBandwidth(0),
 	    h_optimal = 0.0;
-	  
 	  int npoints = 1000;
           double h_initial = 0.2,
                  h_delta = 0.01;
@@ -638,9 +636,9 @@ bool SmoothHistogram (TH1            &unsmoothed,
 	    std::vector <std::vector<double>> elements;
 	    elements.resize(pt_axis->GetNbins());
 
+	    
 	    std::ifstream stat_corr_matrix ("../../BandwidthOptimisation/covariance_matrices/CovMatrix_"+array_SF_name[3]+"_"+array_SF_name[2]+".txt");
 	    std::string str;
-
 	    int m = 0;
 	    if (stat_corr_matrix.is_open()){
 	      while (std::getline(stat_corr_matrix,str)){
@@ -652,9 +650,10 @@ bool SmoothHistogram (TH1            &unsmoothed,
 	      }
 	      stat_corr_matrix.close();
 	    }
-	    else std::cout<<"Unable to open file - check file path and that the covariance matrices are correctly constructed!"<<std::endl;
+	    else{
+	      std::cout << "Could not find the covariance matrices! Are you sure they are in the correct directory? Please check readme instructions!" << std::endl;
+	    }
 	    
-
 	    int nelements = (pt_axis->GetNbins())*(pt_axis->GetNbins()); 
 	    TArrayD data(nelements);
 	      
@@ -701,7 +700,7 @@ bool SmoothHistogram (TH1            &unsmoothed,
 	    auto c1 = new TCanvas("c1_chi2", "EffDoF and chi2", 600, 400);
 	    auto c2 = new TCanvas("c2_risk", "Risk", 600, 400);
 	    auto c3 = new TCanvas("c3_effDoF", "EffDoF", 600, 400);
-	    auto c4 = new TCanvas("c4_pval", "EffDoF and pval", 600, 400);
+	    //auto c4 = new TCanvas("c4_pval", "EffDoF and pval", 600, 400);
 	    
 	    c1->cd();
 	    auto gr1 = new TGraph(npoints, hs, chi2);
@@ -763,7 +762,6 @@ bool SmoothHistogram (TH1            &unsmoothed,
             smoother.SetBandwidth(0, h_optimal);
           }
         }
-
         Info("SmoothHistogram", "at %s bin %d", other_axis->GetTitle(), i);
         smoothed_histos.push_back(smoother.MakeSmoothedTH1());
       }

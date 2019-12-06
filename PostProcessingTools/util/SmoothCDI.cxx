@@ -25,7 +25,7 @@ it's first parameter. Aborting!" << std::endl;
   bool   sB             = true,
          sC             = true,
          sLight         = true,
-         sOptimise      = false;
+         sOptimise      = true;
   std::cout << "Running " << args[0] << " ..." << std::endl;
 
   if (args.size() >= 3) container = args[2];
@@ -48,7 +48,7 @@ it's first parameter. Aborting!" << std::endl;
 
   if (args.size() >= 12) lightNPset = args[11];
 
-  if (args.size() >= 13) sOptimise = args[12] == "false";
+  if (args.size() >= 13) sOptimise = args[12] == "true";
 
   std::cout << "with the following parameters:" << std::endl;
   std::cout << "\tinput file - " << args[1] << std::endl;
@@ -62,7 +62,7 @@ it's first parameter. Aborting!" << std::endl;
 
   if (sLight) std::cout << "\twill smooth light-jet scale factors" << std::endl;
 
-  if (sOptimise==true) std::cout << "Will run the optimisation procedure" << std::endl;
+  if (sOptimise) std::cout << "Will run the optimisation procedure" << std::endl;
 
   std::vector<int> bNPvec, cNPvec, lightNPvec;
   std::vector<std::string> tokens;
