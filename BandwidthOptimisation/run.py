@@ -1,12 +1,7 @@
-#!/usr/bin/python
-
 #Script to find the optimal bandwidth
 #Author: Hayden Smith (hayden.smith@physics.ox.ac.uk)
-
-
 import sys
 sys.path.insert(0,r'/util')
-
 
 from util import build_covariance_matrices
 from util import eigen_analysis
@@ -21,52 +16,60 @@ flavours=['B','C','Light']
 wps=['60','70','77','85']
 
 parser = argparse.ArgumentParser()
-parser.add_argument('--plots', type=bool, nargs='?', const=True, default=False, help='Plot risk/effDoF/chi2, true or false')
-parser.add_argument('--optimise',type=bool, nargs='?', const=True, default=False,help='Optimise the bandwidth, true or false')
-args = parser.parse_args()
+parser.add_argument('--cov', default=False, action='store_true',help='Build the covariance matrices and plot their eigenvectors/eigenvalues')
+parser.add_argument('--cov_off', dest='cov',action='store_false')
+parser.add_argument('--plots', default=False, action='store_true', help='Plot risk/effDoF/chi2, true or false')
+parser.add_argument('--plots_off', dest='plots', action='store_false')
+parser.add_argument('--optimise', default=False,action='store_true',help='Optimise the bandwidth, true or false') 
+parser.add_argument('--optimise_off',dest='optimise',action='store_false')
+args = parser.parse_args() 
 
 if __name__=='__main__':
     
-    
     print " "
-    print "---------------------------------------------------------------------------------"
-    print "Building covariance matrices and running eigen analysis (this might take a while)"
-    print "---------------------------------------------------------------------------------"
-    for wp in wps:
-        if os.path.exists('covariance_matrices/CovMatrix_B'+'_'+wp+'.txt'):
-            print "Covariance matrix and eigen analysis already complete!"
-        else:
-            print "Running for the b-jet "+wp+"% SF"
-            b = build_covariance_matrices.build_covariance_matrix_B(wp)
-            build_covariance_matrices.plot_covariance_matrix(b, "B", wp)
-            eigenVals, eigenVecs = linalg.eigh(np.array(b))
-            eigenVal_matrix = eigen_analysis.build_eigenVals(eigenVals)
-            eigen_analysis.plot_eigenVals(eigenVal_matrix,"B",wp)
-            eigen_analysis.plot_eigenVectors(eigenVecs,"B",wp)
-            eigenVals, eigenVecs = [],[]
-            
-        if os.path.exists('covariance_matrices/CovMatrix_C'+'_'+wp+'.txt'):
-            print "Covariance matrix and eigen analysis already complete!"
-        else:
-            print "Running for the c-jet "+wp+"% SF"
-            c = build_covariance_matrices.build_covariance_matrix_C(wp)
-            build_covariance_matrices.plot_covariance_matrix(c, "C", wp)
-            eigenVals, eigenVecs = linalg.eigh(np.array(c))
-            eigenVal_matrix = eigen_analysis.build_eigenVals(eigenVals)
-            eigen_analysis.plot_eigenVals(eigenVal_matrix,"C",wp)
-            eigen_analysis.plot_eigenVectors(eigenVecs,"C",wp)
-            eigenVals, eigenVecs = [],[]
-        if os.path.exists('covariance_matrices/CovMatrix_Light'+'_'+wp+'.txt'):
-            print "Covariance matrix and eigen analysis already complete!"
-        else:
-            print "Running for the light-jet "+wp+"% SF"
-            l = build_covariance_matrices.build_covariance_matrix_Light(wp)
-            build_covariance_matrices.plot_covariance_matrix(l, "Light", wp)
-            eigenVals, eigenVecs = linalg.eigh(np.array(l))
-            eigenVal_matrix = eigen_analysis.build_eigenVals(eigenVals)
-            eigen_analysis.plot_eigenVals(eigenVal_matrix,"Light",wp)
-            eigen_analysis.plot_eigenVectors(eigenVecs,"Light",wp)
-        print "----------------------------------------------------------------------------"
+    if args.cov==False:
+        print "--cov=FALSE: Not building covariance matrices or doing the eigenanalysis"
+        print "---------------------------------------------------------------------------------"
+    else:
+        print " "
+        print "---------------------------------------------------------------------------------"
+        print "Building covariance matrices and running eigen analysis (this might take a while)"
+        print "---------------------------------------------------------------------------------"
+        for wp in wps:
+            if os.path.exists('covariance_matrices/CovMatrix_B'+'_'+wp+'.txt'):
+                print "Covariance matrix and eigen analysis already complete!"
+            else:
+                print "Running for the b-jet "+wp+"% SF"
+                b = build_covariance_matrices.build_covariance_matrix_B(wp)
+                build_covariance_matrices.plot_covariance_matrix(b, "B", wp)
+                eigenVals, eigenVecs = linalg.eigh(np.array(b))
+                eigenVal_matrix = eigen_analysis.build_eigenVals(eigenVals)
+                eigen_analysis.plot_eigenVals(eigenVal_matrix,"B",wp)
+                eigen_analysis.plot_eigenVectors(eigenVecs,"B",wp)
+                eigenVals, eigenVecs = [],[]
+                
+            if os.path.exists('covariance_matrices/CovMatrix_C'+'_'+wp+'.txt'):
+                print "Covariance matrix and eigen analysis already complete!"
+            else:
+                print "Running for the c-jet "+wp+"% SF"
+                c = build_covariance_matrices.build_covariance_matrix_C(wp)
+                build_covariance_matrices.plot_covariance_matrix(c, "C", wp)
+                eigenVals, eigenVecs = linalg.eigh(np.array(c))
+                eigenVal_matrix = eigen_analysis.build_eigenVals(eigenVals)
+                eigen_analysis.plot_eigenVals(eigenVal_matrix,"C",wp)
+                eigen_analysis.plot_eigenVectors(eigenVecs,"C",wp)
+                eigenVals, eigenVecs = [],[]
+            if os.path.exists('covariance_matrices/CovMatrix_Light'+'_'+wp+'.txt'):
+                print "Covariance matrix and eigen analysis already complete!"
+            else:
+                print "Running for the light-jet "+wp+"% SF"
+                l = build_covariance_matrices.build_covariance_matrix_Light(wp)
+                build_covariance_matrices.plot_covariance_matrix(l, "Light", wp)
+                eigenVals, eigenVecs = linalg.eigh(np.array(l))
+                eigenVal_matrix = eigen_analysis.build_eigenVals(eigenVals)
+                eigen_analysis.plot_eigenVals(eigenVal_matrix,"Light",wp)
+                eigen_analysis.plot_eigenVectors(eigenVecs,"Light",wp)
+            print "----------------------------------------------------------------------------"
     
     print " "    
     if args.plots==False:
@@ -81,7 +84,8 @@ if __name__=='__main__':
                 plot_risk_effDoF_chi2.plot_risk('../PostProcessingTools/scripts/','DL1','AntiKt4EMPFlowJets_BTagging201810',wp,flavour)
                 plot_risk_effDoF_chi2.plot_effDoF('../PostProcessingTools/scripts/','DL1','AntiKt4EMPFlowJets_BTagging201810',wp,flavour)
                 plot_risk_effDoF_chi2.plot_chi2('../PostProcessingTools/scripts/','DL1','AntiKt4EMPFlowJets_BTagging201810',wp,flavour)
-            
+                print "----------------------------------------------------------------------------"
+
     print ""
     if args.optimise==False:
         print "--optimise=FALSE: Not optimising bandwidth"

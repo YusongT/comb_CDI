@@ -5,8 +5,8 @@ from scipy import linalg
 import os
 from matplotlib import pyplot as plt
 import numpy as np
-import seaborn as sns
-sns.set()
+import seaborn.apionly as sns
+#sns.set()
 
 def build_eigenVals(w):
     eigenVals = []

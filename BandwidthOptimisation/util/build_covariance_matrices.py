@@ -5,8 +5,8 @@ import os, sys, glob
 from matplotlib import pyplot as plt
 import re
 import numpy as np
-import seaborn as sns
-sns.set()
+import seaborn.apionly as sns
+#sns.set()
 
 bins =r"bin\((.+),(.+)\) \{ (.+) \}"
 centval =r"central_value\((.+?),(.+?)\)"

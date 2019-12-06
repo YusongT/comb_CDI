@@ -28,17 +28,18 @@ def plot_risk(path,tagger, jet, wp,flavour):
                 jet))
         
         plt.figure(figsize=(8.3333,6.25))
-        maxi = risk[0] + 2
-        plt.text((pT[0]+0.05), (risk[0]+1.8), textstr, fontsize = 14, verticalalignment='top',linespacing=2)
+        maxi = max(risk) + 2
+        mini = min(risk) - 1
+        plt.text(0.3,maxi-0.1, textstr, fontsize = 14, verticalalignment='top',linespacing=2)
         plt.plot(pT,risk,color='#b38d47',linewidth=4)
-        plt.ylim(0,maxi)
-        plt.xlim(pT[len(pT)-1],pT[0])
+        plt.ylim(mini,maxi)
+        plt.xlim(0.2,2.0)
         
         plt.xlabel('Bandwidth',fontsize=16,horizontalalignment='right', x=1.0)
         plt.ylabel('Risk',fontsize=16,horizontalalignment='right', y=1.0)
         plt.grid(linestyle='--')
         plt.tight_layout()
-        print_path = 'plots_risk_effDoF/risk/'
+        print_path = 'plots_risk_effDoF_chi2/risk/'
         if not os.path.isdir(print_path):                                                                                                                                                                                                              \
                 os.makedirs(print_path)                                                                                                                                                                                                             
         plt.savefig(print_path + 'risk_' + tagger + '_' + jet + '_' + wp + '_' + flavour + '.png')
@@ -69,11 +70,12 @@ def plot_effDoF(path,tagger, jet, wp,flavour):
                 jet))
         
         plt.figure(figsize=(8.3333,6.25))
-        maxi = effDoF[0] + 2
-        plt.text((pT[0]+0.05), (effDoF[0]+1.8), textstr, fontsize = 14, verticalalignment='top',linespacing=2)
+        maxi = max(effDoF) + 2
+        mini = min(effDoF) - 1
+        plt.text(0.3, maxi-0.1, textstr, fontsize = 14, verticalalignment='top',linespacing=2)
         plt.plot(pT,effDoF,color='#c00028',linewidth=4)
         plt.ylim(0,maxi)
-        plt.xlim(pT[len(pT)-1],pT[0])
+        plt.xlim(0.2,2.0)
         
         plt.xlabel('Bandwidth',fontsize=16,horizontalalignment='right', x=1.0)
         plt.ylabel('Eff. DoF',fontsize=16,horizontalalignment='right', y=1.0)
@@ -109,11 +111,11 @@ def plot_chi2(path, tagger, jet, wp,flavour):
                 jet))
 
         plt.figure(figsize=(8.3333,6.25))
-        maxi = chi2[0] + 2
-        plt.text((pT[0]+0.05), (chi2[0]+1.8), textstr, fontsize = 14, verticalalignment='top',linespacing=2)
+        maxi = max(chi2) + 2
+        plt.text(0.3, maxi-0.1, textstr, fontsize = 14, verticalalignment='top',linespacing=2)
         plt.plot(pT,chi2,color='#c00028',linewidth=4)
         plt.ylim(0,maxi)
-        plt.xlim(pT[len(pT)-1],pT[0])
+        plt.xlim(0.2,2.0)
         
         plt.xlabel('Bandwidth',fontsize=16,horizontalalignment='right', x=1.0)
         plt.ylabel('#chi^{2}',fontsize=16,horizontalalignment='right', y=1.0)
