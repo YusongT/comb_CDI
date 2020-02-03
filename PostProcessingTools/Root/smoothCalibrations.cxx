@@ -175,6 +175,11 @@ struct FlavorInfo {
   bool   smooth;
   int    loose, medium, tight;
 };
+  
+struct JetInfo {
+  string fileTag;
+  bool smooth;
+};
 
 // // math
 // double ComputePValue (double chi2, double ndf)
@@ -349,6 +354,10 @@ void HarvestHistograms (TFile *f, TFile *of, data_map_t &m)
 bool SmoothHistogram (TH1            &unsmoothed,
                       KernelSmoother &smoother,
                       const bool     &uniaxis = true,
+		      const float    &bwB = 0.5,
+		      const float    &bwC = 0.5,
+		      const float    &bwL = 0.5,
+		      const TString  &full_name = "",
                       const KernelSmoother::NumericalMatrix_t *cov = nullptr)
 {
   // check for dimension here
@@ -693,6 +702,26 @@ bool SmoothHistogram (TH1            &unsmoothed,
             smoother.SetBandwidth(0, h_optimal);
           }
         }
+	
+	if (full_name.Contains(TRegexp(("/AntiKt4EMTopoJets")))){
+	  Info("SmoothHistogram", "setting bandwidth to 0.4");                                                                                                                               
+          smoother.SetBandwidth(0,0.4);
+	}
+	else{
+	  if (full_name.Contains(TRegexp(("/B")))){
+	    Info("SmoothHistogram", "setting bandwidth to %f", bwB);
+	    smoother.SetBandwidth(0,bwB);
+	  }
+	  else if (full_name.Contains(TRegexp(("/C"))) || full_name.Contains(TRegexp(("/T")))){
+	    Info("SmoothHistogram", "setting bandwidth to %f", bwC);
+	    smoother.SetBandwidth(0,bwC);
+	  }
+	  else if (full_name.Contains(TRegexp(("/Light")))){
+	    Info("SmoothHistogram", "setting bandwidth to %f", bwL);
+	    smoother.SetBandwidth(0,bwL);
+	  }
+	}
+	
 
         Info("SmoothHistogram", "at %s bin %d", other_axis->GetTitle(), i);
         smoothed_histos.push_back(smoother.MakeSmoothedTH1());
@@ -768,7 +797,11 @@ TH1* GetNuisanceVariation (KernelSmoother &smoother,
 
                            // const TH1 &result, const TH1 &unsmoothed_result,
                            TH1 &variation, const int &bin = -1,
-                           const bool &uniaxis = true)
+                           const bool &uniaxis = true,
+			   const float bwB = 0.5,
+			   const float bwC = 0.5,
+			   const float bwL = 0.5,
+			   TString fullname = "")
 {
   auto var = bin >= 0 ? static_cast<TH1*>(variation.Clone()) : &variation;
 
@@ -793,7 +826,7 @@ TH1* GetNuisanceVariation (KernelSmoother &smoother,
   //       however, the addition/subtraction introduces numerical instability
   //       and the functional form of a kernel smoother makes this unnecessary
   // var->Add(&unsmoothed_result);
-  if (!SmoothHistogram(*var, smoother, uniaxis)) {
+  if (!SmoothHistogram(*var, smoother, uniaxis, bwB, bwC, bwL, fullname)) {
     Error("GetNuisanceVariation", "unable to smooth nuisance variation %s", var->GetName());
     return nullptr;
   }
@@ -897,19 +930,38 @@ void Analysis::smoothCalibrations (TString      fileName,
                                    std::vector<int> cNPset,
                                    std::vector<int> lightNPset,
                                    unsigned     pt_bins,
-                                   float        pt_smoothing,
+                                   float        bwB,
+				   float        bwC,
+				   float        bwL,
                                    size_t       order,
                                    bool         smoothB,
                                    bool         smoothC,
-                                   bool         smoothLight)
+                                   bool         smoothLight,
+				   bool         smoothPFlow,
+				   bool         smoothEMTopo,
+				   bool         smoothTrack)
 {
-  TString output_tag = TString::Format("_order_%zu_smoothing_%g_ptbins_%u", order, pt_smoothing, pt_bins),
+  TString output_tag = TString::Format("_order_%zu_smoothingB_%g_smoothingC_%g_smoothingL_%g_ptbins_%u", order, bwB, bwC, bwL, pt_bins),
   new_file_name(fileName);
   KernelSmoother smoother;
   set<string>    toSmooth;
   map<string, FlavorInfo> flavorInfo;
+  map<string, JetInfo> jetInfo;
 
   bool smoothTau = smoothC;
+  
+  jetInfo["PFlow"] = {
+    "PFlow",
+    smoothPFlow
+  };
+  jetInfo["EMTopo"] = {
+    "EMTopo",
+    smoothEMTopo
+  };
+  jetInfo["TrackJets"] = {
+    "TrackJets",
+    smoothTrack
+  };
 
   flavorInfo["B"] = {
     "B",
@@ -978,8 +1030,8 @@ void Analysis::smoothCalibrations (TString      fileName,
     TString key_name(TString(full_name).Remove(0, full_name.Last('/') + 1));
 
     // CalibrationDataHistogramContainer *c = static_cast<CalibrationDataHistogramContainer*>(o);
-
-    auto shouldSmooth = [&full_name, &class_name, &toSmooth, &flavorInfo](string tag) -> bool {
+    
+    auto shouldSmoothFlavor = [&full_name, &class_name, &toSmooth, &flavorInfo](string tag) -> bool {
       bool result = false;
 
       for (auto key : toSmooth) {
@@ -993,8 +1045,22 @@ void Analysis::smoothCalibrations (TString      fileName,
       return result;
     };
 
+    auto shouldSmoothJet = [&full_name, &class_name, &toSmooth, &jetInfo](string tag) -> bool {
+      bool result = false;
+      
+      for (auto key : toSmooth) {
+	//std::cout << "JetInfo[tag]: " << jetInfo[tag].fileTag << std::endl;
+	//std::cout << "Full name: " << full_name << std::endl;
+	result = result || (class_name == "Analysis::CalibrationDataHistogramContainer" &&
+                            full_name.Contains(TRegexp((jetInfo[tag].fileTag).c_str())) &&
+                            !full_name.Contains("Continuous") &&
+                            jetInfo[tag].smooth);
+      }
+      return result;
+    };
+    
     // smooth histograms only if necessary
-    if (shouldSmooth("B") || shouldSmooth("C") || shouldSmooth("Tau") || shouldSmooth("Light")) {
+    if ((shouldSmoothFlavor("B") || shouldSmoothFlavor("C") || shouldSmoothFlavor("Tau") || shouldSmoothFlavor("Light")) && (shouldSmoothJet("PFlow") || shouldSmoothJet("EMTopo") || shouldSmoothJet("TrackJets"))) {
       
       auto uniaxis = false;
       CalibrationDataHistogramContainer *c = static_cast<CalibrationDataHistogramContainer*>(o);
@@ -1010,7 +1076,7 @@ void Analysis::smoothCalibrations (TString      fileName,
       TH1 &total_systematics  = *static_cast<TH1*>((*c)("systematics"));
       
       if (directory_name.Contains("continuous")) {
-	if (shouldSmooth("Light")) {
+	if (shouldSmoothFlavor("Light")) {
 	  // pt, eta, tagweight
 	  // uniaxis = false;
 	  // SetSmootherFor3D(smoother, order,
@@ -1030,7 +1096,7 @@ void Analysis::smoothCalibrations (TString      fileName,
 			   0.15, 0.425);
 	}
       } else {
-	if (shouldSmooth("Light")) {
+	if (shouldSmoothFlavor("Light")) {
 	  if (false) { // TODO: make as a switch
 	    uniaxis = false;
 	    SetSmootherFor2D(smoother, order,
@@ -1041,13 +1107,13 @@ void Analysis::smoothCalibrations (TString      fileName,
 	    uniaxis = true;
 	    SetSmootherFor1D(smoother, order,
 			     pt_bins,
-			     pt_smoothing == -1.0 ? 0.4 : pt_smoothing);
+			     bwB == -1.0 ? 0.4 : bwB);
 	  }
 	} else {
 	  uniaxis = true;
 	  SetSmootherFor1D(smoother, order,
 			   pt_bins,
-			   pt_smoothing == -1.0 ? 0.4 : pt_smoothing);
+			   bwB == -1.0 ? 0.4 : bwB);
 	}
       }
       
@@ -1109,7 +1175,7 @@ void Analysis::smoothCalibrations (TString      fileName,
       unsmoothed_result.SetDirectory(0);
       
       smoother.UseWeightedData(false);
-      if (!SmoothHistogram(total_systematics, smoother, uniaxis)) {
+      if (!SmoothHistogram(total_systematics, smoother, uniaxis, bwB, bwC, bwL,directory_name.Data())) {
 	Fatal("smoothCalibrations", "unable to smooth \"systematics\" histogram - aborting...");
 	return;
       }
@@ -1311,7 +1377,7 @@ void Analysis::smoothCalibrations (TString      fileName,
       //   Info("smoothCalibrations", "smoothing using an adaptive bandwidth technique");
       // else
       for (decltype(smoother.GetDimension()) dim = 0; dim < smoother.GetDimension(); ++dim)
-	Info("smoothCalibrations", "smoothing using a global bandwidth %f", smoother.GetBandwidth(dim));
+	Info("smoothCalibrations", "smoothing using a flavour-dependent bandwidth of %f for %s", smoother.GetBandwidth(dim), directory_name.Data());
       
       // smooth central value "result"
       smoother.UseWeightedData(false);
@@ -1340,7 +1406,7 @@ void Analysis::smoothCalibrations (TString      fileName,
 	Info("smoothCalibrations", "\t\tnumber of %s bins - %d", title, naxis_bins);
       }
       
-      if (!SmoothHistogram(result, smoother, uniaxis, &cov)) {
+      if (!SmoothHistogram(result, smoother, uniaxis, bwB, bwC, bwL, directory_name.Data(), &cov)) {
 	Fatal("smoothCalibrations", "unable to smooth \"result\" histogram - aborting...");
 	return;
       }
@@ -1372,7 +1438,7 @@ void Analysis::smoothCalibrations (TString      fileName,
 	Info("smoothCalibrations", "\t\tnumber of smoothed %s bins - %d", title, naxis_bins);
       }
       
-      if (!SmoothHistogram(result_no_error, smoother, uniaxis)) {
+      if (!SmoothHistogram(result_no_error, smoother, uniaxis, bwB, bwC, bwL, directory_name.Data())) {
 	Fatal("smoothCalibrations", "unable to smooth \"result\" (no bin errors) histogram - aborting...");
 	return;
       }
@@ -1424,7 +1490,7 @@ void Analysis::smoothCalibrations (TString      fileName,
 	//   if (smoother.GetDimension() == 1) --dim;
 	//   Info("smoothCalibrations", "\t\tnumber of smoothed %s bins - %lu", title, smoother.GetNbins(dim));
 	// }
-	TH1 *stat_nuis = GetNuisanceVariation(smoother, /*result_no_error, unsmoothed_result,*/ *stat_var, bin, uniaxis);
+	TH1 *stat_nuis = GetNuisanceVariation(smoother, /*result_no_error, unsmoothed_result,*/ *stat_var, bin, uniaxis, bwB, bwC, bwL, directory_name.Data());
 	stat_nuis->SetName(new_key->GetString().Data());
 	stat_nuis->SetTitle(Form("stat_nuis_%d_of_%d", count, total_count));
 	
@@ -1492,8 +1558,8 @@ void Analysis::smoothCalibrations (TString      fileName,
             //   Info("smoothCalibrations", "\t\tnumber of smoothed %s bins - %lu", title, smoother.GetNbins(dim));
             // }
 
-            GetNuisanceVariation(smoother, /*result_no_error, unsmoothed_result,*/ h, -1, uniaxis);
-            GetNuisanceVariation(smoother, /*result_no_error, unsmoothed_result,*/ h_error, -1, uniaxis);
+            GetNuisanceVariation(smoother, /*result_no_error, unsmoothed_result,*/ h, -1, uniaxis, bwB, bwC, bwL, directory_name.Data());
+            GetNuisanceVariation(smoother, /*result_no_error, unsmoothed_result,*/ h_error, -1, uniaxis, bwB, bwC, bwL, directory_name.Data());
 
             {
               auto nbins = GetTotalNbins(h);
@@ -1559,8 +1625,8 @@ void Analysis::smoothCalibrations (TString      fileName,
           //   Info("smoothCalibrations", "\t\tnumber of smoothed %s bins - %lu", title, smoother.GetNbins(dim));
           // }
 
-          TH1 *syst_nuis_error = GetNuisanceVariation(smoother, /*result_no_error, unsmoothed_result,*/ h_error, bin, uniaxis);
-          TH1 *syst_nuis = GetNuisanceVariation(smoother, /*result_no_error, unsmoothed_result,*/ *syst_var, bin, uniaxis);
+          TH1 *syst_nuis_error = GetNuisanceVariation(smoother, /*result_no_error, unsmoothed_result,*/ h_error, bin, uniaxis, bwB, bwC, bwL, directory_name.Data());
+          TH1 *syst_nuis = GetNuisanceVariation(smoother, /*result_no_error, unsmoothed_result,*/ *syst_var, bin, uniaxis, bwB, bwC, bwL, directory_name.Data());
           syst_nuis->SetName(new_key->GetString().Data());
           syst_nuis->SetTitle(Form("%s_nuis_%d_of_%d", k->GetString().Data(), count, total_count));
 
