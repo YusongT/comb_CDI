@@ -196,3 +196,11 @@ ROOT.Analysis.CalibrationDataHistogramContainer.__getitem__ = getitem
     extrap = container['extrapolation'] # Contains few bins of the extrapolation 
 ```
 
+# Using variable bandwidths for jet flavours and jet collections
+The user must now set three bandwidth values, in addition to the poylnomial order and number of smothed pT bins, in the function `make_smooth()` in `CalibrationResults/analyses/2017-21-13TeV/2017-21-13TeV.py`. These three bandwidths correspond to the bandwidth that is used to smooth B, C, and Light jets, respectively. For example, this might look like:
+```
+make_smooth("MC16","1","0.5","0.5","0.5","300")
+```
+where "1" is the polynomial order and "300" is the number of smoothed pT bins. The three "0.5" are the bandwidths used to smooth B, C, and Light jet SFs. 
+
+However, these bandwidth values are only used to smooth calibrations with the PFlow jet collection. Calibrations made with the EMTopo jet collection are hardcoded to use a bandwidth of 0.4 which is to ensure that these calibrations, which are present in previous CDI recommendations, are unchanged.  

@@ -1,6 +1,6 @@
-Analysis(Run2MCcalib,bottom,DL1,FixedCutBEff_85,AntiKt4EMTopoJets){
+Analysis(Run2MCcalib,bottom,DL1,FixedCutBEff_85,AntiKt4EMTopoJets_BTagging201810){
 
-bin(250.<pt<400.,0<abseta<2.5)
+bin(250.<pt<600.,0<abseta<2.5)
 {
 	central_value(1.000000,0.001516)
 	sys(TRK_RES_Z0_MEAS,0.329572%)
@@ -16,55 +16,8 @@ bin(250.<pt<400.,0<abseta<2.5)
 	sys(fragm_hadr,1.963840%)
 	sys(metastable_interaction,1.000%)
 }
-bin(400.<pt<450.,0<abseta<2.5)
-{
-	central_value(1.000000,0.001572)
-	sys(TRK_RES_Z0_MEAS,0.291314%)
-	sys(TRK_RES_D0_MEAS,0.486370%)
-	sys(TRK_FAKE_RATE_LOOSE_TIDE,0.017765%)
-	sys(TRK_FAKE_RATE_LOOSE,0.111844%)
-	sys(TRK_EFF_LOOSE_TIDE,0.002825%)
-	sys(TRK_EFF_LOOSE_PP0,0.016096%)
-	sys(TRK_EFF_LOOSE_PHYSMODEL,0.008603%)
-	sys(TRK_EFF_LOOSE_IBL,0.046787%)
-	sys(TRK_EFF_LOOSE_GLOBAL,0.032453%)
-	sys(jet_syst,0.297680%)
-	sys(fragm_hadr,1.868163%)
-	sys(metastable_interaction,1.000%)
-}
-bin(450.<pt<500.,0<abseta<2.5)
-{
-	central_value(1.000000,0.001661)
-	sys(TRK_RES_Z0_MEAS,0.366338%)
-	sys(TRK_RES_D0_MEAS,0.362280%)
-	sys(TRK_FAKE_RATE_LOOSE_TIDE,0.142775%)
-	sys(TRK_FAKE_RATE_LOOSE,0.012188%)
-	sys(TRK_EFF_LOOSE_TIDE,0.106396%)
-	sys(TRK_EFF_LOOSE_PP0,0.111467%)
-	sys(TRK_EFF_LOOSE_PHYSMODEL,0.090282%)
-	sys(TRK_EFF_LOOSE_IBL,0.066537%)
-	sys(TRK_EFF_LOOSE_GLOBAL,0.065029%)
-	sys(jet_syst,0.298811%)
-	sys(fragm_hadr,1.989250%)
-	sys(metastable_interaction,1.000%)
-}
-bin(500.<pt<560.,0<abseta<2.5)
-{
-	central_value(1.000000,0.001598)
-	sys(TRK_RES_Z0_MEAS,0.246697%)
-	sys(TRK_RES_D0_MEAS,0.429423%)
-	sys(TRK_FAKE_RATE_LOOSE_TIDE,0.101477%)
-	sys(TRK_FAKE_RATE_LOOSE,0.073903%)
-	sys(TRK_EFF_LOOSE_TIDE,0.060137%)
-	sys(TRK_EFF_LOOSE_PP0,0.059814%)
-	sys(TRK_EFF_LOOSE_PHYSMODEL,0.009196%)
-	sys(TRK_EFF_LOOSE_IBL,0.007490%)
-	sys(TRK_EFF_LOOSE_GLOBAL,0.009977%)
-	sys(jet_syst,0.213313%)
-	sys(fragm_hadr,1.293663%)
-	sys(metastable_interaction,1.000%)
-}
-bin(560.<pt<620.,0<abseta<2.5)
+
+bin(600.<pt<620.,0<abseta<2.5)
 {
 	central_value(1.000000,0.001697)
 	sys(TRK_RES_Z0_MEAS,0.299717%)

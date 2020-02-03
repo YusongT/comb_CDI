@@ -1,0 +1,23 @@
+  {      
+
+
+    "AntiKt4EMPFlowJets_BTagging201903": {
+        "MV2" : {
+            "fc": -1,
+            "FixedCutBEff_85": 0.133, "FixedCutBEff_77": 0.691, "FixedCutBEff_70": 0.867, "FixedCutBEff_60": 0.953
+        },
+        "DL1" : {
+            "fc": 0.018,
+            "FixedCutBEff_85": 0.365, "FixedCutBEff_77": 2.015, "FixedCutBEff_70": 3.095, "FixedCutBEff_60": 4.415
+        },
+        "DL1r" : {
+            "fc": 0.018,
+            "FixedCutBEff_85": 0.665, "FixedCutBEff_77": 2.195, "FixedCutBEff_70": 3.245, "FixedCutBEff_60": 4.565
+        },
+        "DL1rmu" : {
+            "fc": 0.03,
+            "FixedCutBEff_85": 0.785, "FixedCutBEff_77": 2.195, "FixedCutBEff_70": 3.155, "FixedCutBEff_60": 4.445
+        }
+    }
+   
+}

@@ -1,4 +1,4 @@
-Analysis(negative_tags,light,MV2c10,HybBEff_60,AntiKt2PV0TrackJets){
+Analysis(negative_tags,light,MV2c10,HybBEff_60,AntiKt2PV0TrackJets_BTagging201810){
 
         meta_data_s (Hadronization, Pythia8EvtGen)
         meta_data_s (OperatingPoint, HybBEff_60_2017-21-13TeV-MC16-CDI-2017-07-02_v1)

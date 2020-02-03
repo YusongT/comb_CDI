@@ -1,4 +1,4 @@
-Analysis(ttbar_PDF,bottom,MV2c10,HybBEff_70,AntiKt4EMTopoJets){
+Analysis(ttbar_PDF,bottom,MV2c10,HybBEff_70,AntiKt4EMTopoJets_BTagging201810){
 
 	meta_data_s (Hadronization, Pythia8EvtGen)
 	meta_data_s (OperatingPoint, HybBEff_70_2017-21-13TeV-MC16-CDI-2018-06-29_v1)
@@ -1051,7 +1051,7 @@ Analysis(ttbar_PDF,bottom,MV2c10,HybBEff_70,AntiKt4EMTopoJets){
 		sys(FT_EFF_e_b_70_stat_np_35,-0.0%)
 		sys(FT_EFF_e_b_70_stat_np_36,-0.0%)
 	}
-	bin(250<pt<400,0<abseta<2.5)
+	bin(250<pt<600,0<abseta<2.5)
 	{
 		central_value(0.97,0)
 		sys(FT_EFF_MC_stat_nominal,0.35%)
