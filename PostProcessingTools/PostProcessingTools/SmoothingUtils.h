@@ -24,11 +24,16 @@ smoothCalibrations (TString  fileName,
                     std::vector<int>  cNPset = {4,4,3},
                     std::vector<int>  lightNPset = {12,5,4},
                     unsigned pt_bins = 100,
-                    float    pt_smoothing = 0.4,
+		    float    bwB = 0.5,
+		    float    bwC = 0.5,
+		    float    bwL = 0.5,
                     size_t   order = 0,
                     bool     smoothB = true,
                     bool     smoothC = true,
-                    bool     smoothLigh = true);
+                    bool     smoothLigh = true,
+		    bool     smoothPFlow = false,
+		    bool     smoothEMTopo = false,
+		    bool     smoothTrack = false);
 
 void
 smoothContinuousCalibrations (TString  fileName,
