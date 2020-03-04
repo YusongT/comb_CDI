@@ -5,7 +5,7 @@ Analysis(ttbar_PDF,bottom,DL1,FixedCutBEff_60,AntiKt4EMPFlowJets_BTagging201903)
 
 	bin(20<pt<30,0<abseta<2.5)
 	{
-		central_value(0.93,0)
+		central_value(0.9334,0)
 		sys(FT_EFF_MC_stat_nominal,0.41%)
 		sys(EG_RESOLUTION_ALL,-0.23%)
 		sys(EG_SCALE_ALL,-0.33%)
@@ -182,7 +182,7 @@ Analysis(ttbar_PDF,bottom,DL1,FixedCutBEff_60,AntiKt4EMPFlowJets_BTagging201903)
 	}
 	bin(30<pt<40,0<abseta<2.5)
 	{
-		central_value(0.99,0)
+		central_value(0.9866,0)
 		sys(FT_EFF_MC_stat_nominal,0.2%)
 		sys(EG_RESOLUTION_ALL,-0.11%)
 		sys(EG_SCALE_ALL,-0.15%)
@@ -359,7 +359,7 @@ Analysis(ttbar_PDF,bottom,DL1,FixedCutBEff_60,AntiKt4EMPFlowJets_BTagging201903)
 	}
 	bin(40<pt<60,0<abseta<2.5)
 	{
-		central_value(0.98,0)
+		central_value(0.9839,0)
 		sys(FT_EFF_MC_stat_nominal,0.06%)
 		sys(EG_RESOLUTION_ALL,-0.01%)
 		sys(EG_SCALE_ALL,-0.07%)
@@ -536,7 +536,7 @@ Analysis(ttbar_PDF,bottom,DL1,FixedCutBEff_60,AntiKt4EMPFlowJets_BTagging201903)
 	}
 	bin(60<pt<85,0<abseta<2.5)
 	{
-		central_value(0.99,0)
+		central_value(0.9860,0)
 		sys(FT_EFF_MC_stat_nominal,0.06%)
 		sys(EG_RESOLUTION_ALL,-0.02%)
 		sys(EG_SCALE_ALL,-0.03%)
@@ -713,7 +713,7 @@ Analysis(ttbar_PDF,bottom,DL1,FixedCutBEff_60,AntiKt4EMPFlowJets_BTagging201903)
 	}
 	bin(85<pt<110,0<abseta<2.5)
 	{
-		central_value(1.00,0)
+		central_value(0.9973,0)
 		sys(FT_EFF_MC_stat_nominal,0.06%)
 		sys(EG_RESOLUTION_ALL,-0.01%)
 		sys(EG_SCALE_ALL,-0.02%)
@@ -890,7 +890,7 @@ Analysis(ttbar_PDF,bottom,DL1,FixedCutBEff_60,AntiKt4EMPFlowJets_BTagging201903)
 	}
 	bin(110<pt<140,0<abseta<2.5)
 	{
-		central_value(1.00,0)
+		central_value(1.0038,0)
 		sys(FT_EFF_MC_stat_nominal,0.07%)
 		sys(EG_RESOLUTION_ALL,-0.01%)
 		sys(EG_SCALE_ALL,-0.01%)
@@ -1067,7 +1067,7 @@ Analysis(ttbar_PDF,bottom,DL1,FixedCutBEff_60,AntiKt4EMPFlowJets_BTagging201903)
 	}
 	bin(140<pt<175,0<abseta<2.5)
 	{
-		central_value(1.00,0)
+		central_value(0.9952,0)
 		sys(FT_EFF_MC_stat_nominal,0.07%)
 		sys(EG_RESOLUTION_ALL,-0.02%)
 		sys(EG_SCALE_ALL,-0.01%)
@@ -1244,7 +1244,7 @@ Analysis(ttbar_PDF,bottom,DL1,FixedCutBEff_60,AntiKt4EMPFlowJets_BTagging201903)
 	}
 	bin(175<pt<250,0<abseta<2.5)
 	{
-		central_value(1.00,0)
+		central_value(0.9992,0)
 		sys(FT_EFF_MC_stat_nominal,0.07%)
 		sys(EG_RESOLUTION_ALL,-0.01%)
 		sys(EG_SCALE_ALL,-0.01%)
@@ -1419,9 +1419,9 @@ Analysis(ttbar_PDF,bottom,DL1,FixedCutBEff_60,AntiKt4EMPFlowJets_BTagging201903)
 		sys(FT_EFF_e_b_60_stat_np_35,0.0%)
 		sys(FT_EFF_e_b_60_stat_np_36,0.0%)
 	}
-	bin(250<pt<400,0<abseta<2.5)
+	bin(250<pt<600,0<abseta<2.5)
 	{
-		central_value(0.96,0)
+		central_value(0.9565,0)
 		sys(FT_EFF_MC_stat_nominal,0.23%)
 		sys(EG_RESOLUTION_ALL,-0.01%)
 		sys(EG_SCALE_ALL,0.03%)
