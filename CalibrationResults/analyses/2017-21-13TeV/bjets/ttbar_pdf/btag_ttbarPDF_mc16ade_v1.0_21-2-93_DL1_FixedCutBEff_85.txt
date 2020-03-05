@@ -1419,7 +1419,7 @@ Analysis(ttbar_PDF,bottom,DL1,FixedCutBEff_85,AntiKt4EMPFlowJets_BTagging201903)
 		sys(FT_EFF_e_b_85_stat_np_35,0.0%)
 		sys(FT_EFF_e_b_85_stat_np_36,-0.0%)
 	}
-	bin(250<pt<600,0<abseta<2.5)
+	bin(250<pt<400,0<abseta<2.5)
 	{
 		central_value(0.9887,0)
 		sys(FT_EFF_MC_stat_nominal,0.17%)
