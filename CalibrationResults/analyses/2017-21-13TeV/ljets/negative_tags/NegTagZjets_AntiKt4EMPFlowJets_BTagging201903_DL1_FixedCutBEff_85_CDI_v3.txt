@@ -8,9 +8,9 @@ bin(20<pt<50,0.0<abseta<2.5)
 {
 
 central_value(1.09,0.88%)
-sys(FT_EFF_FlipTaggerExtrap,5.90%)
+sys(FT_EFF_FlipTaggerExtrap,7.79%)
 sys(FT_EFF_Generator,1.16%)
-sys(FT_EFF_CharmSF,0.12%)
+sys(FT_EFF_CharmSF,3.09%)
 sys(FT_EFF_TRK,1.20%)
 
 }
@@ -20,9 +20,9 @@ bin(50<pt<100,0.0<abseta<2.5)
 {
 
 central_value(1.01,0.55%)
-sys(FT_EFF_FlipTaggerExtrap,5.90%)
+sys(FT_EFF_FlipTaggerExtrap,7.79%)
 sys(FT_EFF_Generator,2.02%)
-sys(FT_EFF_CharmSF,0.51%)
+sys(FT_EFF_CharmSF,4.13%)
 sys(FT_EFF_TRK,2.12%)
 
 }
@@ -32,9 +32,9 @@ bin(100<pt<150,0.0<abseta<2.5)
 {
 
 central_value(1.02,0.90%)
-sys(FT_EFF_FlipTaggerExtrap,5.90%)
+sys(FT_EFF_FlipTaggerExtrap,7.79%)
 sys(FT_EFF_Generator,3.30%)
-sys(FT_EFF_CharmSF,0.02%)
+sys(FT_EFF_CharmSF,3.98%)
 sys(FT_EFF_TRK,0.35%)
 
 }
@@ -44,9 +44,9 @@ bin(150<pt<300,0.0<abseta<2.5)
 {
 
 central_value(1.04,0.83%)
-sys(FT_EFF_FlipTaggerExtrap,5.90%)
+sys(FT_EFF_FlipTaggerExtrap,7.79%)
 sys(FT_EFF_Generator,1.10%)
-sys(FT_EFF_CharmSF,0.01%)
+sys(FT_EFF_CharmSF,3.58%)
 sys(FT_EFF_TRK,0.33%)
 
 }
