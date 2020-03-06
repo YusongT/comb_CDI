@@ -12,6 +12,9 @@
 #include <vector>
 #include <set>
 #include <cmath>
+#include <sstream>
+#include <fstream>
+#include <boost/algorithm/string/replace.hpp>
 
 #include "TROOT.h"
 #include "TError.h"
@@ -1302,6 +1305,51 @@ void Analysis::smoothCalibrations (TString      fileName,
       // auto L1CV_optimal = GetOptimalLCVWidthX(0.05);
       // cout << "Optimal Bandwidth: " << optimal_bandwidth << "\t\t" << L1CV_optimal << endl;
       // smoother.SetBandwidth(0, optimal_bandwidth < 0.4 ? 0.4 : optimal_bandwidth);
+
+      std::string full_name_str(directory_name.Data());
+      boost::replace_all(full_name_str, "/", " ");
+      std::vector<string> array_SF_name;
+      std::stringstream ss(full_name_str);
+      std::string temp_t;
+      while (ss >> temp_t)
+	array_SF_name.push_back(temp_t);
+
+      std::vector <std::vector<double>> elements;
+      elements.resize(GetTotalNbins(result_no_error));
+      std::ifstream stat_cov_matrix ("../../CalibrationResults/analyses/2017-21-13TeV/stat_covariance_matrices_"+array_SF_name[3]+"/StatCovMatrix_"+array_SF_name[0]+"_"+array_SF_name[1]+"_"+array_SF_name[2]+"_"+array_SF_name[3]+".txt");
+      std::string str;
+      int m = 0;
+      if (stat_cov_matrix.is_open()){
+	while (std::getline(stat_cov_matrix,str)){
+	  if (str == "---"){
+	    m++;
+	    continue;
+	  }
+	  elements[m].push_back(std::stod(str));
+	}
+	stat_cov_matrix.close();
+      }
+      else{
+	std::cout << "Could not find the covariance matrices! Are you sure they are in the correct directory? Please check readme instructions!" << std::endl;
+      }
+      int nelements = (GetTotalRealNbins(result)*GetTotalRealNbins(result)); 
+      TArrayD data(nelements);
+            
+      int el=0;
+      for (int i=0; i < elements.size(); ++i){
+	for (int j=0; j< elements[i].size(); ++j){
+	  data[el] = elements[i][j];
+	  el++;
+	}
+      }
+
+      TMatrixD covmatrix(GetTotalRealNbins(result),GetTotalRealNbins(result));
+      covmatrix.SetMatrixArray(data.GetArray());
+      //for (Int_t i = 0; i<covmatrix.GetNrows(); ++i){
+      //for (Int_t j=0; j<covmatrix.GetNcols(); ++j){
+      //	  std::cout<< "Element ij: " << i << j << " " << TMatrixDRow(covmatrix,i)(j) << std::endl;
+      //	}
+      //}
       
       // calculate varaince-covariance matrix
       KernelSmoother::NumericalMatrix_t cov(GetTotalRealNbins(result), GetTotalRealNbins(result)); 
@@ -1365,6 +1413,7 @@ void Analysis::smoothCalibrations (TString      fileName,
 	    cov(row, col) = cor_cov(row, col) + uncor_cov(row, col);
 	    // TODO: remove whenever new way is developed
 	    // cov(row, col) = uncor_cov(row, col); // OLD WAY
+	    //std::cout << "KernelCov: " << row << col << " " << uncor_cov(row,col) << std::endl;
 	    if (row != col) cov(col, row) = cov(row, col);
 	  }
 	// TODO: testing
@@ -1409,9 +1458,19 @@ void Analysis::smoothCalibrations (TString      fileName,
 	Info("smoothCalibrations", "\t\tnumber of %s bins - %d", title, naxis_bins);
       }
       
-      if (!SmoothHistogram(result, smoother, uniaxis, bwB, bwC, bwL, directory_name.Data(), &cov)) {
-	Fatal("smoothCalibrations", "unable to smooth \"result\" histogram - aborting...");
-	return;
+      double det = 0.0;
+      covmatrix.Invert(&det);
+      if (TMath::Abs(det) < 2e-16){
+	if (!SmoothHistogram(result, smoother, uniaxis, bwB, bwC, bwL, directory_name.Data(), &cov)) {
+	  Fatal("smoothCalibrations", "unable to smooth \"result\" histogram - aborting...");
+	  return;
+	}
+      }
+      else {
+	if (!SmoothHistogram(result, smoother, uniaxis, bwB, bwC, bwL, directory_name.Data(), &covmatrix)) {
+	  Fatal("smoothCalibrations", "unable to smooth \"result\" histogram - aborting...");
+	  return;
+	}
       }
       
       smoother.UseWeightedData(false);

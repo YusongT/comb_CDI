@@ -29,6 +29,9 @@ echo "Doing the actual fitting now"
 cd CalibrationResults
 rm -rf *.html
 rm -rf *.tar.gz
+rm -rf analyses/2017-21-13TeV/stat_covariance_matrices*
+
+python analyses/2017-21-13TeV/build_stat_covariance_matrix.py
 
 # Always run from the CalibrationResults directory!!
 source scripts/runall.sh
