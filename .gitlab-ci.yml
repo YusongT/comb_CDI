@@ -5,8 +5,8 @@
 image: lukasheinrich/recast_cvmfs_assisted:20161231
 
 before_script:
-    - ls 
-  
+    - ls
+
 stages:
     - build
 
@@ -28,18 +28,20 @@ CalibrationResults:
     script:
         - pwd
         - echo ${BuildNumber}
-        - set +e # Disable errexit 
+        - set +e # Disable errexit
         - source ${ATLAS_LOCAL_ROOT_BASE}/user/atlasLocalSetup.sh
         - set -e
         - rcSetup Base, 2.3.53 || echo ignore alrb
         - git pull origin master
         - rc find_packages
         - rc compile
-        - rc test_ut --package Combination  
+        - rc test_ut --package Combination
         - ls ../comb_CDI/
         - cd CalibrationResults
         - rm -rf *.html
-        - rm -rf *.tag.gz
+        - rm -rf *.tar.gz
+        - rm -rf analyses/2017-21-13TeV/stat_covariance_matrices*
+        - python analyses/2017-21-13TeV/build_stat_covariance_matrix.py
         - set +e
         - testB="$(ls $BJETS/*.txt | wc -l)"
         - testC="$(ls $CJETS/*.txt | wc -l)"
@@ -55,4 +57,3 @@ CalibrationResults:
         - python all_plots.py --batch
         - python compare_eff_maps_diff_CDI.py --batch --dev CustomCDI --ref October2018
         - set -e
-
