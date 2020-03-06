@@ -703,16 +703,16 @@ bool SmoothHistogram (TH1            &unsmoothed,
           }
         }
 	
-	if (full_name.Contains(TRegexp(("/AntiKt4EMTopoJets")))){
-	  Info("SmoothHistogram", "setting bandwidth to 0.4");                                                                                                                               
-          smoother.SetBandwidth(0,0.4);
-	}
-	else{
+	//if (full_name.Contains(TRegexp(("BTagging201810")))){
+	//  Info("SmoothHistogram", "setting bandwidth to 0.4");                                                                                                                               
+        //  smoother.SetBandwidth(0,0.4);
+	//}
+	if (full_name.Contains(TRegexp(("BTagging201903")))){
 	  if (full_name.Contains(TRegexp(("/B")))){
 	    Info("SmoothHistogram", "setting bandwidth to %f", bwB);
 	    smoother.SetBandwidth(0,bwB);
 	  }
-	  else if (full_name.Contains(TRegexp(("/C"))) || full_name.Contains(TRegexp(("/T")))){
+	  if (full_name.Contains(TRegexp(("/C"))) || full_name.Contains(TRegexp(("/T")))){
 	    Info("SmoothHistogram", "setting bandwidth to %f", bwC);
 	    smoother.SetBandwidth(0,bwC);
 	  }
@@ -721,12 +721,15 @@ bool SmoothHistogram (TH1            &unsmoothed,
 	    smoother.SetBandwidth(0,bwL);
 	  }
 	}
+	else {
+	  Info("SmoothHistogram", "setting bandwidth to 0.4");
+          smoother.SetBandwidth(0,0.4);
+	}
 	
-
         Info("SmoothHistogram", "at %s bin %d", other_axis->GetTitle(), i);
         smoothed_histos.push_back(smoother.MakeSmoothedTH1());
       }
-
+      
       // Rebin and fill original 2D histogram
       int other_bin = 1;
 
