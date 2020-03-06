@@ -7,7 +7,7 @@ meta_data_s(OperatingPoint, 0.11)
 bin(20<pt<50,0.0<abseta<2.5)
 {
 
-central_value(1.12,1.05%)
+central_value(1.117500,1.053055%)
 sys(FT_EFF_FlipTaggerExtrap,9.70%)
 sys(FT_EFF_Generator,0.66%)
 sys(FT_EFF_CharmSF,5.97%)
@@ -19,7 +19,7 @@ sys(FT_EFF_TRK,1.05%)
 bin(50<pt<100,0.0<abseta<2.5)
 {
 
-central_value(1.15,1.03%)
+central_value(1.147303,1.033022%)
 sys(FT_EFF_FlipTaggerExtrap,9.70%)
 sys(FT_EFF_Generator,2.66%)
 sys(FT_EFF_CharmSF,5.81%)
@@ -31,7 +31,7 @@ sys(FT_EFF_TRK,1.28%)
 bin(100<pt<150,0.0<abseta<2.5)
 {
 
-central_value(1.21,1.40%)
+central_value(1.207038,1.397516%)
 sys(FT_EFF_FlipTaggerExtrap,9.70%)
 sys(FT_EFF_Generator,4.41%)
 sys(FT_EFF_CharmSF,6.17%)
@@ -43,7 +43,7 @@ sys(FT_EFF_TRK,1.03%)
 bin(150<pt<300,0.0<abseta<2.5)
 {
 
-central_value(1.16,1.61%)
+central_value(1.155380,1.609439%)
 sys(FT_EFF_FlipTaggerExtrap,9.70%)
 sys(FT_EFF_Generator,1.14%)
 sys(FT_EFF_CharmSF,5.30%)
