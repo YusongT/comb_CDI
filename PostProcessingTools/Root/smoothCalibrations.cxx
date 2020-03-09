@@ -594,6 +594,7 @@ bool SmoothHistogram (TH1            &unsmoothed,
         if (cov) smoother.SetCovarianceMatrix(reduced_cov);
         // NOTE: optimal bandwidth selection based on non-parametric reduced chi^2
         if (cov) {
+	  reduced_cov.SetTol(1e-100);
           reduced_cov.Invert();
           auto h_prev = smoother.GetBandwidth(0),
                h_optimal = 0.0,
@@ -1315,8 +1316,9 @@ void Analysis::smoothCalibrations (TString      fileName,
 	array_SF_name.push_back(temp_t);
 
       std::vector <std::vector<double>> elements;
-      elements.resize(GetTotalNbins(result_no_error));
-      std::ifstream stat_cov_matrix ("../../CalibrationResults/analyses/2017-21-13TeV/stat_covariance_matrices_"+array_SF_name[3]+"/StatCovMatrix_"+array_SF_name[0]+"_"+array_SF_name[1]+"_"+array_SF_name[2]+"_"+array_SF_name[3]+".txt");
+      elements.resize(GetTotalNbins(result));
+      
+      std::ifstream stat_cov_matrix ("analyses/2017-21-13TeV/stat_covariance_matrices_"+array_SF_name[3]+"/StatCovMatrix_"+array_SF_name[0]+"_"+array_SF_name[1]+"_"+array_SF_name[2]+"_"+array_SF_name[3]+".txt");
       std::string str;
       int m = 0;
       if (stat_cov_matrix.is_open()){
@@ -1330,7 +1332,7 @@ void Analysis::smoothCalibrations (TString      fileName,
 	stat_cov_matrix.close();
       }
       else{
-	std::cout << "Could not find the covariance matrices! Are you sure they are in the correct directory? Please check readme instructions!" << std::endl;
+	std::cout << "Could not find the covariance matrices" << std::endl;
       }
       int nelements = (GetTotalRealNbins(result)*GetTotalRealNbins(result)); 
       TArrayD data(nelements);
@@ -1342,14 +1344,32 @@ void Analysis::smoothCalibrations (TString      fileName,
 	  el++;
 	}
       }
-
+      
       TMatrixD covmatrix(GetTotalRealNbins(result),GetTotalRealNbins(result));
+      TMatrixD inv_covmatrix(GetTotalRealNbins(result),GetTotalRealNbins(result));
       covmatrix.SetMatrixArray(data.GetArray());
-      //for (Int_t i = 0; i<covmatrix.GetNrows(); ++i){
-      //for (Int_t j=0; j<covmatrix.GetNcols(); ++j){
-      //	  std::cout<< "Element ij: " << i << j << " " << TMatrixDRow(covmatrix,i)(j) << std::endl;
-      //	}
-      //}
+      
+      for (Int_t i = 0; i<covmatrix.GetNrows(); ++i){                                                                                                                                                                                                                         
+	for (Int_t j=0; j<covmatrix.GetNcols(); ++j){ 
+	  std::cout << "Element ij: " << i << j << ": " << TMatrixDRow(covmatrix,i)(j) << std::endl;
+	}
+      }
+      
+      double det = 0.0;
+      inv_covmatrix.SetTol(1e-100);
+      inv_covmatrix = covmatrix.Invert(&det);
+      if (det < 1e-100 && full_name.Contains("BTagging201903")){
+	for (Int_t i = 0; i<covmatrix.GetNrows(); ++i){                                                                                                                                                  
+	  for (Int_t j=0; j<covmatrix.GetNcols(); ++j){                                                                                                                                         
+	    if (i==j) {
+	      TMatrixDRow(covmatrix,i)(j) = 1;
+	    }
+	    else{
+	      TMatrixDRow(covmatrix,i)(j) = 0;
+	    }
+	  }
+	}                                
+      }
       
       // calculate varaince-covariance matrix
       KernelSmoother::NumericalMatrix_t cov(GetTotalRealNbins(result), GetTotalRealNbins(result)); 
@@ -1458,21 +1478,19 @@ void Analysis::smoothCalibrations (TString      fileName,
 	Info("smoothCalibrations", "\t\tnumber of %s bins - %d", title, naxis_bins);
       }
       
-      double det = 0.0;
-      covmatrix.Invert(&det);
-      if (TMath::Abs(det) < 2e-16){
+      if (full_name.Contains("BTagging201810")){
 	if (!SmoothHistogram(result, smoother, uniaxis, bwB, bwC, bwL, directory_name.Data(), &cov)) {
 	  Fatal("smoothCalibrations", "unable to smooth \"result\" histogram - aborting...");
 	  return;
 	}
       }
-      else {
+      else{
 	if (!SmoothHistogram(result, smoother, uniaxis, bwB, bwC, bwL, directory_name.Data(), &covmatrix)) {
 	  Fatal("smoothCalibrations", "unable to smooth \"result\" histogram - aborting...");
 	  return;
 	}
       }
-      
+
       smoother.UseWeightedData(false);
       Info("smoothCalibrations", "smoothing %s/%s", directory_name.Data(), key_name.Data());
       Info("smoothCalibrations", "\t\tusing bin errors - %d", smoother.UsingWeightedData());
