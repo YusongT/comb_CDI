@@ -569,11 +569,11 @@ LocalPolyKernelEstimator<NumericType, KernelPolicy, BandwidthPolicy, ScalingPoli
     m_invCovarianceMatrix.ResizeTo(m_covarianceMatrix.GetNrows(), m_covarianceMatrix.GetNcols());
     m_invCovarianceMatrix = m_covarianceMatrix;
     m_invCovarianceMatrix.SetTol(1e-100);
-    double det = 0.0;
-    if (m_fastInvert) m_invCovarianceMatrix.InvertFast(&det);
-    else m_invCovarianceMatrix.Invert(&det);
-    if (TMath::Abs(det) < m_tol)
-      Fatal("CreateWeightsVector", "couldn't invert variance-covariance matrix - something is very wrong");
+    //    double det = 0.0;
+    //if (m_fastInvert) m_invCovarianceMatrix.InvertFast(&det);
+    //else m_invCovarianceMatrix.Invert(&det);
+    //if (TMath::Abs(det) < m_tol)
+    //  Fatal("CreateWeightsVector", "couldn't invert variance-covariance matrix - something is very wrong");
   }
 
   // convolution
