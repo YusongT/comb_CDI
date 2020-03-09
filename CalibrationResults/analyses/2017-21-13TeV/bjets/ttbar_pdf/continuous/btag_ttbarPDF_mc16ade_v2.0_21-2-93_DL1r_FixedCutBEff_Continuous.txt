@@ -1,12 +1,12 @@
 Analysis(ttbar_PDF,bottom,DL1r,Continuous,AntiKt4EMPFlowJets_BTagging201903){
 
 	meta_data_s (Hadronization, Pythia8EvtGen)
-	meta_data_s (TagWeightBinEdge,FixedCutBEff_60,4.56500005722)
-	meta_data_s (TagWeightBinEdge,FixedCutBEff_70,3.24499988556)
-	meta_data_s (TagWeightBinEdge,FixedCutBEff_77,2.19499993324)
 	meta_data_s (TagWeightBinEdge,FixedCutBEff_85,0.665000021458)
+	meta_data_s (TagWeightBinEdge,FixedCutBEff_77,2.19499993324)
+	meta_data_s (TagWeightBinEdge,FixedCutBEff_70,3.24499988556)
+	meta_data_s (TagWeightBinEdge,FixedCutBEff_60,4.56500005722)
 
-	bin(20<pt<30,0<abseta<2.5,tagweight<FixedCutBEff_60)
+	bin(20<pt<30,0<abseta<2.5,tagweight<FixedCutBEff_85)
 	{
 		central_value(1.1184,0)
 		sys(FT_EFF_MC_stat_nominal,1.12%)
@@ -183,7 +183,7 @@ Analysis(ttbar_PDF,bottom,DL1r,Continuous,AntiKt4EMPFlowJets_BTagging201903){
 		sys(FT_EFF_b-PDF_stat_np_35,-0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,-0.0%)
 	}
-	bin(20<pt<30,0<abseta<2.5,FixedCutBEff_60<tagweight<FixedCutBEff_70)
+	bin(20<pt<30,0<abseta<2.5,FixedCutBEff_85<tagweight<FixedCutBEff_77)
 	{
 		central_value(1.0715,0)
 		sys(FT_EFF_MC_stat_nominal,0.29%)
@@ -360,7 +360,7 @@ Analysis(ttbar_PDF,bottom,DL1r,Continuous,AntiKt4EMPFlowJets_BTagging201903){
 		sys(FT_EFF_b-PDF_stat_np_35,-0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,0.0%)
 	}
-	bin(20<pt<30,0<abseta<2.5,FixedCutBEff_70<tagweight<FixedCutBEff_77)
+	bin(20<pt<30,0<abseta<2.5,FixedCutBEff_77<tagweight<FixedCutBEff_70)
 	{
 		central_value(1.0086,0)
 		sys(FT_EFF_MC_stat_nominal,0.36%)
@@ -537,7 +537,7 @@ Analysis(ttbar_PDF,bottom,DL1r,Continuous,AntiKt4EMPFlowJets_BTagging201903){
 		sys(FT_EFF_b-PDF_stat_np_35,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,0.0%)
 	}
-	bin(20<pt<30,0<abseta<2.5,FixedCutBEff_77<tagweight<FixedCutBEff_85)
+	bin(20<pt<30,0<abseta<2.5,FixedCutBEff_70<tagweight<FixedCutBEff_60)
 	{
 		central_value(0.9929,0)
 		sys(FT_EFF_MC_stat_nominal,0.37%)
@@ -714,7 +714,7 @@ Analysis(ttbar_PDF,bottom,DL1r,Continuous,AntiKt4EMPFlowJets_BTagging201903){
 		sys(FT_EFF_b-PDF_stat_np_35,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,0.0%)
 	}
-	bin(20<pt<30,0<abseta<2.5,FixedCutBEff_85<tagweight)
+	bin(20<pt<30,0<abseta<2.5,FixedCutBEff_60<tagweight)
 	{
 		central_value(0.9306,0)
 		sys(FT_EFF_MC_stat_nominal,0.4%)
@@ -891,7 +891,7 @@ Analysis(ttbar_PDF,bottom,DL1r,Continuous,AntiKt4EMPFlowJets_BTagging201903){
 		sys(FT_EFF_b-PDF_stat_np_35,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,0.0%)
 	}
-	bin(30<pt<40,0<abseta<2.5,tagweight<FixedCutBEff_60)
+	bin(30<pt<40,0<abseta<2.5,tagweight<FixedCutBEff_85)
 	{
 		central_value(1.0121,0)
 		sys(FT_EFF_MC_stat_nominal,0.83%)
@@ -1068,7 +1068,7 @@ Analysis(ttbar_PDF,bottom,DL1r,Continuous,AntiKt4EMPFlowJets_BTagging201903){
 		sys(FT_EFF_b-PDF_stat_np_35,-0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,-0.0%)
 	}
-	bin(30<pt<40,0<abseta<2.5,FixedCutBEff_60<tagweight<FixedCutBEff_70)
+	bin(30<pt<40,0<abseta<2.5,FixedCutBEff_85<tagweight<FixedCutBEff_77)
 	{
 		central_value(1.0840,0)
 		sys(FT_EFF_MC_stat_nominal,0.18%)
@@ -1245,7 +1245,7 @@ Analysis(ttbar_PDF,bottom,DL1r,Continuous,AntiKt4EMPFlowJets_BTagging201903){
 		sys(FT_EFF_b-PDF_stat_np_35,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,0.0%)
 	}
-	bin(30<pt<40,0<abseta<2.5,FixedCutBEff_70<tagweight<FixedCutBEff_77)
+	bin(30<pt<40,0<abseta<2.5,FixedCutBEff_77<tagweight<FixedCutBEff_70)
 	{
 		central_value(0.9911,0)
 		sys(FT_EFF_MC_stat_nominal,0.18%)
@@ -1422,7 +1422,7 @@ Analysis(ttbar_PDF,bottom,DL1r,Continuous,AntiKt4EMPFlowJets_BTagging201903){
 		sys(FT_EFF_b-PDF_stat_np_35,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,0.0%)
 	}
-	bin(30<pt<40,0<abseta<2.5,FixedCutBEff_77<tagweight<FixedCutBEff_85)
+	bin(30<pt<40,0<abseta<2.5,FixedCutBEff_70<tagweight<FixedCutBEff_60)
 	{
 		central_value(0.9935,0)
 		sys(FT_EFF_MC_stat_nominal,0.18%)
@@ -1599,7 +1599,7 @@ Analysis(ttbar_PDF,bottom,DL1r,Continuous,AntiKt4EMPFlowJets_BTagging201903){
 		sys(FT_EFF_b-PDF_stat_np_35,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,0.0%)
 	}
-	bin(30<pt<40,0<abseta<2.5,FixedCutBEff_85<tagweight)
+	bin(30<pt<40,0<abseta<2.5,FixedCutBEff_60<tagweight)
 	{
 		central_value(0.9859,0)
 		sys(FT_EFF_MC_stat_nominal,0.19%)
@@ -1776,7 +1776,7 @@ Analysis(ttbar_PDF,bottom,DL1r,Continuous,AntiKt4EMPFlowJets_BTagging201903){
 		sys(FT_EFF_b-PDF_stat_np_35,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,0.0%)
 	}
-	bin(40<pt<60,0<abseta<2.5,tagweight<FixedCutBEff_60)
+	bin(40<pt<60,0<abseta<2.5,tagweight<FixedCutBEff_85)
 	{
 		central_value(1.0351,0)
 		sys(FT_EFF_MC_stat_nominal,0.4%)
@@ -1953,7 +1953,7 @@ Analysis(ttbar_PDF,bottom,DL1r,Continuous,AntiKt4EMPFlowJets_BTagging201903){
 		sys(FT_EFF_b-PDF_stat_np_35,-0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,-0.03%)
 	}
-	bin(40<pt<60,0<abseta<2.5,FixedCutBEff_60<tagweight<FixedCutBEff_70)
+	bin(40<pt<60,0<abseta<2.5,FixedCutBEff_85<tagweight<FixedCutBEff_77)
 	{
 		central_value(1.0376,0)
 		sys(FT_EFF_MC_stat_nominal,0.16%)
@@ -2130,7 +2130,7 @@ Analysis(ttbar_PDF,bottom,DL1r,Continuous,AntiKt4EMPFlowJets_BTagging201903){
 		sys(FT_EFF_b-PDF_stat_np_35,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,-0.59%)
 	}
-	bin(40<pt<60,0<abseta<2.5,FixedCutBEff_70<tagweight<FixedCutBEff_77)
+	bin(40<pt<60,0<abseta<2.5,FixedCutBEff_77<tagweight<FixedCutBEff_70)
 	{
 		central_value(1.0062,0)
 		sys(FT_EFF_MC_stat_nominal,0.18%)
@@ -2307,7 +2307,7 @@ Analysis(ttbar_PDF,bottom,DL1r,Continuous,AntiKt4EMPFlowJets_BTagging201903){
 		sys(FT_EFF_b-PDF_stat_np_35,-0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,1.08%)
 	}
-	bin(40<pt<60,0<abseta<2.5,FixedCutBEff_77<tagweight<FixedCutBEff_85)
+	bin(40<pt<60,0<abseta<2.5,FixedCutBEff_70<tagweight<FixedCutBEff_60)
 	{
 		central_value(1.0156,0)
 		sys(FT_EFF_MC_stat_nominal,0.12%)
@@ -2484,7 +2484,7 @@ Analysis(ttbar_PDF,bottom,DL1r,Continuous,AntiKt4EMPFlowJets_BTagging201903){
 		sys(FT_EFF_b-PDF_stat_np_35,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,-0.21%)
 	}
-	bin(40<pt<60,0<abseta<2.5,FixedCutBEff_85<tagweight)
+	bin(40<pt<60,0<abseta<2.5,FixedCutBEff_60<tagweight)
 	{
 		central_value(0.9842,0)
 		sys(FT_EFF_MC_stat_nominal,0.06%)
@@ -2661,7 +2661,7 @@ Analysis(ttbar_PDF,bottom,DL1r,Continuous,AntiKt4EMPFlowJets_BTagging201903){
 		sys(FT_EFF_b-PDF_stat_np_35,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,-0.01%)
 	}
-	bin(60<pt<85,0<abseta<2.5,tagweight<FixedCutBEff_60)
+	bin(60<pt<85,0<abseta<2.5,tagweight<FixedCutBEff_85)
 	{
 		central_value(1.0417,0)
 		sys(FT_EFF_MC_stat_nominal,0.38%)
@@ -2838,7 +2838,7 @@ Analysis(ttbar_PDF,bottom,DL1r,Continuous,AntiKt4EMPFlowJets_BTagging201903){
 		sys(FT_EFF_b-PDF_stat_np_35,-0.03%)
 		sys(FT_EFF_b-PDF_stat_np_36,-0.0%)
 	}
-	bin(60<pt<85,0<abseta<2.5,FixedCutBEff_60<tagweight<FixedCutBEff_70)
+	bin(60<pt<85,0<abseta<2.5,FixedCutBEff_85<tagweight<FixedCutBEff_77)
 	{
 		central_value(1.0376,0)
 		sys(FT_EFF_MC_stat_nominal,0.15%)
@@ -3015,7 +3015,7 @@ Analysis(ttbar_PDF,bottom,DL1r,Continuous,AntiKt4EMPFlowJets_BTagging201903){
 		sys(FT_EFF_b-PDF_stat_np_35,-0.64%)
 		sys(FT_EFF_b-PDF_stat_np_36,-0.0%)
 	}
-	bin(60<pt<85,0<abseta<2.5,FixedCutBEff_70<tagweight<FixedCutBEff_77)
+	bin(60<pt<85,0<abseta<2.5,FixedCutBEff_77<tagweight<FixedCutBEff_70)
 	{
 		central_value(0.9988,0)
 		sys(FT_EFF_MC_stat_nominal,0.17%)
@@ -3192,7 +3192,7 @@ Analysis(ttbar_PDF,bottom,DL1r,Continuous,AntiKt4EMPFlowJets_BTagging201903){
 		sys(FT_EFF_b-PDF_stat_np_35,1.19%)
 		sys(FT_EFF_b-PDF_stat_np_36,0.0%)
 	}
-	bin(60<pt<85,0<abseta<2.5,FixedCutBEff_77<tagweight<FixedCutBEff_85)
+	bin(60<pt<85,0<abseta<2.5,FixedCutBEff_70<tagweight<FixedCutBEff_60)
 	{
 		central_value(0.9982,0)
 		sys(FT_EFF_MC_stat_nominal,0.12%)
@@ -3369,7 +3369,7 @@ Analysis(ttbar_PDF,bottom,DL1r,Continuous,AntiKt4EMPFlowJets_BTagging201903){
 		sys(FT_EFF_b-PDF_stat_np_35,-0.23%)
 		sys(FT_EFF_b-PDF_stat_np_36,-0.0%)
 	}
-	bin(60<pt<85,0<abseta<2.5,FixedCutBEff_85<tagweight)
+	bin(60<pt<85,0<abseta<2.5,FixedCutBEff_60<tagweight)
 	{
 		central_value(0.9883,0)
 		sys(FT_EFF_MC_stat_nominal,0.06%)
@@ -3546,7 +3546,7 @@ Analysis(ttbar_PDF,bottom,DL1r,Continuous,AntiKt4EMPFlowJets_BTagging201903){
 		sys(FT_EFF_b-PDF_stat_np_35,-0.01%)
 		sys(FT_EFF_b-PDF_stat_np_36,-0.0%)
 	}
-	bin(85<pt<110,0<abseta<2.5,tagweight<FixedCutBEff_60)
+	bin(85<pt<110,0<abseta<2.5,tagweight<FixedCutBEff_85)
 	{
 		central_value(1.0142,0)
 		sys(FT_EFF_MC_stat_nominal,0.44%)
@@ -3723,7 +3723,7 @@ Analysis(ttbar_PDF,bottom,DL1r,Continuous,AntiKt4EMPFlowJets_BTagging201903){
 		sys(FT_EFF_b-PDF_stat_np_35,-0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,-0.0%)
 	}
-	bin(85<pt<110,0<abseta<2.5,FixedCutBEff_60<tagweight<FixedCutBEff_70)
+	bin(85<pt<110,0<abseta<2.5,FixedCutBEff_85<tagweight<FixedCutBEff_77)
 	{
 		central_value(1.0256,0)
 		sys(FT_EFF_MC_stat_nominal,0.14%)
@@ -3900,7 +3900,7 @@ Analysis(ttbar_PDF,bottom,DL1r,Continuous,AntiKt4EMPFlowJets_BTagging201903){
 		sys(FT_EFF_b-PDF_stat_np_35,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,0.0%)
 	}
-	bin(85<pt<110,0<abseta<2.5,FixedCutBEff_70<tagweight<FixedCutBEff_77)
+	bin(85<pt<110,0<abseta<2.5,FixedCutBEff_77<tagweight<FixedCutBEff_70)
 	{
 		central_value(0.9959,0)
 		sys(FT_EFF_MC_stat_nominal,0.19%)
@@ -4077,7 +4077,7 @@ Analysis(ttbar_PDF,bottom,DL1r,Continuous,AntiKt4EMPFlowJets_BTagging201903){
 		sys(FT_EFF_b-PDF_stat_np_35,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,0.0%)
 	}
-	bin(85<pt<110,0<abseta<2.5,FixedCutBEff_77<tagweight<FixedCutBEff_85)
+	bin(85<pt<110,0<abseta<2.5,FixedCutBEff_70<tagweight<FixedCutBEff_60)
 	{
 		central_value(0.9745,0)
 		sys(FT_EFF_MC_stat_nominal,0.14%)
@@ -4254,7 +4254,7 @@ Analysis(ttbar_PDF,bottom,DL1r,Continuous,AntiKt4EMPFlowJets_BTagging201903){
 		sys(FT_EFF_b-PDF_stat_np_35,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,0.0%)
 	}
-	bin(85<pt<110,0<abseta<2.5,FixedCutBEff_85<tagweight)
+	bin(85<pt<110,0<abseta<2.5,FixedCutBEff_60<tagweight)
 	{
 		central_value(0.9986,0)
 		sys(FT_EFF_MC_stat_nominal,0.06%)
@@ -4431,7 +4431,7 @@ Analysis(ttbar_PDF,bottom,DL1r,Continuous,AntiKt4EMPFlowJets_BTagging201903){
 		sys(FT_EFF_b-PDF_stat_np_35,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,0.0%)
 	}
-	bin(110<pt<140,0<abseta<2.5,tagweight<FixedCutBEff_60)
+	bin(110<pt<140,0<abseta<2.5,tagweight<FixedCutBEff_85)
 	{
 		central_value(0.9559,0)
 		sys(FT_EFF_MC_stat_nominal,0.55%)
@@ -4608,7 +4608,7 @@ Analysis(ttbar_PDF,bottom,DL1r,Continuous,AntiKt4EMPFlowJets_BTagging201903){
 		sys(FT_EFF_b-PDF_stat_np_35,-0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,-0.0%)
 	}
-	bin(110<pt<140,0<abseta<2.5,FixedCutBEff_60<tagweight<FixedCutBEff_70)
+	bin(110<pt<140,0<abseta<2.5,FixedCutBEff_85<tagweight<FixedCutBEff_77)
 	{
 		central_value(1.0314,0)
 		sys(FT_EFF_MC_stat_nominal,0.18%)
@@ -4785,7 +4785,7 @@ Analysis(ttbar_PDF,bottom,DL1r,Continuous,AntiKt4EMPFlowJets_BTagging201903){
 		sys(FT_EFF_b-PDF_stat_np_35,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,0.0%)
 	}
-	bin(110<pt<140,0<abseta<2.5,FixedCutBEff_70<tagweight<FixedCutBEff_77)
+	bin(110<pt<140,0<abseta<2.5,FixedCutBEff_77<tagweight<FixedCutBEff_70)
 	{
 		central_value(0.9894,0)
 		sys(FT_EFF_MC_stat_nominal,0.18%)
@@ -4962,7 +4962,7 @@ Analysis(ttbar_PDF,bottom,DL1r,Continuous,AntiKt4EMPFlowJets_BTagging201903){
 		sys(FT_EFF_b-PDF_stat_np_35,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,0.0%)
 	}
-	bin(110<pt<140,0<abseta<2.5,FixedCutBEff_77<tagweight<FixedCutBEff_85)
+	bin(110<pt<140,0<abseta<2.5,FixedCutBEff_70<tagweight<FixedCutBEff_60)
 	{
 		central_value(1.0096,0)
 		sys(FT_EFF_MC_stat_nominal,0.14%)
@@ -5139,7 +5139,7 @@ Analysis(ttbar_PDF,bottom,DL1r,Continuous,AntiKt4EMPFlowJets_BTagging201903){
 		sys(FT_EFF_b-PDF_stat_np_35,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,0.0%)
 	}
-	bin(110<pt<140,0<abseta<2.5,FixedCutBEff_85<tagweight)
+	bin(110<pt<140,0<abseta<2.5,FixedCutBEff_60<tagweight)
 	{
 		central_value(1.0040,0)
 		sys(FT_EFF_MC_stat_nominal,0.07%)
@@ -5316,7 +5316,7 @@ Analysis(ttbar_PDF,bottom,DL1r,Continuous,AntiKt4EMPFlowJets_BTagging201903){
 		sys(FT_EFF_b-PDF_stat_np_35,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,0.0%)
 	}
-	bin(140<pt<175,0<abseta<2.5,tagweight<FixedCutBEff_60)
+	bin(140<pt<175,0<abseta<2.5,tagweight<FixedCutBEff_85)
 	{
 		central_value(1.0139,0)
 		sys(FT_EFF_MC_stat_nominal,0.46%)
@@ -5493,7 +5493,7 @@ Analysis(ttbar_PDF,bottom,DL1r,Continuous,AntiKt4EMPFlowJets_BTagging201903){
 		sys(FT_EFF_b-PDF_stat_np_35,-0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,-0.0%)
 	}
-	bin(140<pt<175,0<abseta<2.5,FixedCutBEff_60<tagweight<FixedCutBEff_70)
+	bin(140<pt<175,0<abseta<2.5,FixedCutBEff_85<tagweight<FixedCutBEff_77)
 	{
 		central_value(1.0679,0)
 		sys(FT_EFF_MC_stat_nominal,0.17%)
@@ -5670,7 +5670,7 @@ Analysis(ttbar_PDF,bottom,DL1r,Continuous,AntiKt4EMPFlowJets_BTagging201903){
 		sys(FT_EFF_b-PDF_stat_np_35,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,0.0%)
 	}
-	bin(140<pt<175,0<abseta<2.5,FixedCutBEff_70<tagweight<FixedCutBEff_77)
+	bin(140<pt<175,0<abseta<2.5,FixedCutBEff_77<tagweight<FixedCutBEff_70)
 	{
 		central_value(0.9969,0)
 		sys(FT_EFF_MC_stat_nominal,0.2%)
@@ -5847,7 +5847,7 @@ Analysis(ttbar_PDF,bottom,DL1r,Continuous,AntiKt4EMPFlowJets_BTagging201903){
 		sys(FT_EFF_b-PDF_stat_np_35,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,0.0%)
 	}
-	bin(140<pt<175,0<abseta<2.5,FixedCutBEff_77<tagweight<FixedCutBEff_85)
+	bin(140<pt<175,0<abseta<2.5,FixedCutBEff_70<tagweight<FixedCutBEff_60)
 	{
 		central_value(1.0203,0)
 		sys(FT_EFF_MC_stat_nominal,0.13%)
@@ -6024,7 +6024,7 @@ Analysis(ttbar_PDF,bottom,DL1r,Continuous,AntiKt4EMPFlowJets_BTagging201903){
 		sys(FT_EFF_b-PDF_stat_np_35,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,0.0%)
 	}
-	bin(140<pt<175,0<abseta<2.5,FixedCutBEff_85<tagweight)
+	bin(140<pt<175,0<abseta<2.5,FixedCutBEff_60<tagweight)
 	{
 		central_value(0.9885,0)
 		sys(FT_EFF_MC_stat_nominal,0.07%)
@@ -6201,7 +6201,7 @@ Analysis(ttbar_PDF,bottom,DL1r,Continuous,AntiKt4EMPFlowJets_BTagging201903){
 		sys(FT_EFF_b-PDF_stat_np_35,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,0.0%)
 	}
-	bin(175<pt<250,0<abseta<2.5,tagweight<FixedCutBEff_60)
+	bin(175<pt<250,0<abseta<2.5,tagweight<FixedCutBEff_85)
 	{
 		central_value(0.9264,0)
 		sys(FT_EFF_MC_stat_nominal,0.68%)
@@ -6378,7 +6378,7 @@ Analysis(ttbar_PDF,bottom,DL1r,Continuous,AntiKt4EMPFlowJets_BTagging201903){
 		sys(FT_EFF_b-PDF_stat_np_35,-0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,0.0%)
 	}
-	bin(175<pt<250,0<abseta<2.5,FixedCutBEff_60<tagweight<FixedCutBEff_70)
+	bin(175<pt<250,0<abseta<2.5,FixedCutBEff_85<tagweight<FixedCutBEff_77)
 	{
 		central_value(1.0657,0)
 		sys(FT_EFF_MC_stat_nominal,0.18%)
@@ -6555,7 +6555,7 @@ Analysis(ttbar_PDF,bottom,DL1r,Continuous,AntiKt4EMPFlowJets_BTagging201903){
 		sys(FT_EFF_b-PDF_stat_np_35,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,-0.0%)
 	}
-	bin(175<pt<250,0<abseta<2.5,FixedCutBEff_70<tagweight<FixedCutBEff_77)
+	bin(175<pt<250,0<abseta<2.5,FixedCutBEff_77<tagweight<FixedCutBEff_70)
 	{
 		central_value(1.1406,0)
 		sys(FT_EFF_MC_stat_nominal,0.16%)
@@ -6732,7 +6732,7 @@ Analysis(ttbar_PDF,bottom,DL1r,Continuous,AntiKt4EMPFlowJets_BTagging201903){
 		sys(FT_EFF_b-PDF_stat_np_35,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,0.0%)
 	}
-	bin(175<pt<250,0<abseta<2.5,FixedCutBEff_77<tagweight<FixedCutBEff_85)
+	bin(175<pt<250,0<abseta<2.5,FixedCutBEff_70<tagweight<FixedCutBEff_60)
 	{
 		central_value(0.9497,0)
 		sys(FT_EFF_MC_stat_nominal,0.14%)
@@ -6909,7 +6909,7 @@ Analysis(ttbar_PDF,bottom,DL1r,Continuous,AntiKt4EMPFlowJets_BTagging201903){
 		sys(FT_EFF_b-PDF_stat_np_35,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,-0.0%)
 	}
-	bin(175<pt<250,0<abseta<2.5,FixedCutBEff_85<tagweight)
+	bin(175<pt<250,0<abseta<2.5,FixedCutBEff_60<tagweight)
 	{
 		central_value(0.9993,0)
 		sys(FT_EFF_MC_stat_nominal,0.08%)
@@ -7086,7 +7086,7 @@ Analysis(ttbar_PDF,bottom,DL1r,Continuous,AntiKt4EMPFlowJets_BTagging201903){
 		sys(FT_EFF_b-PDF_stat_np_35,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,-0.0%)
 	}
-	bin(250<pt<600,0<abseta<2.5,tagweight<FixedCutBEff_60)
+	bin(250<pt<600,0<abseta<2.5,tagweight<FixedCutBEff_85)
 	{
 		central_value(1.1451,0)
 		sys(FT_EFF_MC_stat_nominal,1.17%)
@@ -7263,7 +7263,7 @@ Analysis(ttbar_PDF,bottom,DL1r,Continuous,AntiKt4EMPFlowJets_BTagging201903){
 		sys(FT_EFF_b-PDF_stat_np_35,0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,0.0%)
 	}
-	bin(250<pt<600,0<abseta<2.5,FixedCutBEff_60<tagweight<FixedCutBEff_70)
+	bin(250<pt<600,0<abseta<2.5,FixedCutBEff_85<tagweight<FixedCutBEff_77)
 	{
 		central_value(1.0687,0)
 		sys(FT_EFF_MC_stat_nominal,0.37%)
@@ -7440,7 +7440,7 @@ Analysis(ttbar_PDF,bottom,DL1r,Continuous,AntiKt4EMPFlowJets_BTagging201903){
 		sys(FT_EFF_b-PDF_stat_np_35,-0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,-0.0%)
 	}
-	bin(250<pt<600,0<abseta<2.5,FixedCutBEff_70<tagweight<FixedCutBEff_77)
+	bin(250<pt<600,0<abseta<2.5,FixedCutBEff_77<tagweight<FixedCutBEff_70)
 	{
 		central_value(0.9386,0)
 		sys(FT_EFF_MC_stat_nominal,0.3%)
@@ -7617,7 +7617,7 @@ Analysis(ttbar_PDF,bottom,DL1r,Continuous,AntiKt4EMPFlowJets_BTagging201903){
 		sys(FT_EFF_b-PDF_stat_np_35,-0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,-0.0%)
 	}
-	bin(250<pt<600,0<abseta<2.5,FixedCutBEff_77<tagweight<FixedCutBEff_85)
+	bin(250<pt<600,0<abseta<2.5,FixedCutBEff_70<tagweight<FixedCutBEff_60)
 	{
 		central_value(1.0711,0)
 		sys(FT_EFF_MC_stat_nominal,0.24%)
@@ -7794,7 +7794,7 @@ Analysis(ttbar_PDF,bottom,DL1r,Continuous,AntiKt4EMPFlowJets_BTagging201903){
 		sys(FT_EFF_b-PDF_stat_np_35,-0.0%)
 		sys(FT_EFF_b-PDF_stat_np_36,-0.0%)
 	}
-	bin(250<pt<600,0<abseta<2.5,FixedCutBEff_85<tagweight)
+	bin(250<pt<600,0<abseta<2.5,FixedCutBEff_60<tagweight)
 	{
 		central_value(0.9593,0)
 		sys(FT_EFF_MC_stat_nominal,0.21%)
