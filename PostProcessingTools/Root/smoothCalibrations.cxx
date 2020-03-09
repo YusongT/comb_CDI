@@ -1349,23 +1349,17 @@ void Analysis::smoothCalibrations (TString      fileName,
       TMatrixD inv_covmatrix(GetTotalRealNbins(result),GetTotalRealNbins(result));
       covmatrix.SetMatrixArray(data.GetArray());
       
-      for (Int_t i = 0; i<covmatrix.GetNrows(); ++i){                                                                                                                                                                                                                         
-	for (Int_t j=0; j<covmatrix.GetNcols(); ++j){ 
-	  std::cout << "Element ij: " << i << j << ": " << TMatrixDRow(covmatrix,i)(j) << std::endl;
-	}
-      }
-      
       double det = 0.0;
       inv_covmatrix.SetTol(1e-100);
       inv_covmatrix = covmatrix.Invert(&det);
       if (det < 1e-100 && full_name.Contains("BTagging201903")){
-	for (Int_t i = 0; i<covmatrix.GetNrows(); ++i){                                                                                                                                                  
-	  for (Int_t j=0; j<covmatrix.GetNcols(); ++j){                                                                                                                                         
+	for (Int_t i = 0; i<inv_covmatrix.GetNrows(); ++i){                                                                                                                                                  
+	  for (Int_t j=0; j<inv_covmatrix.GetNcols(); ++j){                                                                                                                                         
 	    if (i==j) {
-	      TMatrixDRow(covmatrix,i)(j) = 1;
+	      TMatrixDRow(inv_covmatrix,i)(j) = 1;
 	    }
 	    else{
-	      TMatrixDRow(covmatrix,i)(j) = 0;
+	      TMatrixDRow(inv_covmatrix,i)(j) = 0;
 	    }
 	  }
 	}                                
@@ -1479,13 +1473,13 @@ void Analysis::smoothCalibrations (TString      fileName,
       }
       
       if (full_name.Contains("BTagging201810")){
-	if (!SmoothHistogram(result, smoother, uniaxis, bwB, bwC, bwL, directory_name.Data(), &cov)) {
+	if (!SmoothHistogram(result, smoother, uniaxis, bwB, bwC, bwL, directory_name.Data(), (&cov.Invert()))) {
 	  Fatal("smoothCalibrations", "unable to smooth \"result\" histogram - aborting...");
 	  return;
 	}
       }
       else{
-	if (!SmoothHistogram(result, smoother, uniaxis, bwB, bwC, bwL, directory_name.Data(), &covmatrix)) {
+	if (!SmoothHistogram(result, smoother, uniaxis, bwB, bwC, bwL, directory_name.Data(), &inv_covmatrix)) {
 	  Fatal("smoothCalibrations", "unable to smooth \"result\" histogram - aborting...");
 	  return;
 	}
@@ -1803,4 +1797,5 @@ void Analysis::smoothCalibrations (TString      fileName,
 
   of->Write();
   of->Close();
-} // smoothCalibrations
+}
+
