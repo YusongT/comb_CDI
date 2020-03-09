@@ -284,6 +284,7 @@ LocalPolyKernelEstimator<NumericType, KernelPolicy, BandwidthPolicy, ScalingPoli
     // this should be done outside this method, not thread safe to modify global
     // auto current_error_level = gErrorIgnoreLevel;
     // gErrorIgnoreLevel = kBreak;
+    lhs.SetTol(1e-100);
     if (m_fastInvert) lhs.InvertFast(&det);
     else lhs.Invert(&det);
     // det = lhs.Determinant();
@@ -310,6 +311,7 @@ LocalPolyKernelEstimator<NumericType, KernelPolicy, BandwidthPolicy, ScalingPoli
         }
         lhs(col, row) = lhs(row, col);
       }
+    lhs.SetTol(1e-100);
     if (m_fastInvert) lhs.InvertFast(&det);
     else lhs.Invert(&det);
     // det = lhs.Determinant();
@@ -408,6 +410,7 @@ LocalPolyKernelEstimator<NumericType, KernelPolicy, BandwidthPolicy, ScalingPoli
     //Numeric_t det;
     double det;
     if (!useBackupWeights) {
+      lhs.SetTol(1e-100);
       if (m_fastInvert) lhs.InvertFast(&det);
       else lhs.Invert(&det);
       // det = lhs.Determinant();
@@ -430,6 +433,7 @@ LocalPolyKernelEstimator<NumericType, KernelPolicy, BandwidthPolicy, ScalingPoli
           }
           lhs(col, row) = lhs(row, col);
         }
+      lhs.SetTol(1e-100);
       if (m_fastInvert) lhs.InvertFast(&det);
       else lhs.Invert(&det);
       // det = lhs.Determinant();
@@ -564,6 +568,7 @@ LocalPolyKernelEstimator<NumericType, KernelPolicy, BandwidthPolicy, ScalingPoli
   {
     m_invCovarianceMatrix.ResizeTo(m_covarianceMatrix.GetNrows(), m_covarianceMatrix.GetNcols());
     m_invCovarianceMatrix = m_covarianceMatrix;
+    m_invCovarianceMatrix.SetTol(1e-100);
     double det = 0.0;
     if (m_fastInvert) m_invCovarianceMatrix.InvertFast(&det);
     else m_invCovarianceMatrix.Invert(&det);
