@@ -5,7 +5,7 @@ ROOT.gROOT.ProcessLine('.L CreateCuts.C')
 ROOT.gROOT.ProcessLine('.L CreateFractions.C')
 
 
-filename = 'BTag_WP_Sep2019.root'
+filename = 'BTag_WP_Mar2020.root'
 
 if os.path.exists(filename):
 	os.system('rm '+filename)
