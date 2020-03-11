@@ -15,7 +15,7 @@ from files import files
 from sfObject import sfObject
 
 title = "Recommendations of flavor tagging results for release 21"
-name = "2019-21-13TeV"
+name = "2020-21-13TeV"
 description = "Flavor tagging recommendations for release 21"
 
 #
