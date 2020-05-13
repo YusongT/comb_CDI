@@ -1,5 +1,0 @@
-*.root
-*.html
-*.pyc
-*.o
-
