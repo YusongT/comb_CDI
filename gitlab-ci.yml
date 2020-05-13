@@ -1,0 +1,63 @@
+# This file is a template, and might need editing before it works on your project.
+# see https://docs.gitlab.com/ce/ci/yaml/README.html for all available options
+
+# you can delete this line if you're not using Docker
+image: lukasheinrich/recast_cvmfs_assisted:20161231
+
+before_script:
+    - ls
+
+stages:
+    - build
+
+CalibrationResults:
+    stage: build
+    tags:
+        - cvmfs
+    artifacts:
+        paths:
+            - CalibrationResults/*
+            - Validation/output/*
+    variables:
+        ATLAS_LOCAL_ROOT_BASE: /cvmfs/atlas.cern.ch/repo/ATLASLocalRootBase
+        BJETS: ./analyses/2017-21-13TeV/bjets/ttbar_pdf
+        CJETS: ./analyses/2017-21-13TeV/cjets/ttbarC
+        LJETS: ./analyses/2017-21-13TeV/ljets/negative_tags
+        MYROOT: ${CDI_BUILDS_DIR}
+        BuildNumber: ${CI_JOB_ID}
+    script:
+        - pwd
+        - echo ${BuildNumber}
+        - set +e # Disable errexit
+        - source ${ATLAS_LOCAL_ROOT_BASE}/user/atlasLocalSetup.sh
+        - set -e
+        - rcSetup Base, 2.3.53 || echo ignore alrb
+        - git pull origin master
+        - rc find_packages
+        - rc compile
+        - rc test_ut --package Combination
+        - ls ../comb_CDI/
+        - cd CalibrationResults
+        - rm -rf *.html
+        - rm -rf *.tar.gz
+        - rm -rf analyses/2017-21-13TeV/stat_covariance_matrices*
+        - python analyses/2017-21-13TeV/build_stat_covariance_matrix.py
+        - set +e
+        - testB="$(ls $BJETS/*.txt | wc -l)"
+        - testC="$(ls $CJETS/*.txt | wc -l)"
+        - testL="$(ls $LJETS/*.txt | wc -l)"
+        - set -e
+        - if [ ${testB} -gt 0 ] && [ ${testC} -gt 0 ] && [ ${testL} -gt 0 ]; then source scripts/runall.sh; fi;
+        - ls 2020-21-13TeV-MC16-CDI_smooth.root
+        - cd ../Validation
+        - set +e
+        - asetup 21.2.38,AthAnalysis
+        - python validation.py --CDI CustomCDI October2018 June2018 --tagger MV2c10 DL1 --jets AntiKt4EMTopoJets AntiKt4EMPFlowJets AntiKtVR30Rmax4Rmin02TrackJets --wp FixedCutBEff_60 FixedCutBEff_70 FixedCutBEff_77 FixedCutBEff_85 --flavour B C Light --object result --SF default_SF --batch
+        - python validation.py --CDI CustomCDI October2018 June2018 --tagger MV2c10 DL1 --jets AntiKt4EMTopoJets AntiKt4EMPFlowJets AntiKtVR30Rmax4Rmin02TrackJets --wp FixedCutBEff_60 FixedCutBEff_70 FixedCutBEff_77 FixedCutBEff_85 --flavour B C Light --object result --SF default_SF --batch --extrapolation
+        - python all_plots.py --batch
+        - python compare_eff_maps_diff_CDI.py --batch --dev CustomCDI --ref October2018
+        - python run_plots_PContinuous_EV_DL1r.py
+	- python run_plots_PContinuous_EV_MV2c10.py
+	- python run_plots_PContinuous_Sys_DL1r.py
+	- python run_plots_PContinuous_Sys_MV2c10.py
+        - set -e
