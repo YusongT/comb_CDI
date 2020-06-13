@@ -1,0 +1,36 @@
+Step to be followed to automatic plots:
+--------------------------------------------------------------------
+
+
+
+Setting up the framework
+--------------------------------------------------------------------
+setupATLAS
+asetup 21.2.35,AthAnalysis
+export MYROOT="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )“
+
+To get the SF-pt per tagweight bin plots:
+--------------------------------------------------------------------
+python all_plots_Continuous_EV_DL1r.py
+python all_plots_Continuous_EV_MV2c10.py
+
+To get the SF-pt for individual and total systematics plots:
+--------------------------------------------------------------------
+python  all_plots_Continuous_Sys_DL1r.py
+python  all_plots_Continuous_Sys_MV2c10.py
+
+To get plots for new jet_collections, wp, flavour update below lines:
+--------------------------------------------------------------------
+jet_collections.append(“replace this")
+wpoints.append("Continuous")
+flavours.append("B")
+
+To get plots correspond to current root file only replace the name :
+--------------------------------------------------------------------
+ f = ROOT.TFile('../CalibrationResults/2020-21-13TeV-MC16-CDI-2020-03-11_v3.root', 'READ’)
+
+To get individual SF-pt systematics plots replace the below name only:
+--------------------------------------------------------------------
+tot_sys_indv = container['FT_EFF_MC_stat_nominal']
+
+
