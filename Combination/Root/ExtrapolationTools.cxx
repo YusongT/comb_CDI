@@ -13,8 +13,11 @@
 
 using namespace std;
 
+
 namespace {
   using namespace BTagCombination;
+
+  typedef std::tuple<CalibrationBin, set<CalibrationBinBoundary>> ExtrapolationUncertainty;
 
   // Helper function that will create a new extended analysis bin based on an old bin.
   // All old sys errors will be cleared, but other than that, it remains the same.
@@ -107,9 +110,50 @@ namespace {
     }
     return result;
   }
+
+  std::vector<ExtrapolationUncertainty> make_monotonic(std::vector<ExtrapolationUncertainty> raw_extrap_unc)
+  {
+      
+      std::vector<ExtrapolationUncertainty> monotonic_extrap_unc(raw_extrap_unc);
+      
+      auto compfunc = [](const ExtrapolationUncertainty& lhs, const ExtrapolationUncertainty& rhs) -> bool{
+	  CalibrationBin bin_lhs = get<0>(lhs);
+	  CalibrationBin bin_rhs = get<0>(rhs);
+	  
+	  return bin_lhs.binSpec[0] < bin_rhs.binSpec[0];
+      };
+
+      std::sort(monotonic_extrap_unc.begin(), monotonic_extrap_unc.end(), compfunc);
+
+      // now, the extrapolation uncertainties are sorted along the extrapolation dimension
+      std::map<std::string, double> maxvals;
+
+      for(auto& cur_extrap_unc: monotonic_extrap_unc) {
+	  CalibrationBin& cur_bin = get<0>(cur_extrap_unc);
+
+	  for(auto& cur_unc: cur_bin.systematicErrors) {
+	      std::string unc_name = cur_unc.name;
+	      double unc_val = cur_unc.value;
+
+	      if(maxvals.find(unc_name) == maxvals.end()) {
+		  maxvals[unc_name] = 0.0;
+	      }
+
+	      if(std::abs(unc_val) > maxvals[unc_name]) {
+		  maxvals[unc_name] = std::abs(unc_val);
+	      }
+
+	      // always keep the maximum uncertainty
+	      cur_unc.value = std::copysign(maxvals[unc_name], unc_val);
+	  }
+      }
+
+      return monotonic_extrap_unc;
+  }
 }
 
 namespace BTagCombination {
+
   ///
   /// Add the extrapolated data, after rescaling, to the current analysis.
   ///
@@ -198,7 +242,6 @@ namespace BTagCombination {
 
       CalibrationBin ana_bin(a_itr->second);
       CalibrationBin ext_bin(e_itr->second);
-
       ext_sys[a_itr->first] = ext_bin.systematicErrors;
       ana_bin_cache[a_itr->first] = ana_bin;
     }
@@ -207,6 +250,8 @@ namespace BTagCombination {
     // Skip extrapolated bins that are already inside the analysis.
 
     CalibrationAnalysis r(ana);
+
+    std::vector<ExtrapolationUncertainty> extrap_uncs;
 
     set<set<CalibrationBinBoundary> > all_analysis_bin_boundaries(listAnalysisBins(ana));
     for (auto e_itr = extrapolated.bins.begin(); e_itr != extrapolated.bins.end(); e_itr++) {
@@ -230,23 +275,40 @@ namespace BTagCombination {
           }
 
           // Calculate the difference in systematic errors
-
           auto deltaSys = subtract_sys_errors(e_itr->systematicErrors, ext_sys[bounds]);
-          auto ext_sys_new = bin_sys(deltaSys);
 
-          CalibrationBin newb(create_extrapolated_bin(ext_sys_new, *e_itr));
-          newb.centralValue = ana_bin_cache[bounds].centralValue;
-          newb.centralValueStatisticalError = ana_bin_cache[bounds].centralValueStatisticalError;
-          // Store systematic uncertainties of reference bin in extrapolated bin + rename the systematics
-          newb.referenceBinSystematicErrors = ana_bin_cache[bounds].systematicErrors;
-          for (unsigned int i(0); i < newb.referenceBinSystematicErrors.size(); i++){
-            newb.referenceBinSystematicErrors[i].name = string("reference_") + newb.referenceBinSystematicErrors[i].name;
-          }
+	  CalibrationBin extrap_bin_raw(*e_itr);
+	  extrap_bin_raw.systematicErrors = deltaSys;
 
-          r.bins.push_back(newb);
-        }
+	  ExtrapolationUncertainty cur_extrap = std::make_tuple(extrap_bin_raw, bounds);
+	  extrap_uncs.push_back(cur_extrap);
+	}
       }
     }
+
+    // force each entry to be monotonically increasing along the extrapolation dimension
+    std::vector<ExtrapolationUncertainty> monotonic_extrap_uncs = make_monotonic(extrap_uncs);
+
+    for(auto cur_extrap_unc: monotonic_extrap_uncs) {
+
+	CalibrationBin cur_bin = std::get<0>(cur_extrap_unc);
+	set<CalibrationBinBoundary> bounds = std::get<1>(cur_extrap_unc);
+
+	// compute the final extrapolation uncertainty
+	auto ext_sys_new = bin_sys(cur_bin);
+	
+	CalibrationBin newb(create_extrapolated_bin(ext_sys_new, cur_bin));
+	newb.centralValue = ana_bin_cache[bounds].centralValue;
+	newb.centralValueStatisticalError = ana_bin_cache[bounds].centralValueStatisticalError;
+	// Store systematic uncertainties of reference bin in extrapolated bin + rename the systematics
+	newb.referenceBinSystematicErrors = ana_bin_cache[bounds].systematicErrors;
+	for (unsigned int i(0); i < newb.referenceBinSystematicErrors.size(); i++){
+            newb.referenceBinSystematicErrors[i].name = string("reference_") + newb.referenceBinSystematicErrors[i].name;
+	}
+	
+	r.bins.push_back(newb);
+    }
+
 #endif
 
 #ifdef SCALING_METHOD
