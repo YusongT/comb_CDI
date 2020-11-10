@@ -36,6 +36,9 @@ CalibrationResults:
         - rc compile
         - rc test_ut --package Combination
         - ls ../comb_CDI/
+        - cd PseudoContinuousCDIbuilding
+        - source buildPCcontainers.sh
+        - cd ..
         - cd CalibrationResults
         - rm -rf *.html
         - rm -rf *.tar.gz
