@@ -1,0 +1,105 @@
+Analysis(negative_tag_Zjet,light,DL1r,FixedCutBEff_60,AntiKtVR30Rmax4Rmin02TrackJets_BTagging201903) {
+
+meta_data_s(Hadronization, Pythia8EvtGen)
+meta_data_s(OperatingPoint, 4.805)
+
+
+bin(10<pt<20,0.0<abseta<2.5)
+{
+
+central_value(1.000000,2.933856%)
+sys(FT_EFF_FlipTaggerExtrap,18.00%)
+sys(FT_EFF_Generator_SH,11.85%)
+sys(FT_EFF_Generator_MG,-7.80%)
+sys(FT_EFF_CharmSF,6.86%)
+sys(FT_Eff_MC_Eff, -11.6687 %) 
+sys(FT_EFF_TRK,0.92%)
+
+}
+
+
+bin(20<pt<30,0.0<abseta<2.5)
+{
+
+central_value(1.000000,3.063668%)
+sys(FT_EFF_FlipTaggerExtrap,18.00%)
+sys(FT_EFF_Generator_SH,10.44%)
+sys(FT_EFF_Generator_MG,2.28%)
+sys(FT_EFF_CharmSF,6.97%)
+sys(FT_Eff_MC_Eff, 8.99924 %) 
+sys(FT_EFF_TRK,0.24%)
+
+}
+
+
+bin(30<pt<45,0.0<abseta<2.5)
+{
+
+central_value(1.000000,4.068292%)
+sys(FT_EFF_FlipTaggerExtrap,18.00%)
+sys(FT_EFF_Generator_SH,11.12%)
+sys(FT_EFF_Generator_MG,7.57%)
+sys(FT_EFF_CharmSF,10.49%)
+sys(FT_Eff_MC_Eff, -10.3857 %) 
+sys(FT_EFF_TRK,0.61%)
+
+}
+
+
+bin(45<pt<60,0.0<abseta<2.5)
+{
+
+central_value(1.000000,4.620649%)
+sys(FT_EFF_FlipTaggerExtrap,18.00%)
+sys(FT_EFF_Generator_SH,7.77%)
+sys(FT_EFF_Generator_MG,1.66%)
+sys(FT_EFF_CharmSF,7.38%)
+sys(FT_Eff_MC_Eff, 5.18907 %) 
+sys(FT_EFF_TRK,0.29%)
+
+}
+
+
+bin(60<pt<105,0.0<abseta<2.5)
+{
+
+central_value(1.000000,3.929299%)
+sys(FT_EFF_FlipTaggerExtrap,18.00%)
+sys(FT_EFF_Generator_SH,12.73%)
+sys(FT_EFF_Generator_MG,3.93%)
+sys(FT_EFF_CharmSF,8.06%)
+sys(FT_Eff_MC_Eff, 4.22417 %) 
+sys(FT_EFF_TRK,0.28%)
+
+}
+
+
+bin(105<pt<150,0.0<abseta<2.5)
+{
+
+central_value(1.000000,7.068498%)
+sys(FT_EFF_FlipTaggerExtrap,18.00%)
+sys(FT_EFF_Generator_SH,-1.47%)
+sys(FT_EFF_Generator_MG,-2.39%)
+sys(FT_EFF_CharmSF,6.44%)
+sys(FT_Eff_MC_Eff, -6.07595 %) 
+sys(FT_EFF_TRK,1.68%)
+
+}
+
+
+bin(150<pt<300,0.0<abseta<2.5)
+{
+
+central_value(1.000000,11.501041%)
+sys(FT_EFF_FlipTaggerExtrap,18.00%)
+sys(FT_EFF_Generator_SH,-0.98%)
+sys(FT_EFF_Generator_MG,-4.61%)
+sys(FT_EFF_CharmSF,4.17%)
+sys(FT_Eff_MC_Eff,-20%) 
+sys(FT_EFF_TRK,0.94%)
+
+}
+
+
+}
