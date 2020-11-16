@@ -1,4 +1,4 @@
-Analysis(ttbar_PDF,bottom,DL1,Continuous,AntiKt4EMPFlowJets){
+Analysis(ttbar_PDF,bottom,DL1,Continuous,AntiKt4EMPFlowJets_BTagging201810){
 
 	meta_data_s (Hadronization, Pythia8EvtGen)
 	meta_data_s (TagWeightBinEdge,FixedCutBEff_60,2.7511177063)
