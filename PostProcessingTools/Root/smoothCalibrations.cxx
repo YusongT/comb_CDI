@@ -1,4 +1,4 @@
-// NOTE: Weighted data is NOT being used anymore. The covariance matrix is now
+OB// NOTE: Weighted data is NOT being used anymore. The covariance matrix is now
 // being used. Currently, only the diagonal elements are filled (stat. errors).
 
 // File     : smoothCalibration.C
@@ -361,6 +361,7 @@ bool SmoothHistogram (TH1            &unsmoothed,
 		      const float    &bwC = 0.5,
 		      const float    &bwL = 0.5,
 		      const TString  &full_name = "",
+		      std::vector<double> &pTaverages,
                       const KernelSmoother::NumericalMatrix_t *cov = nullptr)
 {
   // check for dimension here
@@ -699,13 +700,32 @@ bool SmoothHistogram (TH1            &unsmoothed,
           delete []effDoF;
           delete []chi2red;
           delete []prob;
-
+	  
           if (h_prev > 0.0) smoother.SetBandwidth(0, h_prev);
           else {
             Info("SmoothHistogram", "setting \"optimal\" bandwidth at %f", h_optimal);
             smoother.SetBandwidth(0, h_optimal);
           }
         }
+	
+	
+	if (pTaverages.size() != to_smooth.GetNbinsX()){
+	  Info("SmoothHistogram", "Tried to set the pT bin average, but the number of pT bin averages given does not match the number of bins to smooth...");
+	}
+	else {
+	  bool zeros = std::all_of(pTaverages.begin(), pTaverages.end(), [](double i){ return i==0.; });
+	  smoother.SetNumberOfDataPoints(to_smooth.GetNbinsX());
+	  for (int i = 0; i < pTaverages.size(); i++){
+	    if(zeros) {
+	      smoother.SetDataPoint(i,to_smooth.GetBinCenter(i+1),to_smooth.GetBinContent(i+1),to_smooth.GetBinError(i+1));
+	    }
+	    else {
+	      smoother.SetDataPoint(i,pTaverages[i],to_smooth.GetBinContent(i+1),to_smooth.GetBinError(i+1)); 
+	      Info("SmoothHistogram", "Setting pT bin to average value of: %f for bin %i", pTaverages[i], i);
+	    }
+	  }
+	} 
+	
 	
 	//if (full_name.Contains(TRegexp(("BTagging201810")))){
 	//  Info("SmoothHistogram", "setting bandwidth to 0.4");                                                                                                                               
@@ -808,7 +828,8 @@ TH1* GetNuisanceVariation (KernelSmoother &smoother,
 			   const float bwB = 0.5,
 			   const float bwC = 0.5,
 			   const float bwL = 0.5,
-			   TString fullname = "")
+			   TString fullname = "",
+			   std::vector<double> pTaverages)
 {
   auto var = bin >= 0 ? static_cast<TH1*>(variation.Clone()) : &variation;
 
@@ -833,7 +854,7 @@ TH1* GetNuisanceVariation (KernelSmoother &smoother,
   //       however, the addition/subtraction introduces numerical instability
   //       and the functional form of a kernel smoother makes this unnecessary
   // var->Add(&unsmoothed_result);
-  if (!SmoothHistogram(*var, smoother, uniaxis, bwB, bwC, bwL, fullname)) {
+  if (!SmoothHistogram(*var, smoother, uniaxis, bwB, bwC, bwL, fullname, pTaverages)) {
     Error("GetNuisanceVariation", "unable to smooth nuisance variation %s", var->GetName());
     return nullptr;
   }
@@ -1181,8 +1202,32 @@ void Analysis::smoothCalibrations (TString      fileName,
       result_no_error.SetDirectory(0);
       unsmoothed_result.SetDirectory(0);
       
+      // Get the pT bin average information from a text file
+      std::string full_name_str(directory_name.Data());
+      boost::replace_all(full_name_str, "/", " ");
+      std::vector<string> array_SF_name;
+      std::stringstream ss(full_name_str);
+      std::string temp_t;
+      while (ss >> temp_t)
+        array_SF_name.push_back(temp_t);
+      
+      std::vector<double> pTaverages;
+      pTaverages.resize(GetTotalNbins(result));
+      
+      std::ifstream pTaverage_txt ("analyses/2017-21-13TeV/pT-bin-averages/"+array_SF_name[3]+"_"+array_SF_name[0]+"_"+array_SF_name[1]+"_"+array_SF_name[3]+".txt");
+      std::string str;
+      if (stat_cov_matrix.is_open()){
+	Info("smoothCalibrations", "Accessed the pT bin average information succssfully");
+	while (std::getline(pTaverage_txt,str)){
+	  pTaverages.push_back(std::stod(str));
+	}
+      }
+      else {
+	pTaverages.push_back(0.);
+      }
+      
       smoother.UseWeightedData(false);
-      if (!SmoothHistogram(total_systematics, smoother, uniaxis, bwB, bwC, bwL,directory_name.Data())) {
+      if (!SmoothHistogram(total_systematics, smoother, uniaxis, bwB, bwC, bwL,directory_name.Data(), pTaverages)) {
 	Fatal("smoothCalibrations", "unable to smooth \"systematics\" histogram - aborting...");
 	return;
       }
@@ -1307,13 +1352,13 @@ void Analysis::smoothCalibrations (TString      fileName,
       // cout << "Optimal Bandwidth: " << optimal_bandwidth << "\t\t" << L1CV_optimal << endl;
       // smoother.SetBandwidth(0, optimal_bandwidth < 0.4 ? 0.4 : optimal_bandwidth);
 
-      std::string full_name_str(directory_name.Data());
-      boost::replace_all(full_name_str, "/", " ");
-      std::vector<string> array_SF_name;
-      std::stringstream ss(full_name_str);
-      std::string temp_t;
-      while (ss >> temp_t)
-	array_SF_name.push_back(temp_t);
+      //std::string full_name_str(directory_name.Data());
+      //boost::replace_all(full_name_str, "/", " ");
+      //std::vector<string> array_SF_name;
+      //std::stringstream ss(full_name_str);
+      //std::string temp_t;
+      //while (ss >> temp_t)
+      //array_SF_name.push_back(temp_t);
 
       std::vector <std::vector<double>> elements;
       elements.resize(GetTotalNbins(result));
@@ -1473,13 +1518,13 @@ void Analysis::smoothCalibrations (TString      fileName,
       }
       
       if (full_name.Contains("BTagging201810")){
-	if (!SmoothHistogram(result, smoother, uniaxis, bwB, bwC, bwL, directory_name.Data(), (&cov.Invert()))) {
+	if (!SmoothHistogram(result, smoother, uniaxis, bwB, bwC, bwL, directory_name.Data(), pTaverages, (&cov.Invert()))) {
 	  Fatal("smoothCalibrations", "unable to smooth \"result\" histogram - aborting...");
 	  return;
 	}
       }
       else{
-	if (!SmoothHistogram(result, smoother, uniaxis, bwB, bwC, bwL, directory_name.Data(), &inv_covmatrix)) {
+	if (!SmoothHistogram(result, smoother, uniaxis, bwB, bwC, bwL, directory_name.Data(), pTaverages, &inv_covmatrix)) {
 	  Fatal("smoothCalibrations", "unable to smooth \"result\" histogram - aborting...");
 	  return;
 	}
@@ -1512,7 +1557,7 @@ void Analysis::smoothCalibrations (TString      fileName,
 	Info("smoothCalibrations", "\t\tnumber of smoothed %s bins - %d", title, naxis_bins);
       }
       
-      if (!SmoothHistogram(result_no_error, smoother, uniaxis, bwB, bwC, bwL, directory_name.Data())) {
+      if (!SmoothHistogram(result_no_error, smoother, uniaxis, bwB, bwC, bwL, directory_name.Data(), pTaverages)) {
 	Fatal("smoothCalibrations", "unable to smooth \"result\" (no bin errors) histogram - aborting...");
 	return;
       }
