@@ -20,4 +20,5 @@ WPs = ['60', '70', '77', '85']
 B_VRtrack = [15.17354, 24.91662, 37.0139, 51.86766, 66.81229, 85.35478, 125.6959]
 
 for wp in WPs:
+    wp = 'FixedCutBEff_'+wp
     writeFile(globalPath, flavours[0], taggers[0], jetCollections[0], wp, B_VRtrack)

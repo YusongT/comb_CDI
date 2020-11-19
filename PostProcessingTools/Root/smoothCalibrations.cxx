@@ -1,4 +1,4 @@
-OB// NOTE: Weighted data is NOT being used anymore. The covariance matrix is now
+// NOTE: Weighted data is NOT being used anymore. The covariance matrix is now
 // being used. Currently, only the diagonal elements are filled (stat. errors).
 
 // File     : smoothCalibration.C
@@ -361,7 +361,7 @@ bool SmoothHistogram (TH1            &unsmoothed,
 		      const float    &bwC = 0.5,
 		      const float    &bwL = 0.5,
 		      const TString  &full_name = "",
-		      std::vector<double> &pTaverages,
+		      const vector<double> pTaverages = {},
                       const KernelSmoother::NumericalMatrix_t *cov = nullptr)
 {
   // check for dimension here
@@ -708,24 +708,21 @@ bool SmoothHistogram (TH1            &unsmoothed,
           }
         }
 	
-	
-	if (pTaverages.size() != to_smooth.GetNbinsX()){
-	  Info("SmoothHistogram", "Tried to set the pT bin average, but the number of pT bin averages given does not match the number of bins to smooth...");
+	//Info("SmoothHistogram", "pTaverage size: %i", pTaverages.size());
+	bool zeros = std::all_of(pTaverages.begin(), pTaverages.end(), [](double i){ return i==0.; });
+	smoother.SetNumberOfDataPoints(to_smooth.GetNbinsX());
+	if(zeros) {
+	  Info("SmoothHistogram", "No pT bin average info found for configuration");
+	  for (int i = 0; i < pTaverages.size(); i++){ 
+	    smoother.SetDataPoint(i,to_smooth.GetBinCenter(i+1),to_smooth.GetBinContent(i+1),to_smooth.GetBinError(i+1));
+	  }
 	}
 	else {
-	  bool zeros = std::all_of(pTaverages.begin(), pTaverages.end(), [](double i){ return i==0.; });
-	  smoother.SetNumberOfDataPoints(to_smooth.GetNbinsX());
-	  for (int i = 0; i < pTaverages.size(); i++){
-	    if(zeros) {
-	      smoother.SetDataPoint(i,to_smooth.GetBinCenter(i+1),to_smooth.GetBinContent(i+1),to_smooth.GetBinError(i+1));
-	    }
-	    else {
-	      smoother.SetDataPoint(i,pTaverages[i],to_smooth.GetBinContent(i+1),to_smooth.GetBinError(i+1)); 
-	      Info("SmoothHistogram", "Setting pT bin to average value of: %f for bin %i", pTaverages[i], i);
-	    }
+	  for (int i = 0; i < pTaverages.size(); i++){ 
+	    smoother.SetDataPoint(i,pTaverages[i],to_smooth.GetBinContent(i+1),to_smooth.GetBinError(i+1)); 
+	    Info("SmoothHistogram", "Setting pT bin %i to average value of: %f", i, pTaverages[i]);
 	  }
-	} 
-	
+	}
 	
 	//if (full_name.Contains(TRegexp(("BTagging201810")))){
 	//  Info("SmoothHistogram", "setting bandwidth to 0.4");                                                                                                                               
@@ -829,7 +826,7 @@ TH1* GetNuisanceVariation (KernelSmoother &smoother,
 			   const float bwC = 0.5,
 			   const float bwL = 0.5,
 			   TString fullname = "",
-			   std::vector<double> pTaverages)
+			   const vector<double> pTaverages = {})
 {
   auto var = bin >= 0 ? static_cast<TH1*>(variation.Clone()) : &variation;
 
@@ -1212,19 +1209,28 @@ void Analysis::smoothCalibrations (TString      fileName,
         array_SF_name.push_back(temp_t);
       
       std::vector<double> pTaverages;
-      pTaverages.resize(GetTotalNbins(result));
+      //pTaverages.resize(GetTotalRealNbins(result));     
       
-      std::ifstream pTaverage_txt ("analyses/2017-21-13TeV/pT-bin-averages/"+array_SF_name[3]+"_"+array_SF_name[0]+"_"+array_SF_name[1]+"_"+array_SF_name[3]+".txt");
-      std::string str;
-      if (stat_cov_matrix.is_open()){
+      std::ifstream pTaverage_txt ("analyses/2017-21-13TeV/pT-bin-averages/"+array_SF_name[3]+"_"+array_SF_name[0]+"_"+array_SF_name[1]+"_"+array_SF_name[2]+".txt");
+      std::string bin_ave;
+      
+      bool fileExists = pTaverage_txt.good();
+      if (fileExists){
 	Info("smoothCalibrations", "Accessed the pT bin average information succssfully");
-	while (std::getline(pTaverage_txt,str)){
-	  pTaverages.push_back(std::stod(str));
+	while (std::getline(pTaverage_txt,bin_ave)){
+	  if (bin_ave.size() > 0){
+	    //Info("smoothCalibrations", "Bin ave: %f", std::stod(bin_ave));
+	    pTaverages.push_back(std::stod(bin_ave));
+	  }
 	}
+	pTaverage_txt.close();
       }
-      else {
-	pTaverages.push_back(0.);
+      if (!fileExists) {
+	Info("smoothCalibrations", "No pT bin average information for configuration in analyses/2017-21-13TeV/pT-bin-averages/");
+	std::fill(pTaverages.begin(), pTaverages.end(), 0.);
       }
+
+      pTaverages.resize(GetTotalRealNbins(result));  
       
       smoother.UseWeightedData(false);
       if (!SmoothHistogram(total_systematics, smoother, uniaxis, bwB, bwC, bwL,directory_name.Data(), pTaverages)) {
@@ -1609,7 +1615,7 @@ void Analysis::smoothCalibrations (TString      fileName,
 	//   if (smoother.GetDimension() == 1) --dim;
 	//   Info("smoothCalibrations", "\t\tnumber of smoothed %s bins - %lu", title, smoother.GetNbins(dim));
 	// }
-	TH1 *stat_nuis = GetNuisanceVariation(smoother, /*result_no_error, unsmoothed_result,*/ *stat_var, bin, uniaxis, bwB, bwC, bwL, directory_name.Data());
+	TH1 *stat_nuis = GetNuisanceVariation(smoother, /*result_no_error, unsmoothed_result,*/ *stat_var, bin, uniaxis, bwB, bwC, bwL, directory_name.Data(), pTaverages);
 	stat_nuis->SetName(new_key->GetString().Data());
 	stat_nuis->SetTitle(Form("stat_nuis_%d_of_%d", count, total_count));
 	
@@ -1677,8 +1683,8 @@ void Analysis::smoothCalibrations (TString      fileName,
             //   Info("smoothCalibrations", "\t\tnumber of smoothed %s bins - %lu", title, smoother.GetNbins(dim));
             // }
 
-            GetNuisanceVariation(smoother, /*result_no_error, unsmoothed_result,*/ h, -1, uniaxis, bwB, bwC, bwL, directory_name.Data());
-            GetNuisanceVariation(smoother, /*result_no_error, unsmoothed_result,*/ h_error, -1, uniaxis, bwB, bwC, bwL, directory_name.Data());
+            GetNuisanceVariation(smoother, /*result_no_error, unsmoothed_result,*/ h, -1, uniaxis, bwB, bwC, bwL, directory_name.Data(), pTaverages);
+            GetNuisanceVariation(smoother, /*result_no_error, unsmoothed_result,*/ h_error, -1, uniaxis, bwB, bwC, bwL, directory_name.Data(), pTaverages);
 
             {
               auto nbins = GetTotalNbins(h);
@@ -1744,8 +1750,8 @@ void Analysis::smoothCalibrations (TString      fileName,
           //   Info("smoothCalibrations", "\t\tnumber of smoothed %s bins - %lu", title, smoother.GetNbins(dim));
           // }
 
-          TH1 *syst_nuis_error = GetNuisanceVariation(smoother, /*result_no_error, unsmoothed_result,*/ h_error, bin, uniaxis, bwB, bwC, bwL, directory_name.Data());
-          TH1 *syst_nuis = GetNuisanceVariation(smoother, /*result_no_error, unsmoothed_result,*/ *syst_var, bin, uniaxis, bwB, bwC, bwL, directory_name.Data());
+          TH1 *syst_nuis_error = GetNuisanceVariation(smoother, /*result_no_error, unsmoothed_result,*/ h_error, bin, uniaxis, bwB, bwC, bwL, directory_name.Data(), pTaverages);
+          TH1 *syst_nuis = GetNuisanceVariation(smoother, /*result_no_error, unsmoothed_result,*/ *syst_var, bin, uniaxis, bwB, bwC, bwL, directory_name.Data(), pTaverages);
           syst_nuis->SetName(new_key->GetString().Data());
           syst_nuis->SetTitle(Form("%s_nuis_%d_of_%d", k->GetString().Data(), count, total_count));
 
