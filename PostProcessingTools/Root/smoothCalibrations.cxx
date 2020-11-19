@@ -713,14 +713,15 @@ bool SmoothHistogram (TH1            &unsmoothed,
 	smoother.SetNumberOfDataPoints(to_smooth.GetNbinsX());
 	if(zeros) {
 	  Info("SmoothHistogram", "No pT bin average info found for configuration");
-	  for (int i = 0; i < pTaverages.size(); i++){ 
-	    smoother.SetDataPoint(i,to_smooth.GetBinCenter(i+1),to_smooth.GetBinContent(i+1),to_smooth.GetBinError(i+1));
-	  }
+	  continue;
+	  //for (int i = 0; i < pTaverages.size(); i++){ 
+	  //  smoother.SetDataPoint(i,to_smooth.GetBinCenter(i+1),to_smooth.GetBinContent(i+1),to_smooth.GetBinError(i+1));
 	}
+	
 	else {
 	  for (int i = 0; i < pTaverages.size(); i++){ 
 	    smoother.SetDataPoint(i,pTaverages[i],to_smooth.GetBinContent(i+1),to_smooth.GetBinError(i+1)); 
-	    Info("SmoothHistogram", "Setting pT bin %i to average value of: %f", i, pTaverages[i]);
+	    //Info("SmoothHistogram", "Setting pT bin %i to average value of: %f", i, pTaverages[i]);
 	  }
 	}
 	
@@ -1209,8 +1210,7 @@ void Analysis::smoothCalibrations (TString      fileName,
         array_SF_name.push_back(temp_t);
       
       std::vector<double> pTaverages;
-      //pTaverages.resize(GetTotalRealNbins(result));     
-      
+   
       std::ifstream pTaverage_txt ("analyses/2017-21-13TeV/pT-bin-averages/"+array_SF_name[3]+"_"+array_SF_name[0]+"_"+array_SF_name[1]+"_"+array_SF_name[2]+".txt");
       std::string bin_ave;
       
@@ -1229,8 +1229,11 @@ void Analysis::smoothCalibrations (TString      fileName,
 	Info("smoothCalibrations", "No pT bin average information for configuration in analyses/2017-21-13TeV/pT-bin-averages/");
 	std::fill(pTaverages.begin(), pTaverages.end(), 0.);
       }
-
-      pTaverages.resize(GetTotalRealNbins(result));  
+      
+      pTaverages.resize(GetTotalRealNbins(result)); 
+      for ( int i=0; i<pTaverages.size(); i++) {
+	Info("smoothCalibrations", "Setting pT bin average for bin %i to value: %f", i, pTaverages[i]);
+      }
       
       smoother.UseWeightedData(false);
       if (!SmoothHistogram(total_systematics, smoother, uniaxis, bwB, bwC, bwL,directory_name.Data(), pTaverages)) {
