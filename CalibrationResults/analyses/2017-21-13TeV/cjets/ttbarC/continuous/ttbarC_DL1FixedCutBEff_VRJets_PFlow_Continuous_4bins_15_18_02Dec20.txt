@@ -1,10 +1,10 @@
 Analysis(ttbarC,charm,DL1,Continuous,AntiKtVR30Rmax4Rmin02TrackJets_BTagging201903){
 
         meta_data_s (Hadronization, Pythia8EvtGen)
-        meta_data_s (TagWeightBinEdge,FixedCutBEff_85,0.365000009537)
-        meta_data_s (TagWeightBinEdge,FixedCutBEff_77,2.015000104900)
-        meta_data_s (TagWeightBinEdge,FixedCutBEff_70,3.095000028610)
-        meta_data_s (TagWeightBinEdge,FixedCutBEff_60,4.414999961850)
+        meta_data_s (TagWeightBinEdge,FixedCutBEff_85,0.785)
+        meta_data_s (TagWeightBinEdge,FixedCutBEff_77,2.375)
+        meta_data_s (TagWeightBinEdge,FixedCutBEff_70,3.365)
+        meta_data_s (TagWeightBinEdge,FixedCutBEff_60,4.625)
 
         bin(10<pt<20,0<abseta<2.5,tagweight<FixedCutBEff_85)
         {
