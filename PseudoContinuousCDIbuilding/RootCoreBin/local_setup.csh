@@ -1,0 +1,1 @@
+/cvmfs/atlas.cern.ch/repo/sw/ASG/AnalysisBase/2.3.35/RootCore/internal/local_setup.csh
