@@ -14,7 +14,7 @@ echo -e '\n'
 echo 'Bottom'
 
 #---bjets
-for binput in $bjets/*d_*FixedCut*.txt
+for binput in $bjets/*.txt
 do
 if [ $(ls $binput | wc -l) -gt 0 ]; then
 ./continuousPC $binput; fi;
