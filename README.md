@@ -150,8 +150,8 @@ Usage:
 
 ```
 cd Validation/correlation_matrix
-root -l "getAllCorrelation.C(\"2020-21-13TeV-MC16-CDI.root\", \"AntiKt4EMPFlowJets_BTagging201903\", \"DL1r\",\"2020-21-13TeV-MC16-CDI.root\", \"AntiKtVR30Rmax4Rmin02TrackJets_BTagging201903\", \"DL1r\")"
-root -l "rankOriUncByCorrelationMatAll.C(\"2020-21-13TeV-MC16-CDI.root\", \"AntiKt4EMPFlowJets_BTagging201903\", \"DL1r\",\"2020-21-13TeV-MC16-CDI.root\", \"AntiKtVR30Rmax4Rmin02TrackJets_BTagging201903\", \"DL1r\")"
+root -b "getAllCorrelation.C(\"2020-21-13TeV-MC16-CDI.root\", \"AntiKt4EMPFlowJets_BTagging201903\", \"DL1r\",\"2020-21-13TeV-MC16-CDI.root\", \"AntiKtVR30Rmax4Rmin02TrackJets_BTagging201903\", \"DL1r\")"
+root -b "rankOriUncByCorrelationMatAll.C(\"2020-21-13TeV-MC16-CDI.root\", \"AntiKt4EMPFlowJets_BTagging201903\", \"DL1r\",\"2020-21-13TeV-MC16-CDI.root\", \"AntiKtVR30Rmax4Rmin02TrackJets_BTagging201903\", \"DL1r\")"
 ```
 In example above:
 - getAllCorrelation.C produces correlation matrix of PFlowJets vs. VRTrackJets for B,C,T,Light flavour and 4 working point.
