@@ -56,6 +56,6 @@ CalibrationResults:
         - python all_plots.py --batch
         - python compare_eff_maps_diff_CDI.py --batch --dev CustomCDI --ref October2018
         - cd ./correlation_matrix
-        - root -b "getAllCorrelation.C(\"/cvmfs/atlas.cern.ch/repo/sw/database/GroupData/xAODBTaggingEfficiency/13TeV/2020-21-13TeV-MC16-CDI.root\", \"AntiKt4EMPFlowJets_BTagging201903\", \"DL1r\",\"/cvmfs/atlas.cern.ch/repo/sw/database/GroupData/xAODBTaggingEfficiency/13TeV/2020-21-13TeV-MC16-CDI.root\", \"AntiKtVR30Rmax4Rmin02TrackJets_BTagging201903\", \"DL1r\")"
-        - root -b "rankOriUncByCorrelationMatAll.C(\"/cvmfs/atlas.cern.ch/repo/sw/database/GroupData/xAODBTaggingEfficiency/13TeV/2020-21-13TeV-MC16-CDI.root\", \"AntiKt4EMPFlowJets_BTagging201903\", \"DL1r\",\"/cvmfs/atlas.cern.ch/repo/sw/database/GroupData/xAODBTaggingEfficiency/13TeV/2020-21-13TeV-MC16-CDI.root\", \"AntiKtVR30Rmax4Rmin02TrackJets_BTagging201903\", \"DL1r\")"
+        - root -b "getAllCorrelation.C(\"/cvmfs/atlas.cern.ch/repo/sw/database/GroupData/xAODBTaggingEfficiency/13TeV/2020-21-13TeV-MC16-CDI-2020-12-02_v2.root\", \"AntiKt4EMPFlowJets_BTagging201903\", \"DL1r\",\"/cvmfs/atlas.cern.ch/repo/sw/database/GroupData/xAODBTaggingEfficiency/13TeV/2020-21-13TeV-MC16-CDI-2020-12-02_v2.root\", \"AntiKtVR30Rmax4Rmin02TrackJets_BTagging201903\", \"DL1r\")"
+        - root -b "rankOriUncByCorrelationMatAll.C(\"/cvmfs/atlas.cern.ch/repo/sw/database/GroupData/xAODBTaggingEfficiency/13TeV/2020-21-13TeV-MC16-CDI-2020-12-02_v2.root\", \"AntiKt4EMPFlowJets_BTagging201903\", \"DL1r\",\"/cvmfs/atlas.cern.ch/repo/sw/database/GroupData/xAODBTaggingEfficiency/13TeV/2020-21-13TeV-MC16-CDI-2020-12-02_v2.root\", \"AntiKtVR30Rmax4Rmin02TrackJets_BTagging201903\", \"DL1r\")"
         - set -e
