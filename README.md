@@ -142,6 +142,23 @@ python compare_eff_maps_diff_CDI.py
     --batch # Not drawing the plots (X11 forwarding) but just saving them
 ```
 Script plots all ratio of efficiency maps for CalibrationBinned maps and fine maps. Script tries to run on all DSID's, please override DSIDs if needed.
+
+## Plot correlation matrices
+Script to plot correlation matices between two b-tagging settings. For detailed information please refer to this [slides](https://indico.cern.ch/event/1015461/contributions/4261710/attachments/2203468/3727697/20210308_ftag_followup.pdf)
+
+Usage:
+
+```
+cd Validation/correlation_matrix
+root -b "getAllCorrelation.C(\"2020-21-13TeV-MC16-CDI.root\", \"AntiKt4EMPFlowJets_BTagging201903\", \"DL1r\",\"2020-21-13TeV-MC16-CDI.root\", \"AntiKtVR30Rmax4Rmin02TrackJets_BTagging201903\", \"DL1r\")"
+root -b "rankOriUncByCorrelationMatAll.C(\"2020-21-13TeV-MC16-CDI.root\", \"AntiKt4EMPFlowJets_BTagging201903\", \"DL1r\",\"2020-21-13TeV-MC16-CDI.root\", \"AntiKtVR30Rmax4Rmin02TrackJets_BTagging201903\", \"DL1r\")"
+```
+In example above:
+- getAllCorrelation.C produces correlation matrix of PFlowJets vs. VRTrackJets for B,C,T,Light flavour and 4 working point.
+- rankOriUncByCorrelationMatAll.C will find the uncertainty that contribute to the correlation matrix the most and will produce this single uncertainty correlation matrix of PFlowJets vs. VRTrackJets. Also, it produces the uncertainty vs. pt plot for this selected uncertainty.
+
+All plots will be stored in Validation/plots/correlation_matrix
+
 # Extracting informations from a CDI file
 1. Setting up the environment containing `Analysis::CalibrationDataHistogramContainer`
 ```
