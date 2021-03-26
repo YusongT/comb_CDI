@@ -17,7 +17,7 @@ CalibrationResults:
     artifacts:
         paths:
             - CalibrationResults/*
-            - Validation/output/*
+            - Validation/*
     variables:
         ATLAS_LOCAL_ROOT_BASE: /cvmfs/atlas.cern.ch/repo/ATLASLocalRootBase
         BJETS: ./analyses/2017-21-13TeV/bjets/ttbar_pdf
