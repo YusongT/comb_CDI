@@ -60,15 +60,15 @@ protected:
   BinStorage            m_nBins = {100};
   std::shared_ptr<TH1>  m_axisHisto;
 
-  ClassDef(HistogramSmoother, 1);
+  //ClassDef(HistogramSmoother, 1);
 };
 
 }
 
 // //////////////////////////////////////
-#include "HistogramSmoother.icc"
+#include "PostProcessingTools/HistogramSmoother.icc"
 // //////////////////////////////////////
 
-templateClassImp(Analysis::HistogramSmoother)
+//templateClassImp(Analysis::HistogramSmoother)
 
 #endif // include gaurds
