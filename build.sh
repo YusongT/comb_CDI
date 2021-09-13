@@ -6,26 +6,16 @@ echo "Setting up atlas"
 #source $ATLAS_LOCAL_ROOT_BASE/user/atlasLocalSetup.sh
 setupATLAS
 
-echo "Setting up the Base release"
-rcSetup Base,2.3.35 #$RELEASE
-
-# Everything is checked out in the following locations by
-# the build robot.
-# Combination
-# CalibrationResults
-# TestPolicy
-# cppunit
-
-###########################
-
-echo "Doing setup and build"
-rc find_packages
-rc compile
-
-rc test_ut --package Combination
+asetup AnalysisBase, 21.2.158, here
+mkdir build
+cd build
+cmake ..
+make
+source x*/setup.sh 
 
 ###########################
 echo "Doing the actual fitting now"
+cd ..
 cd CalibrationResults
 rm -rf *.html
 rm -rf *.tar.gz

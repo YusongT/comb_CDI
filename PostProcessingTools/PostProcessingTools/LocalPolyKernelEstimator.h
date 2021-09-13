@@ -263,7 +263,7 @@ protected:
                               m_invCovarianceMatrix;// keep persistent only to avoid recreating each evaluation
   mutable std::vector<bool>   m_goodDataPoint;      // keep persistent only to avoid recreating each evaluation
 
-  ClassDef(LocalPolyKernelEstimator, 1);
+  //ClassDef(LocalPolyKernelEstimator, 1);
 };
 }
 
@@ -294,6 +294,6 @@ protected:
 // //////////////////////////////////////
 
 // templateClassImp(Analysis::LocalPolyKernelEstimatorTraits);
-templateClassImp(Analysis::LocalPolyKernelEstimator);
+//templateClassImp(Analysis::LocalPolyKernelEstimator);
 
 #endif // include gaurds

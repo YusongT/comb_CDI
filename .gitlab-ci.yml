@@ -2,7 +2,8 @@
 # see https://docs.gitlab.com/ce/ci/yaml/README.html for all available options
 
 # you can delete this line if you're not using Docker
-image: lukasheinrich/recast_cvmfs_assisted:20161231
+#image: lukasheinrich/recast_cvmfs_assisted:20161231
+image: gitlab-registry.cern.ch/cxaodframework/dockerfiles/master/centos7-atlas_external_cvmfs_test01:latest
 
 before_script:
     - ls
@@ -31,10 +32,19 @@ CalibrationResults:
         - set +e # Disable errexit
         - source ${ATLAS_LOCAL_ROOT_BASE}/user/atlasLocalSetup.sh
         - set -e
-        - rcSetup Base, 2.3.53 || echo ignore alrb
-        - rc find_packages
-        - rc compile
-        - rc test_ut --package Combination
+          #- rcSetup Base, 2.3.53 || echo ignore alrb
+          #- rc find_packages
+          #- rc compile
+          #- rc test_ut --package Combination
+        - set +e
+        - asetup 21.2.158, AnalysisBase
+        - set -e
+        - mkdir build
+        - cd build
+        - cmake ..
+        - make
+        - source x*/setup.sh
+        - cd ..
         - ls ../comb_CDI/
         - cd CalibrationResults
         - rm -rf *.html

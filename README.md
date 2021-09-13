@@ -19,11 +19,11 @@ source build.sh
 ```
 In ~30 minutes, the CDI build should be completed. The final CDI file can be found in `CalibrationResults`. 
 ```
-comb_CDI/CalibrationResults/2017-21-13TeV-MC16-CDI.root
+comb_CDI/CalibrationResults/2020-21-13TeV-MC16-CDI.root
 ```
 and
 ```
-comb_CDI/CalibrationResults/2017-21-13TeV-MC16-CDI_smooth.root
+comb_CDI/CalibrationResults/2020-21-13TeV-MC16-CDI_smooth.root
 ```
 
 ## Text inputs and configuation file
